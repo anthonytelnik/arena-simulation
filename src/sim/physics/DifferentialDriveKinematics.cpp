@@ -19,8 +19,6 @@ void DifferentialDriveKinematics::SetDirection(const Vector3& direction) {
 void DifferentialDriveKinematics::Update(double dt, double left, double right, Vector3& pos, Vector3& velocity) {
     double x_prime, y_prime, theta_prime;
 
-    Vector3 oldPos = pos;
-
     // Get the current pose (position and heading of the composing entity)
     //struct Pose pose = entity_->get_pose();
     // Store the velocity for other functions to use during this calculation.
@@ -57,7 +55,9 @@ void DifferentialDriveKinematics::Update(double dt, double left, double right, V
     pos[1] = pose.y;
     pos[2] = 0.0;
 
-    velocity = pos-oldPos;
+    velocity[0] = std::cos(deg2rad(pose.theta));
+    velocity[1] = std::sin(deg2rad(pose.theta));
+    velocity[2] = 0.0;
 }
 
 struct DifferentialDriveKinematics::Pose DifferentialDriveKinematics::calc_icc(struct Pose pose, double temp_vel_left, double temp_vel_right) const {
