@@ -135,9 +135,9 @@ function mouseClicked() {
 }
 
 function keyPressed() {
-	api.sendPostCommand("keydown", {key: key, keyCode : keyCode});
+	api.sendCommand("keydown", {key: key, keyCode : keyCode});
 }
 
 function keyReleased() {
-	api.sendPostCommand("keyup", {key: key, keyCode : keyCode});
+	api.sendCommand("keyup", {key: key, keyCode : keyCode});
 }
