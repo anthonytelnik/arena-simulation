@@ -7,7 +7,6 @@
 #ifndef LIGHT_SENSOR_H
 #define LIGHT_SENSOR_H
 
-#include "sim/entities/Braitenberg.h"
 #include "sim/entities/EntityBase.h"
 #include "sim/SimulationModel.h"
 
@@ -15,18 +14,24 @@ class LightSensor {
     public:
         /**
          * Constructs a LightSensor using the simulationModel to get access
-         * to light information. Pass host=this, side='l' if this is the left sensor,
+         * to light information. Pass side='l' if this is the left sensor,
          * or 'r' if this is the right sensor.
+         * @param simulationModel The model this braitenberg vehicle is in.
+         * @param side A character representing whether the sensor is on the
+         * left ('l') or right ('r') side of the vehicle.
          */
-        LightSensor(SimulationModel *simulationModel, Braitenberg *host, char side);
+        LightSensor(SimulationModel *simulationModel, char side);
 
         /**
-         * Gets the sensor reading.
+         * Gets the sensor reading. Returns a double greater than 0.
+         * 
+         * @param hostPosition The position vector of the Braitenberg vehicle.
+         * @param hostDirection The direction vector of the Braitenberg vehicle.
+         * @param hostRadius The radius of the Braitenberg vehicle.
          */
-        double GetReading();
+        double GetReading(Vector3 hostPosition, Vector3 hostDirection, double hostRadius);
     private:
-        SimulationModel *simulationModel;   
-        Braitenberg *host;
+        SimulationModel *simulationModel;
         char side; 
 };
 
