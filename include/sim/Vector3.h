@@ -83,7 +83,7 @@ class Vector3 {
    * Gets the angle of the xy components,
    * from the +x axis, counterclockwise, in radians from 0->2pi
    */
-  double GetDirectionRadians() {}
+  double GetDirectionRadians() const {}
 
  private:
   double vec[3];
