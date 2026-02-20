@@ -46,7 +46,7 @@ Vector3 Vector3::Normalized() {
     return (*this) / l;
 }
 
-double Vector3::GetDirectionRadians() {
+double Vector3::GetDirectionRadians() const {
     double angle = atan2(vec[1], vec[0]);
     return (angle > 0 ? angle : 2 * M_PI + angle);
 }

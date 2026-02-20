@@ -39,10 +39,23 @@ class EntityBase : public IEntity {
    * @brief Gets the entity's position.
    */
   virtual const double* GetPosition() const { return pos.GetArray(); }
+
+  /** 
+   * @brief Gets the entity's position as a Vector3.
+   */
+  const Vector3 GetPositionVec() const { return pos; }
+
+
   /**
    * @brief Gets the entity's direction as a unit vector with 3 components.
    */
   virtual const double* GetDirection() const { return dir.GetArray(); }
+ 
+  /** 
+   * @brief Gets the entity's position as a Vector3.
+   */
+  const Vector3 GetDirectionVec() const { return dir; }
+
 
   /**
    * @brief Gets the entitiy's current speed.

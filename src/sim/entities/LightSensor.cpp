@@ -18,11 +18,11 @@ LightSensor::LightSensor(SimulationModel *simulationModel, Braitenberg *host, ch
 
 double LightSensor::GetReading() {
     // Calculate current position
-    const double *hostPositionArray = host->GetPosition();
-    Vector3 hostPosition = Vector3(hostPositionArray[0], hostPositionArray[1], hostPositionArray[2]);
+    const Vector3 hostPosition = host->GetPositionVec();
+    const Vector3 hostDirection = host->GetDirectionVec();
+    double hostAngle = hostDirection.GetDirectionRadians();
+
     double dAngle = 40 * (side == 'r' ? -1 : 1) * M_PI / 180;
-    const double *angleArray = host->GetDirection();
-    Vector3 hostDirection = Vector3();
     double dx = cos(dAngle) * host->GetRadius();
     double dy = sin(dAngle) * host->GetRadius();
     Vector3 dPos = Vector3(dx, dy, 0);
