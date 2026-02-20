@@ -79,6 +79,30 @@ class Vector3 {
    */
   const double* GetArray() const { return vec; }
 
+  /**
+   * Returns the x value.
+   * @return The x value as a double.
+   */
+  double GetX() { return vec[0]; }
+
+  /**
+   * Returns the x value.
+   * @return The x value as a double.
+   */
+  double GetY() { return vec[1]; }
+
+  /**
+   * Returns the x value.
+   * @return The x value as a double.
+   */
+  double GetZ() { return vec[2]; }
+
+  /**
+   * Gets the angle of the xy components,
+   * from the +x axis, counterclockwise, in radians.
+   */
+  double GetDirectionRadians() {}
+
  private:
   double vec[3];
 };

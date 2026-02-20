@@ -1,4 +1,4 @@
-FROM ubuntu:22.04 as env
+FROM ubuntu:22.04 AS env
 
 RUN groupdel dialout
 
