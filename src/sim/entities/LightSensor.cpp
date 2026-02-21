@@ -18,12 +18,11 @@ LightSensor::LightSensor(SimulationModel *simulationModel, char side):
 double LightSensor::GetReading(Vector3 hostPosition, Vector3 hostDirection, double hostRadius) {
     // Calculate current position
     double hostAngle = hostDirection.GetDirectionRadians();
-
-    double dAngle = 40 * (side == 'r' ? -1 : 1) * M_PI / 180;
-    double dx = cos(dAngle) * hostRadius;
-    double dy = sin(dAngle) * hostRadius;
-    Vector3 dPos = Vector3(dx, dy, 0);
-    Vector3 pos = hostPosition + pos;
+    double dAngle = (side == 'l' ? 40 : -40) * M_PI / 180;
+    double dX = std::cos(hostAngle + dAngle) * hostRadius;
+    double dY = std::sin(hostAngle + dAngle) * hostRadius;
+    Vector3 dPos = Vector3(dX, dY, 0);
+    Vector3 pos = hostPosition + dPos;
 
     // Find the closest light
     double closestDistance = -1;
