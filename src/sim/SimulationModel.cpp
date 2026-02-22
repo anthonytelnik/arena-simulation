@@ -3,6 +3,7 @@
 #include <iostream>
 
 #include "sim/entities/Robot.h"
+#include "sim/entities/Light.h"
 
 SimulationModel::SimulationModel() {}
 
@@ -42,6 +43,12 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
                      Vector3(dir[0], dir[1], dir[2]).Normalized(),
                      data["radius"], width, height,
                      data["motion"]);
+  }
+  else if (data["type"] == "light") {
+    json pos = data["position"];
+    return new Light(Vector3(pos[0], pos[1], pos[2]),
+                      data["radius"],
+                      data["motion"]);
   }
 
   return nullptr;
