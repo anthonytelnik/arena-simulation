@@ -30,7 +30,7 @@
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dyellow.png",
-            "motion": {"type": "agression", "maxSpeed" : 50.0},
+            "motion": {"type": "aggression", "maxSpeed" : 50.0},
             "position" : [500.0, 350.0, 0], 
             "direction" : [-1.0, 0.0, 0],
             "radius" : 30.0

@@ -1,7 +1,7 @@
 /**
  * @file Braitenberg.cpp
  * 
- * @author Bailey Loso
+ * @author Bailey Loso and Anthony Telnik
  */
 #include "sim/entities/Braitenberg.h"
 #include <iostream>
@@ -22,22 +22,39 @@ Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth
 void Braitenberg::Update(double dt) {
     collisionTime += dt;
 
-    // Check if the BV has collided with the wall
-    if (pos[0] > arenaWidth - radius || pos[1] > arenaHeight - radius ||
-        pos[0] < radius || pos[1] < radius) {
-            collisionMode = true;
-            collisionTime = 0.0;
-
-            velocityLeft = velocityLeft * -1.0;
-            velocityRight = velocityRight * -1.0;
-            ddk.Update(dt, velocityLeft, velocityRight, pos, velocity);
-            dir = dir.Normalized();
-            ddk.SetDirection(dir);
-            return;
+    // Check if the BV has collided with the wall and clamps position in case of collision errors.
+    ddk.Update(dt, velocityLeft, velocityRight, pos, velocity);
+    bool collided = false;
+    if (pos[0] > arenaWidth - radius) {
+        pos[0] = arenaWidth - radius;
+        collided = true;
     }
+    if (pos[0] < radius) {
+        pos[0] = radius;
+        collided = true;
+    }
+    if (pos[1] > arenaHeight - radius) {
+        pos[1] = arenaHeight - radius;
+        collided = true;
+    }
+    if (pos[1] < radius) {
+        pos[1] = radius;
+        collided = true;
+    }
+    if (collided) {
+        collisionMode = true;
+        collisionTime = 0.0;
+        velocityLeft *= -1.0;
+        velocityRight *= -1.0;
+        velocity = velocity * -1.0;
+        // Re-sync the DDK so that the position is corrected after clamping
+        ddk = DifferentialDriveKinematics(radius, pos, dir);
+    }
+    dir = dir.Normalized();
+    ddk.SetDirection(dir);
 
-    // Rotate the BV 45 degrees 2 seconds after a wall collision.
-    if (collisionMode && collisionTime > 1.0) {
+    // Rotate the BV 45 degrees 0.5 seconds after a wall collision.
+    if (collisionMode && collisionTime > 0.5) {
         collisionMode = false;
         double angle = M_PI / 4.0;
         double dx = dir[0] * std::cos(angle) - dir[1] * std::sin(angle);
@@ -62,7 +79,7 @@ void Braitenberg::Update(double dt) {
             velocityLeft = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
             velocityRight = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         }
-        else if (motion == "aggression" || motion == "agression") {
+        else if (motion == "aggression") {
             velocityLeft = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
             velocityRight = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         }
