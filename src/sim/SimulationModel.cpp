@@ -3,7 +3,11 @@
 #include <iostream>
 
 #include "sim/entities/Robot.h"
+
+#include "sim/entities/Keyboard.h"
+
 #include "sim/entities/Light.h"
+
 
 SimulationModel::SimulationModel() {}
 
@@ -39,10 +43,22 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   if (data["type"] == "robot") {
     json pos = data["position"];
     json dir = data["direction"];
-    return new Robot(Vector3(pos[0], pos[1], pos[2]),
-                     Vector3(dir[0], dir[1], dir[2]).Normalized(),
-                     data["radius"], width, height,
-                     data["motion"]);
+
+      if (data.contains("motion") && data["motion"].contains("type") &&
+          data["motion"]["type"] == "keyboard") {
+      return new KeyboardRobot(Vector3(pos[0], pos[1], pos[2]),
+        Vector3(dir[0], dir[1], dir[2]).Normalized(),
+        data["radius"], width, height,
+        data["motion"],
+        &this->input_map
+      );
+    } else {
+      return new Robot(Vector3(pos[0], pos[1], pos[2]),
+        Vector3(dir[0], dir[1], dir[2]).Normalized(),
+        data["radius"], width, height,
+        data["motion"]
+      );
+    }
   }
   else if (data["type"] == "light") {
     json pos = data["position"];
@@ -57,7 +73,10 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
 void SimulationModel::AddEntity(IEntity* entity) { entities.push_back(entity); }
 
 void SimulationModel::HandleEvent(const std::string& event, const json& data) {
-  if (event == "KeyUp" || event == "KeyDown") {
-    //std::cout << event << " " << data << std::endl;
+  // see input_map explanation in SimulationModel.h
+  if (event == "KeyUp") {
+    input_map[data["key"]] = false;
+  } else if (event == "KeyDown") {
+    input_map[data["key"]] = true;
   }
 }
