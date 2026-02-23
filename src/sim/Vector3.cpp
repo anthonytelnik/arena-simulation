@@ -18,19 +18,19 @@ Vector3::Vector3(double x, double y, double z) {
     vec[2] = z;
 }
 
-Vector3 Vector3::operator*(double val) {
+Vector3 Vector3::operator*(double val) const {
     return Vector3(vec[0] * val, vec[1] * val, vec[2] * val);
 }
 
-Vector3 Vector3::operator/(double val) {
+Vector3 Vector3::operator/(double val) const {
     return Vector3(vec[0] / val, vec[1] / val, vec[2] / val);
 }
 
-Vector3 Vector3::operator+(const Vector3 v) {
+Vector3 Vector3::operator+(const Vector3 v) const {
     return Vector3(vec[0] + v[0], vec[1] + v[1], vec[2] + v[2]);
 }
 
-Vector3 Vector3::operator-(const Vector3 v) {
+Vector3 Vector3::operator-(const Vector3 v) const {
     return Vector3(vec[0] - v[0], vec[1] - v[1], vec[2] - v[2]);
 }
 
@@ -44,4 +44,9 @@ Vector3 Vector3::Normalized() {
         return Vector3(1.0, 0.0, 0.0);
     }
     return (*this) / l;
+}
+
+double Vector3::GetDirectionRadians() const {
+    double angle = atan2(vec[1], vec[0]);
+    return (angle > 0 ? angle : 2 * M_PI + angle);
 }

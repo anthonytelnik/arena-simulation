@@ -39,28 +39,28 @@ class Vector3 {
    * @param val Scalar value to multiply with
    * @return New Vector3 that is the result of the multiplication
    */
-  Vector3 operator*(double val);
+  Vector3 operator*(double val) const;
 
   /**
    * @brief Override / operator
    * @param val Scalar value to divide by
    * @return New Vector3 that is the result of the division
    */
-  Vector3 operator/(double val);
+  Vector3 operator/(double val) const;
 
   /**
    * @brief Override + operator
    * @param v Vector3 to add
    * @return New Vector3 that is the result of the addition
    */
-  Vector3 operator+(const Vector3 v);
+  Vector3 operator+(const Vector3 v) const;
 
   /**
    * @brief Override - operator
    * @param v Vector3 to subtract
    * @return New Vector3 that is the result of the subtraction
    */
-  Vector3 operator-(const Vector3 v);
+  Vector3 operator-(const Vector3 v) const;
 
   /**
    * @brief Represents an abstract simulation model that contains entities in a scene.
@@ -78,6 +78,12 @@ class Vector3 {
    * @return A double array.
    */
   const double* GetArray() const { return vec; }
+
+  /**
+   * Gets the angle of the xy components,
+   * from the +x axis, counterclockwise, in radians.
+   */
+  double GetDirectionRadians() const;
 
  private:
   double vec[3];
