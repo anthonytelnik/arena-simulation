@@ -35,7 +35,8 @@ void Braitenberg::Update(double dt) {
             return;
     }
 
-    if (collisionMode && collisionTime > 2.0) {
+    // Rotate the BV 45 degrees 2 seconds after a wall collision.
+    if (collisionMode && collisionTime > 1.0) {
         collisionMode = false;
         double angle = M_PI / 4.0;
         double dx = dir[0] * std::cos(angle) - dir[1] * std::sin(angle);
@@ -44,6 +45,7 @@ void Braitenberg::Update(double dt) {
         dir[1] = dy;
         dir = dir.Normalized();
     }
+
     if (!collisionMode) {
         if (motion == "explore") {
         // std::cout << rightSensor.GetReading(this->pos, this->dir, radius) << std::endl;
