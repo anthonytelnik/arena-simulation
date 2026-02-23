@@ -40,7 +40,7 @@ class Braitenberg: public EntityBase {
         double maxSpeed;
         double velocityLeft;
         double velocityRight;
-        double radius;
+        // double radius;
         double arenaHeight;
         double arenaWidth;
         double collisionTime;
