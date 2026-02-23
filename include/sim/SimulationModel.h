@@ -63,6 +63,11 @@ class SimulationModel : public ISimulationModel {
   int width;
   int height;
   std::vector<IEntity*> entities;
+  // this method makes it easier to scale and is
+  // able to handle robots with overlapping input
+  // keys efficiently(for whatever reason). All
+  // keyboard robots have a R/O view of this map.
+  std::unordered_map<std::string, bool> input_map;
 };
 
 #endif
