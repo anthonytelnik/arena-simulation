@@ -31,6 +31,7 @@ void Braitenberg::Update(double dt) {
             velocityLeft = velocityLeft * -1.0;
             velocityRight = velocityRight * -1.0;
             ddk.Update(dt, velocityLeft, velocityRight, pos, velocity);
+            dir = dir.Normalized();
             ddk.SetDirection(dir);
             return;
     }
@@ -44,6 +45,7 @@ void Braitenberg::Update(double dt) {
         dir[0] = dx;
         dir[1] = dy;
         dir = dir.Normalized();
+        ddk.SetDirection(dir);
     }
 
     if (!collisionMode) {
@@ -57,12 +59,12 @@ void Braitenberg::Update(double dt) {
             velocityRight  = std::min(1.0 / rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed); 
         }
         else if (motion == "fear") {
-            velocityLeft = leftSensor.GetReading(this->pos, this->dir, radius);
-            velocityRight = rightSensor.GetReading(this->pos, this->dir, radius);
+            velocityLeft = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
+            velocityRight = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         }
         else if (motion == "aggression" || motion == "agression") {
-            velocityLeft = rightSensor.GetReading(this->pos, this->dir, radius);
-            velocityRight = leftSensor.GetReading(this->pos, this->dir, radius);
+            velocityLeft = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
+            velocityRight = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         }
         // BV shouldn't update if set to default.
         else if (motion == "default") {}
