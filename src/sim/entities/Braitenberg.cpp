@@ -33,6 +33,7 @@ void Braitenberg::Update(double dt) {
     }
 
     if (motion == "explore") {
+        // std::cout << rightSensor.GetReading(this->pos, this->dir, radius) << std::endl;
         velocityLeft = std::min(1.0 / rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         velocityRight = std::min(1.0 / leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
     }
@@ -44,16 +45,17 @@ void Braitenberg::Update(double dt) {
         velocityLeft = leftSensor.GetReading(this->pos, this->dir, radius);
         velocityRight = rightSensor.GetReading(this->pos, this->dir, radius);
     }
-    else if (motion == "aggression") {
+    else if (motion == "aggression" || motion == "agression") {
         velocityLeft = rightSensor.GetReading(this->pos, this->dir, radius);
         velocityRight = leftSensor.GetReading(this->pos, this->dir, radius);
     }
     // BV shouldn't update if set to default.
     else if (motion == "default") {}
     else {
-        std::cout << "Invalid Braitenberg robot type.";
+        std::cout << "Invalid Braitenberg robot type." << std::endl;
     }
     ddk.Update(dt, velocityLeft, velocityRight, this->pos, velocity);
+    dir = velocity.Normalized();
     ddk.SetDirection(this->dir);
     return;
 }
