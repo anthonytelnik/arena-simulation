@@ -4,6 +4,8 @@
 
 #include "sim/entities/Robot.h"
 #include "sim/entities/Braitenberg.h"
+#include "sim/entities/Light.h"
+
 
 SimulationModel::SimulationModel() {}
 
@@ -44,6 +46,7 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
                      data["radius"], width, height,
                      data["motion"]);
   }
+
   else if (data["type"] == "bv") {
     json pos = data["position"];
     json dir = data["direction"];
@@ -52,6 +55,14 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     return new Braitenberg(Vector3(pos[0], pos[1], pos[2]),
                           Vector3(dir[0], dir[1], dir[2]).Normalized(),
                           data["radius"], width, height, data["motion"], const_cast<SimulationModel*> (this));
+  }
+  
+  else if (data["type"] == "light") {
+    json pos = data["position"];
+    return new Light(Vector3(pos[0], pos[1], pos[2]),
+                      data["radius"],
+                      data["motion"]);
+
   }
 
   return nullptr;
