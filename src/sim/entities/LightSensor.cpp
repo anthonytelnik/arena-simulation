@@ -11,7 +11,7 @@
 #include <vector>
 #include <cmath>
 
-LightSensor::LightSensor(SimulationModel *simulationModel, char side):
+LightSensor::LightSensor(const SimulationModel *simulationModel, char side):
     simulationModel(simulationModel),
     side(side) {}
 

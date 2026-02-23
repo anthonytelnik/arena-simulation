@@ -51,10 +51,9 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     json pos = data["position"];
     json dir = data["direction"];
     
-    // const_cast to properly pass down this SimulationModel down to LightSensor through Braitenberg
     return new Braitenberg(Vector3(pos[0], pos[1], pos[2]),
                           Vector3(dir[0], dir[1], dir[2]).Normalized(),
-                          data["radius"], width, height, data["motion"], const_cast<SimulationModel*> (this));
+                          data["radius"], width, height, data["motion"], this);
   }
   
   else if (data["type"] == "light") {

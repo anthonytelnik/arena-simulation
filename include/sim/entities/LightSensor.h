@@ -20,7 +20,7 @@ class LightSensor {
          * @param side A character representing whether the sensor is on the
          * left ('l') or right ('r') side of the vehicle.
          */
-        LightSensor(SimulationModel *simulationModel, char side);
+        LightSensor(const SimulationModel *simulationModel, char side);
 
         /**
          * Gets the sensor reading. Returns a double greater than 0.
@@ -31,7 +31,7 @@ class LightSensor {
          */
         double GetReading(Vector3 hostPosition, Vector3 hostDirection, double hostRadius);
     private:
-        SimulationModel *simulationModel;
+        const SimulationModel *simulationModel;
         char side; 
 };
 
