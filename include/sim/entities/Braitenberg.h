@@ -22,7 +22,7 @@ class Braitenberg: public EntityBase {
     /**
      * @brief Initialize a Braitenberg robot with a behavior.
      */
-    Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim);
+    Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, SimulationModel *sim);
 
    /**
     * @brief Update the Braitenberg robot over time
@@ -40,7 +40,6 @@ class Braitenberg: public EntityBase {
         double maxSpeed;
         double velocityLeft;
         double velocityRight;
-        // double radius;
         double arenaHeight;
         double arenaWidth;
         double collisionTime;

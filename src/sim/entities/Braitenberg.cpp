@@ -6,14 +6,13 @@
 #include "sim/entities/Braitenberg.h"
 #include <iostream>
 
-Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim):
-    velocityLeft(1.0), velocityRight(1.0), velocity(1.0, 1.0, 0.0),
+Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, SimulationModel *sim):
+   velocityLeft(1.0), velocityRight(1.0), velocity(1.0, 1.0, 0.0),
     arenaWidth(arenaWidth), arenaHeight(arenaHeight), maxSpeed(motion["maxSpeed"]),
     collisionMode(false), collisionTime(0.0), motion(motion["type"]), ddk(rad, pos, dir), leftSensor(sim, 'l'), rightSensor(sim, 'r') {
         SetType<Braitenberg>("bv");
         this->pos = pos;
         this->dir = dir;
-
         this->radius = rad;
     }
 
