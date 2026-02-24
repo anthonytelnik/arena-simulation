@@ -1,3 +1,9 @@
+/**
+ * @file Light.h
+ * 
+ * @author Anthony Telnik
+ */
+
 #ifndef LIGHT_H_
 #define LIGHT_H_
 
@@ -11,7 +17,7 @@ public:
     /**
      * @brief Initialize the light with motion behavior.
      */
-    Light(Vector3 pos, double radius, const json& motion);
+    Light(Vector3 pos, Vector3 dir, double radius, const json& motion);
 
     /**
     * @brief Update the light over time.
@@ -20,6 +26,7 @@ public:
     void Update(double dt);
 
 private:
+    Vector3 dir;
     std::string motionType;
     // Back and fourth motion
     Vector3 p1;

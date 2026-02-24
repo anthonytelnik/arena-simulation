@@ -46,7 +46,8 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   }
   else if (data["type"] == "light") {
     json pos = data["position"];
-    return new Light(Vector3(pos[0], pos[1], pos[2]),
+    json dir = data["direction"];
+    return new Light(Vector3(pos[0], pos[1], pos[2]), Vector3(dir[0], dir[1], dir[2]),
                       data["radius"],
                       data["motion"]);
   }
