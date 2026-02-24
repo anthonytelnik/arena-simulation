@@ -52,7 +52,7 @@ void Braitenberg::Update(double dt) {
     dir = dir.Normalized();
     ddk.SetDirection(dir);
 
-    // Rotate the BV 45 degrees 0.5 seconds after a wall collision.
+    // Rotate the BV 45 degrees 1.0 seconds after a wall collision.
     if (collisionMode && collisionTime > 1.0) {
         collisionMode = false;
         double angle = M_PI / 4.0;
