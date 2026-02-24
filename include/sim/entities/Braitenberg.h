@@ -35,7 +35,7 @@ class Braitenberg: public EntityBase {
         LightSensor leftSensor;
         LightSensor rightSensor;
         Vector3 velocity;
-        double maxSpeed;
+        double maxSpeed = 0;
         double velocityLeft;
         double velocityRight;
         double arenaHeight;
