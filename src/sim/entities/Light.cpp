@@ -1,9 +1,15 @@
+/**
+ * @file Light.cpp
+ * 
+ * @author Anthony Telnik
+ */
+
 #define _USE_MATH_DEFINES
 #include "sim/entities/Light.h"
 
 #include <cmath>
 
-Light::Light(Vector3 pos, double radius, const json& motion){
+Light::Light(Vector3 pos, Vector3 dir, double radius,  const json& motion){
 
     // Sets type and type name of entity
     SetType<Light>("Light");
@@ -38,7 +44,7 @@ Light::Light(Vector3 pos, double radius, const json& motion){
     }
 
     this->motionType = motion["type"];
-
+    this->dir = dir;
     this->pos = pos;
     this->radius = radius;
 
@@ -53,7 +59,7 @@ void Light::Update(double dt){
         // If going towards second point
         if(toP2 == true){
             // Movement to go to second point
-            Vector3 dir = (p2 - pos).Normalized();
+            dir = (p2 - pos).Normalized();
             pos = pos + (dir * speed * dt);
             // Change direction if reaches second point
             if ((p2 - pos).Length() < 1.0) {
@@ -63,7 +69,7 @@ void Light::Update(double dt){
         // If going towards first point
         else {
             // Movement to go to first point
-            Vector3 dir = (p1 - pos).Normalized();
+            dir = (p1 - pos).Normalized();
             pos = pos + (dir * speed * dt);
             // Change direction if reaches first point
             if ((p1 - pos).Length() < 1.0) {
@@ -83,5 +89,8 @@ void Light::Update(double dt){
         pos[0] = center[0] + centerRadius * cos(angle);
         pos[1] = center[1] + centerRadius * sin(angle);
         pos[2] = 0;
+
+        // Update direction based on tangent
+        dir = Vector3(-sin(angle), cos(angle), 0).Normalized();
     }
 }
