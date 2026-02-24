@@ -78,7 +78,7 @@ void Braitenberg::Update(double dt) {
             velocityLeft = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
             velocityRight = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         }
-        else if (motion == "aggression") {
+        else if (motion == "aggression" || motion == "agression") {
             velocityLeft = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
             velocityRight = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
         }
