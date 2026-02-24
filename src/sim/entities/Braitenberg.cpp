@@ -23,7 +23,6 @@ void Braitenberg::Update(double dt) {
     collisionTime += dt;
 
     // Check if the BV has collided with the wall and clamps position in case of collision errors.
-    ddk.Update(dt, velocityLeft, velocityRight, pos, velocity);
     bool collided = false;
     if (pos[0] > arenaWidth - radius) {
         pos[0] = arenaWidth - radius;
@@ -45,7 +44,7 @@ void Braitenberg::Update(double dt) {
         collisionMode = true;
         collisionTime = 0.0;
         velocityLeft *= -1.0;
-        velocityRight *= -1.0;
+        velocityRight *= -1.0; 
         velocity = velocity * -1.0;
         // Re-sync the DDK so that the position is corrected after clamping
         ddk = DifferentialDriveKinematics(radius, pos, dir);
@@ -54,7 +53,7 @@ void Braitenberg::Update(double dt) {
     ddk.SetDirection(dir);
 
     // Rotate the BV 45 degrees 0.5 seconds after a wall collision.
-    if (collisionMode && collisionTime > 0.5) {
+    if (collisionMode && collisionTime > 1.0) {
         collisionMode = false;
         double angle = M_PI / 4.0;
         double dx = dir[0] * std::cos(angle) - dir[1] * std::sin(angle);
