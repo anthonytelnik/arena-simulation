@@ -26,7 +26,6 @@ public:
     void Update(double dt);
 
 private:
-    Vector3 dir;
     std::string motionType;
     // Back and fourth motion
     Vector3 p1;
