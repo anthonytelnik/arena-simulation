@@ -36,7 +36,7 @@ void Braitenberg::Update(double dt) {
             return;
     }
 
-    // Rotate the BV 45 degrees 2 seconds after a wall collision.
+    // Rotate the BV 45 degrees 1 second after a wall collision.
     if (collisionMode && collisionTime > 1.0) {
         collisionMode = false;
         double angle = M_PI / 4.0;
@@ -50,21 +50,20 @@ void Braitenberg::Update(double dt) {
 
     if (!collisionMode) {
         if (motion == "explore") {
-        // std::cout << rightSensor.GetReading(this->pos, this->dir, radius) << std::endl;
-            velocityLeft = std::min(1.0 / rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
-            velocityRight = std::min(1.0 / leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
+            velocityLeft = std::min(1.0 / rightSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityRight = std::min(1.0 / leftSensor.GetReading(pos, dir, radius), maxSpeed);
         }
         else if (motion == "love") {
-            velocityLeft  = std::min(1.0 / leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
-            velocityRight  = std::min(1.0 / rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed); 
+            velocityLeft  = std::min(1.0 / leftSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityRight  = std::min(1.0 / rightSensor.GetReading(pos, dir, radius), maxSpeed); 
         }
         else if (motion == "fear") {
-            velocityLeft = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
-            velocityRight = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
+            velocityLeft = std::min(leftSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityRight = std::min(rightSensor.GetReading(pos, dir, radius), maxSpeed);
         }
         else if (motion == "aggression" || motion == "agression") {
-            velocityLeft = std::min(rightSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
-            velocityRight = std::min(leftSensor.GetReading(this->pos, this->dir, radius), maxSpeed);
+            velocityLeft = std::min(rightSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityRight = std::min(leftSensor.GetReading(pos, dir, radius), maxSpeed);
         }
         // BV shouldn't update if set to default.
         else if (motion == "default") {}
@@ -72,8 +71,8 @@ void Braitenberg::Update(double dt) {
             std::cout << "Invalid Braitenberg robot type." << std::endl;
         }
     }
-    ddk.Update(dt, velocityLeft, velocityRight, this->pos, velocity);
+    ddk.Update(dt, velocityLeft, velocityRight, pos, velocity);
     dir = velocity.Normalized();
-    ddk.SetDirection(this->dir);
+    ddk.SetDirection(dir);
     return;
 }
