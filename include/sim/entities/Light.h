@@ -25,6 +25,12 @@ public:
     */
     void Update(double dt);
 
+    /**
+     * @brief Gets the entity's direction as a unit vector with 3 components.
+     */
+    const double* GetDirection() const { return dir.GetArray(); }
+ 
+
 private:
     Vector3 dir;
     std::string motionType;
