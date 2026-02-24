@@ -63,19 +63,16 @@ void KeyboardRobot::Update(double dt) {
   
   // to cancel out when a user is say pressing a and s at the same time
   int linInput = static_cast<int>(forwardsPressed) - static_cast<int>(backwardsPressed);
-  int angInput = static_cast<int>(leftPressed) - static_cast<int>(rightPressed);
+  int horizontalInput = static_cast<int>(rightPressed) - static_cast<int>(leftPressed);
   
-  if (angInput != 0) {
-      double turnRate = M_PI;
-      double angle = angInput * turnRate * dt;
-      double dx = dir[0] * std::cos(angle) - dir[1] * std::sin(angle);
-      double dy = dir[0] * std::sin(angle) + dir[1] * std::cos(angle);
+      int dy = linInput;
+      int dx = horizontalInput;
       dir[0] = dx;
       dir[1] = dy;
-      dir = dir.Normalized();
-  }
+      if (dy != 0 || dx != 0)
+      	dir = dir.Normalized();
 
-  vel = dir * (speed * linInput);
+  vel = dir * speed;
 
   // Euler Integration: Integrate position based on the velocity.
   pos = pos + vel * dt;
