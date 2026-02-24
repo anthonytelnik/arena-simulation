@@ -76,7 +76,8 @@ void Light::Update(double dt){
         if (centerRadius <= 0.0) return;
         // Circular motion calculations
         double omega = speed / centerRadius;
-        angle += omega * dt;
+        // Positive speed means clockwise
+        angle -= omega * dt;
 
         // Movement based on circular motion
         pos[0] = center[0] + centerRadius * cos(angle);
