@@ -75,7 +75,7 @@ function draw() {
 		let num = data["n"];
 		if (num < updateNum) {
 			//console.log(updateNum, num);
-			return;
+			//return;
 		}
 		drawAll(entities);
 		updating = false;
@@ -131,13 +131,13 @@ function mouseClicked() {
 		dataType: "json"
 	  });*/
 
-	api.sendPostCommand("image", {position: [1, 2, 3]}).then(function(data) {console.log(data);});
+//	api.sendPostCommand("image", {position: [1, 2, 3]}).then(function(data) {console.log(data);});
 }
 
 function keyPressed() {
-	api.sendPostCommand("keydown", {key: key, keyCode : keyCode});
+	api.sendCommand("keydown", {key: key, keyCode : keyCode});
 }
 
 function keyReleased() {
-	api.sendPostCommand("keyup", {key: key, keyCode : keyCode});
+	api.sendCommand("keyup", {key: key, keyCode : keyCode});
 }
