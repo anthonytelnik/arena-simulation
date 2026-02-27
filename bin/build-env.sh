@@ -16,6 +16,9 @@ then
 	EXTRA_SLASH="/"
 fi
 
+make clean
+dos2unix "${EXTRA_SLASH}${ROOTDIR}/bin/start.sh"
+
 docker build $1 \
 	--build-arg USER_ID="$(id -u)" \
 	--build-arg GROUP_ID="$(id -g)" \

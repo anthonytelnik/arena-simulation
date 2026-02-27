@@ -28,9 +28,10 @@ double LightSensor::GetReading(Vector3 hostPosition, Vector3 hostDirection, doub
     double closestDistance = -1;
     Light *closestLight = nullptr;
     for (IEntity *entity : simulationModel->GetEntities()) {
-        // TODO: replace with EntityBase.GetType
-        Light *light = dynamic_cast<Light*>(entity);
-        if (light) {
+        // Only look at the Light entities
+        if (entity->IsType<Light>()) {
+            Light *light = entity->AsType<Light>();
+            // Check if this light is closest
             double distance = (light->GetPositionVec() - pos).Length();
             if (closestDistance == -1 || distance < closestDistance) {
                 closestDistance = distance;
