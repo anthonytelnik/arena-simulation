@@ -41,7 +41,7 @@ void Braitenberg::Update(double dt) {
 
     velocityLeft = velocityLeft * -1.0;
     velocityRight = velocityRight * -1.0;
-    ddk.Update(dt, velocityLeft, > velocityRight, pos, velocity);
+    ddk.Update(dt, velocityLeft, velocityRight, pos, velocity);
     dir = dir.Normalized();
     ddk.SetDirection(dir);
     return;
