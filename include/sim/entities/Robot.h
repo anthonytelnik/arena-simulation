@@ -16,6 +16,12 @@ class Robot : public EntityBase {
  public:
   /**
    * @brief Initialize a robot with a motion behavior.
+   * @param pos The robot's initial position
+   * @param dir The robot's initial direction
+   * @param rad This entity's radius
+   * @param arenaWidth The width of the containing arena
+   * @param arenaHeight The width of the containing arena
+   * @param motion Json data about this entity's motion
    */
   Robot(Vector3 pos, Vector3 dir, double radius,
         double arenaWidth, double arenaHeight, const json& motion);

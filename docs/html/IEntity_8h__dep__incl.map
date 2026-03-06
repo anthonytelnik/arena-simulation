@@ -6,7 +6,7 @@
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="238,86,320,239,315,241,233,88"/>
 <area shape="rect" id="Node000003" href="$SimulationModel_8h.html" title=" " alt="" coords="28,240,200,309"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="137,206,127,241,121,239,132,205"/>
-<area shape="rect" id="Node000004" href="$Braitenberg_8h.html" title=" " alt="" coords="28,475,200,544"/>
+<area shape="rect" id="Node000004" href="$BraitenbergVehicle_8h.html" title=" " alt="" coords="7,475,221,544"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="48,320,31,338,18,359,10,377,8,392,10,407,18,425,35,451,58,473,55,477,31,455,13,428,5,409,3,392,5,375,13,356,27,335,44,316"/>
 <area shape="rect" id="Node000005" href="$LightSensor_8h.html" title=" " alt="" coords="28,357,200,427"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="117,323,117,357,111,357,111,323"/>

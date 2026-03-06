@@ -2,8 +2,8 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="228,5,400,75"/>
 <area shape="rect" id="Node000002" href="$EntityBase_8h.html" title=" " alt="" coords="228,123,400,192"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="316,89,316,122,311,122,311,89"/>
-<area shape="rect" id="Node000003" href="$Braitenberg_8h.html" title=" " alt="" coords="165,357,337,427"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,176,156,187,98,202,50,221,33,231,21,242,11,259,8,274,11,290,21,308,50,337,86,359,126,373,165,382,164,387,124,378,84,363,47,341,17,311,6,292,3,274,6,257,17,238,30,227,48,216,96,197,155,182,214,170"/>
+<area shape="rect" id="Node000003" href="$BraitenbergVehicle_8h.html" title=" " alt="" coords="144,357,358,427"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="215,176,156,187,98,202,50,221,33,231,21,242,11,259,8,274,11,290,21,308,46,334,76,354,109,368,144,378,143,383,108,373,73,358,42,338,17,311,6,292,3,274,6,257,17,238,30,227,48,216,96,197,155,182,214,170"/>
 <area shape="rect" id="Node000004" href="$Keyboard_8h_source.html" title=" " alt="" coords="32,240,204,309"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="246,201,176,242,174,238,243,197"/>
 <area shape="rect" id="Node000005" href="$Light_8h.html" title=" " alt="" coords="228,240,400,309"/>

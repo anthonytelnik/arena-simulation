@@ -18,25 +18,25 @@
 \DoxyCodeLine{00033\ }
 \DoxyCodeLine{00038\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_ae5e4c46d134e172aa688f35d9d75f817}{Update}}(\textcolor{keywordtype}{double}\ dt);}
 \DoxyCodeLine{00039\ }
-\DoxyCodeLine{00044\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classSimulationModel_ae877e4ead14c660a98427375a30c3da4}{CreateEntity}}(\textcolor{keyword}{const}\ json\&\ data)\ \textcolor{keyword}{const};}
-\DoxyCodeLine{00045\ }
-\DoxyCodeLine{00050\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_acd472302c41c7b75cdae35aa11e2bffc}{AddEntity}}(\mbox{\hyperlink{classIEntity}{IEntity}}*\ entity);}
-\DoxyCodeLine{00051\ }
-\DoxyCodeLine{00057\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_aa642156ab95f3f1d33fbc62d99abce43}{HandleEvent}}(\textcolor{keyword}{const}\ std::string\&\ event,\ \textcolor{keyword}{const}\ json\&\ data);}
-\DoxyCodeLine{00058\ \ \ }
-\DoxyCodeLine{00063\ \ \ \textcolor{keyword}{const}\ std::vector<IEntity*>\&\ \mbox{\hyperlink{classSimulationModel_aabe12d4d67d4576bdcb13a002412b290}{GetEntities}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ entities;\ \}}
-\DoxyCodeLine{00064\ }
-\DoxyCodeLine{00065\ \ \textcolor{keyword}{private}:}
-\DoxyCodeLine{00066\ \ \ \textcolor{keywordtype}{int}\ width;}
-\DoxyCodeLine{00067\ \ \ \textcolor{keywordtype}{int}\ height;}
-\DoxyCodeLine{00068\ \ \ std::vector<IEntity*>\ entities;}
-\DoxyCodeLine{00069\ \ \ \textcolor{comment}{//\ this\ method\ makes\ it\ easier\ to\ scale\ and\ is}}
-\DoxyCodeLine{00070\ \ \ \textcolor{comment}{//\ able\ to\ handle\ robots\ with\ overlapping\ input}}
-\DoxyCodeLine{00071\ \ \ \textcolor{comment}{//\ keys\ efficiently(for\ whatever\ reason).\ All}}
-\DoxyCodeLine{00072\ \ \ \textcolor{comment}{//\ keyboard\ robots\ have\ a\ R/O\ view\ of\ this\ map.}}
-\DoxyCodeLine{00073\ \ \ std::unordered\_map<std::string,\ bool>\ input\_map;}
-\DoxyCodeLine{00074\ \};}
-\DoxyCodeLine{00075\ }
-\DoxyCodeLine{00076\ \textcolor{preprocessor}{\#endif}}
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classSimulationModel_ae877e4ead14c660a98427375a30c3da4}{CreateEntity}}(\textcolor{keyword}{const}\ json\&\ data)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_acd472302c41c7b75cdae35aa11e2bffc}{AddEntity}}(\mbox{\hyperlink{classIEntity}{IEntity}}*\ entity);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_aa642156ab95f3f1d33fbc62d99abce43}{HandleEvent}}(\textcolor{keyword}{const}\ std::string\&\ event,\ \textcolor{keyword}{const}\ json\&\ data);}
+\DoxyCodeLine{00059\ \ \ }
+\DoxyCodeLine{00064\ \ \ \textcolor{keyword}{const}\ std::vector<IEntity*>\&\ \mbox{\hyperlink{classSimulationModel_aabe12d4d67d4576bdcb13a002412b290}{GetEntities}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ entities;\ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00067\ \ \ \textcolor{keywordtype}{int}\ width;}
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{int}\ height;}
+\DoxyCodeLine{00069\ \ \ std::vector<IEntity*>\ entities;}
+\DoxyCodeLine{00070\ \ \ \textcolor{comment}{//\ this\ method\ makes\ it\ easier\ to\ scale\ and\ is}}
+\DoxyCodeLine{00071\ \ \ \textcolor{comment}{//\ able\ to\ handle\ robots\ with\ overlapping\ input}}
+\DoxyCodeLine{00072\ \ \ \textcolor{comment}{//\ keys\ efficiently(for\ whatever\ reason).\ All}}
+\DoxyCodeLine{00073\ \ \ \textcolor{comment}{//\ keyboard\ robots\ have\ a\ R/O\ view\ of\ this\ map.}}
+\DoxyCodeLine{00074\ \ \ std::unordered\_map<std::string,\ bool>\ input\_map;}
+\DoxyCodeLine{00075\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#endif}}
 
 \end{DoxyCode}

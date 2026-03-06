@@ -109,9 +109,8 @@ Collaboration diagram for Robot:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a69f8995aa6499456b1d1cd74b25c0309" id="r_a69f8995aa6499456b1d1cd74b25c0309"><td class="memItemLeft" align="right" valign="top"><a id="a69f8995aa6499456b1d1cd74b25c0309" name="a69f8995aa6499456b1d1cd74b25c0309"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Robot</b> (<a class="el" href="classVector3.html">Vector3</a> pos, <a class="el" href="classVector3.html">Vector3</a> dir, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> radius, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> arenaWidth, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> arenaHeight, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">const</a> json &amp;motion)</td></tr>
-<tr class="memdesc:a69f8995aa6499456b1d1cd74b25c0309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize a robot with a motion behavior. <br /></td></tr>
+<tr class="memitem:a69f8995aa6499456b1d1cd74b25c0309" id="r_a69f8995aa6499456b1d1cd74b25c0309"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRobot.html#a69f8995aa6499456b1d1cd74b25c0309">Robot</a> (<a class="el" href="classVector3.html">Vector3</a> pos, <a class="el" href="classVector3.html">Vector3</a> dir, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> radius, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> arenaWidth, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> arenaHeight, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">const</a> json &amp;motion)</td></tr>
+<tr class="memdesc:a69f8995aa6499456b1d1cd74b25c0309"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize a robot with a motion behavior.  <br /></td></tr>
 <tr class="separator:a69f8995aa6499456b1d1cd74b25c0309"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a3c3d2d0837b61ba09c44c35e85a42f4a" id="r_a3c3d2d0837b61ba09c44c35e85a42f4a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classRobot.html#a3c3d2d0837b61ba09c44c35e85a42f4a">Update</a> (<a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">dt</a>)</td></tr>
 <tr class="memdesc:a3c3d2d0837b61ba09c44c35e85a42f4a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update a robot over time.  <br /></td></tr>
@@ -201,7 +200,73 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td><
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Defines a robot that can move around in an arena. </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a69f8995aa6499456b1d1cd74b25c0309" name="a69f8995aa6499456b1d1cd74b25c0309"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a69f8995aa6499456b1d1cd74b25c0309">&#9670;&#160;</a></span>Robot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Robot::Robot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classVector3.html">Vector3</a>&#160;</td>
+          <td class="paramname"><em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classVector3.html">Vector3</a>&#160;</td>
+          <td class="paramname"><em>dir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a>&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a>&#160;</td>
+          <td class="paramname"><em>arenaWidth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a>&#160;</td>
+          <td class="paramname"><em>arenaHeight</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">const</a> json &amp;&#160;</td>
+          <td class="paramname"><em>motion</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialize a robot with a motion behavior. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pos</td><td>The robot's initial position </td></tr>
+    <tr><td class="paramname">dir</td><td>The robot's initial direction </td></tr>
+    <tr><td class="paramname">rad</td><td>This entity's radius </td></tr>
+    <tr><td class="paramname">arenaWidth</td><td>The width of the containing arena </td></tr>
+    <tr><td class="paramname">arenaHeight</td><td>The width of the containing arena </td></tr>
+    <tr><td class="paramname">motion</td><td>Json data about this entity's motion </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
 <a id="a3c3d2d0837b61ba09c44c35e85a42f4a" name="a3c3d2d0837b61ba09c44c35e85a42f4a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3c3d2d0837b61ba09c44c35e85a42f4a">&#9670;&#160;</a></span>Update()</h2>
 

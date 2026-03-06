@@ -30,8 +30,7 @@ Collaboration diagram for Robot\+:\nopagebreak
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{classRobot_a69f8995aa6499456b1d1cd74b25c0309}\label{classRobot_a69f8995aa6499456b1d1cd74b25c0309} 
-{\bfseries Robot} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} radius, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Width, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Height, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion)
+\mbox{\hyperlink{classRobot_a69f8995aa6499456b1d1cd74b25c0309}{Robot}} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} radius, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Width, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Height, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion)
 \begin{DoxyCompactList}\small\item\em Initialize a robot with a motion behavior. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})
 \begin{DoxyCompactList}\small\item\em Update a robot over time. \end{DoxyCompactList}\end{DoxyCompactItemize}
@@ -99,6 +98,34 @@ std\+::string {\bfseries name}
 
 \doxysubsection{Detailed Description}
 Defines a robot that can move around in an arena. 
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classRobot_a69f8995aa6499456b1d1cd74b25c0309}\label{classRobot_a69f8995aa6499456b1d1cd74b25c0309} 
+\index{Robot@{Robot}!Robot@{Robot}}
+\index{Robot@{Robot}!Robot@{Robot}}
+\doxysubsubsection{\texorpdfstring{Robot()}{Robot()}}
+{\footnotesize\ttfamily Robot\+::\+Robot (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{dir,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{radius,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Width,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Height,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&}]{motion }\end{DoxyParamCaption})}
+
+
+
+Initialize a robot with a motion behavior. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & The robot\textquotesingle{}s initial position \\
+\hline
+{\em dir} & The robot\textquotesingle{}s initial direction \\
+\hline
+{\em rad} & This entity\textquotesingle{}s radius \\
+\hline
+{\em arena\+Width} & The width of the containing arena \\
+\hline
+{\em arena\+Height} & The width of the containing arena \\
+\hline
+{\em motion} & Json data about this entity\textquotesingle{}s motion \\
+\hline
+\end{DoxyParams}
+
 
 \doxysubsection{Member Function Documentation}
 \Hypertarget{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}\label{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a} 

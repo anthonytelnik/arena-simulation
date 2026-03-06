@@ -40,6 +40,7 @@ class SimulationModel : public ISimulationModel {
   /**
    * @brief Creates an entity based on json data structure.
    * @param data Data structure for an entity.
+   * @return A new Entity from this json data.
    */
   virtual IEntity* CreateEntity(const json& data) const;
 

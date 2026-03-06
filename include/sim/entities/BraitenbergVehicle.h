@@ -1,5 +1,5 @@
 /**
- * @file Braitenberg.h
+ * @file BraitenbergVehicle.h
  * 
  * @author Bailey Loso
  */
