@@ -1,0 +1,173 @@
+\doxysection{Simulation\+Model Class Reference}
+\hypertarget{classSimulationModel}{}\label{classSimulationModel}\index{SimulationModel@{SimulationModel}}
+
+
+Inheritance diagram for Simulation\+Model\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=182pt]{classSimulationModel__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Simulation\+Model\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=182pt]{classSimulationModel__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classSimulationModel_a1e2444947af649ab69c4a8b4f56d040d}\label{classSimulationModel_a1e2444947af649ab69c4a8b4f56d040d} 
+{\bfseries Simulation\+Model} ()
+\begin{DoxyCompactList}\small\item\em Simulation model constructor. \end{DoxyCompactList}\item 
+\Hypertarget{classSimulationModel_afaa9224f88d209c9dc37b1c549d6fbef}\label{classSimulationModel_afaa9224f88d209c9dc37b1c549d6fbef} 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+Simulation\+Model} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor is needed for dynamic memory management in inherited classes. \end{DoxyCompactList}\item 
+virtual json \mbox{\hyperlink{classSimulationModel_a173fd1e21cf43ef02baa87b7524b148a}{Create\+Scene}} (const json \&data)
+\begin{DoxyCompactList}\small\item\em Creates a scene for a simulation (e.\+g. sets boundaries and initial entities). \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classSimulationModel_ae5e4c46d134e172aa688f35d9d75f817}{Update}} (double dt)
+\begin{DoxyCompactList}\small\item\em Updates a simulation by incrementing the time. \end{DoxyCompactList}\item 
+virtual \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classSimulationModel_ae877e4ead14c660a98427375a30c3da4}{Create\+Entity}} (const json \&data) const
+\begin{DoxyCompactList}\small\item\em Creates an entity based on json data structure. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classSimulationModel_acd472302c41c7b75cdae35aa11e2bffc}{Add\+Entity}} (\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}entity)
+\begin{DoxyCompactList}\small\item\em Adds an entity to the simulation model. \end{DoxyCompactList}\item 
+virtual void \mbox{\hyperlink{classSimulationModel_aa642156ab95f3f1d33fbc62d99abce43}{Handle\+Event}} (const std\+::string \&event, const json \&data)
+\begin{DoxyCompactList}\small\item\em Handles input events (e.\+g. keyboard or mouse input). Events can also be generic external input. \end{DoxyCompactList}\item 
+const std\+::vector$<$ \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} $>$ \& \mbox{\hyperlink{classSimulationModel_aabe12d4d67d4576bdcb13a002412b290}{Get\+Entities}} () const
+\begin{DoxyCompactList}\small\item\em Gets all the entities in the simulation. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classISimulationModel}{ISimulation\+Model}}}
+\begin{DoxyCompactItemize}
+\item 
+virtual {\bfseries \texorpdfstring{$\sim$}{\string~}\+ISimulation\+Model} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor is needed for dynamic memory management in inherited classes. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classSimulationModel_acd472302c41c7b75cdae35aa11e2bffc}\label{classSimulationModel_acd472302c41c7b75cdae35aa11e2bffc} 
+\index{SimulationModel@{SimulationModel}!AddEntity@{AddEntity}}
+\index{AddEntity@{AddEntity}!SimulationModel@{SimulationModel}}
+\doxysubsubsection{\texorpdfstring{AddEntity()}{AddEntity()}}
+{\footnotesize\ttfamily virtual void Simulation\+Model\+::\+Add\+Entity (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*}}]{entity }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Adds an entity to the simulation model. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em entity} & An entity object. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classISimulationModel_ad87b026d72745c11c8300f6b44f4a84b}{ISimulation\+Model}}.
+
+\Hypertarget{classSimulationModel_ae877e4ead14c660a98427375a30c3da4}\label{classSimulationModel_ae877e4ead14c660a98427375a30c3da4} 
+\index{SimulationModel@{SimulationModel}!CreateEntity@{CreateEntity}}
+\index{CreateEntity@{CreateEntity}!SimulationModel@{SimulationModel}}
+\doxysubsubsection{\texorpdfstring{CreateEntity()}{CreateEntity()}}
+{\footnotesize\ttfamily virtual \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} Simulation\+Model\+::\+Create\+Entity (\begin{DoxyParamCaption}\item[{const json \&}]{data }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates an entity based on json data structure. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Data structure for an entity. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classISimulationModel_a40d028296a2c6accc8719dfae5bb8665}{ISimulation\+Model}}.
+
+\Hypertarget{classSimulationModel_a173fd1e21cf43ef02baa87b7524b148a}\label{classSimulationModel_a173fd1e21cf43ef02baa87b7524b148a} 
+\index{SimulationModel@{SimulationModel}!CreateScene@{CreateScene}}
+\index{CreateScene@{CreateScene}!SimulationModel@{SimulationModel}}
+\doxysubsubsection{\texorpdfstring{CreateScene()}{CreateScene()}}
+{\footnotesize\ttfamily virtual json Simulation\+Model\+::\+Create\+Scene (\begin{DoxyParamCaption}\item[{const json \&}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Creates a scene for a simulation (e.\+g. sets boundaries and initial entities). 
+
+
+\begin{DoxyParams}{Parameters}
+{\em data} & Data structure that stores scene data using json library. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+Modifications to the scene based on the simulation. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classISimulationModel_ab06a3b39b99ecba58742a81f3b7647a0}{ISimulation\+Model}}.
+
+\Hypertarget{classSimulationModel_aabe12d4d67d4576bdcb13a002412b290}\label{classSimulationModel_aabe12d4d67d4576bdcb13a002412b290} 
+\index{SimulationModel@{SimulationModel}!GetEntities@{GetEntities}}
+\index{GetEntities@{GetEntities}!SimulationModel@{SimulationModel}}
+\doxysubsubsection{\texorpdfstring{GetEntities()}{GetEntities()}}
+{\footnotesize\ttfamily const std\+::vector$<$ \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} $>$ \& Simulation\+Model\+::\+Get\+Entities (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Gets all the entities in the simulation. 
+
+\begin{DoxyReturn}{Returns}
+A vector of entities. 
+\end{DoxyReturn}
+
+
+Implements \mbox{\hyperlink{classISimulationModel_af3cbd0d234e3a921547f527e9aaaaee2}{ISimulation\+Model}}.
+
+\Hypertarget{classSimulationModel_aa642156ab95f3f1d33fbc62d99abce43}\label{classSimulationModel_aa642156ab95f3f1d33fbc62d99abce43} 
+\index{SimulationModel@{SimulationModel}!HandleEvent@{HandleEvent}}
+\index{HandleEvent@{HandleEvent}!SimulationModel@{SimulationModel}}
+\doxysubsubsection{\texorpdfstring{HandleEvent()}{HandleEvent()}}
+{\footnotesize\ttfamily virtual void Simulation\+Model\+::\+Handle\+Event (\begin{DoxyParamCaption}\item[{const std\+::string \&}]{event,  }\item[{const json \&}]{data }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Handles input events (e.\+g. keyboard or mouse input). Events can also be generic external input. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em event} & The event name. \\
+\hline
+{\em data} & Additional event data. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classISimulationModel_a709005289b0caf71453ae0003360ad69}{ISimulation\+Model}}.
+
+\Hypertarget{classSimulationModel_ae5e4c46d134e172aa688f35d9d75f817}\label{classSimulationModel_ae5e4c46d134e172aa688f35d9d75f817} 
+\index{SimulationModel@{SimulationModel}!Update@{Update}}
+\index{Update@{Update}!SimulationModel@{SimulationModel}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily virtual void Simulation\+Model\+::\+Update (\begin{DoxyParamCaption}\item[{double}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Updates a simulation by incrementing the time. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & A time delta from the last time Update was called. \\
+\hline
+\end{DoxyParams}
+
+
+Implements \mbox{\hyperlink{classISimulationModel_a826e2b6dfdd8104785755230b45a3965}{ISimulation\+Model}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/loso0017/team-\/001-\/29-\/project/include/sim/\mbox{\hyperlink{SimulationModel_8h}{Simulation\+Model.\+h}}\end{DoxyCompactItemize}

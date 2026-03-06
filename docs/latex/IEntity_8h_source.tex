@@ -1,0 +1,58 @@
+\doxysection{IEntity.\+h}
+\hypertarget{IEntity_8h_source}{}\label{IEntity_8h_source}\index{/home/loso0017/team-\/001-\/29-\/project/include/core/IEntity.h@{/home/loso0017/team-\/001-\/29-\/project/include/core/IEntity.h}}
+\mbox{\hyperlink{IEntity_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ IENTITY\_H\_}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ IENTITY\_H\_}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ <typeinfo>}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{comment}{//\ Json\ library}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}json.hpp"{}}}
+\DoxyCodeLine{00015\ \textcolor{keyword}{using\ }json\ =\ nlohmann::json;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classIEntity}{IEntity}}\ \{}
+\DoxyCodeLine{00021\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIEntity_a8aea4fbca51d17a0ce314aaa4633f28e}{\string~IEntity}}()\ \{\}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classIEntity_a2e9854e296fd5d24f498b99abfbfeb8d}{GetName}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classIEntity_a8bec786c7b06ad28fc042ef8e005160e}{GetId}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{classIEntity_a4709df04204a2ea4407c2eb82a2a14f0}{GetPosition}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{classIEntity_aa86ea37aa371adfced0c40fd673a60f7}{GetDirection}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00050\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_ad6c294547a9119e89229ccbc0994bf1c}{GetSpeed}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00055\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_ac6e699bfd19b693abbeb22345dad3d38}{GetRadius}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00061\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classIEntity_a8e01341c16596bec9ddb158f56cd079f}{Update}}(\textcolor{keywordtype}{double}\ dt)\ =\ 0;}
+\DoxyCodeLine{00062\ \ \ }
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ std::type\_info\&\ \mbox{\hyperlink{classIEntity_a7aed95022ad31e4a63bfd036b43f8967}{GetType}}()\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00073\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00074\ \ \ \textcolor{keywordtype}{bool}\ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{IsType}}()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00075\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::type\_info\&\ type\ =\ \textcolor{keyword}{typeid}(T);}
+\DoxyCodeLine{00076\ \ \ \ \ \textcolor{keywordflow}{return}\ \mbox{\hyperlink{classIEntity_a7aed95022ad31e4a63bfd036b43f8967}{GetType}}()\ ==\ type;}
+\DoxyCodeLine{00077\ \ \ \}}
+\DoxyCodeLine{00078\ }
+\DoxyCodeLine{00083\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00084\ \ \ T*\ \mbox{\hyperlink{classIEntity_a5e607fc855f08b3c01ab98407012f3c4}{AsType}}()\ \{}
+\DoxyCodeLine{00085\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::type\_info\&\ type\ =\ \textcolor{keyword}{typeid}(T);}
+\DoxyCodeLine{00086\ \ \ \ \ \textcolor{keywordflow}{if}\ (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{IsType<T>}}())\ \{}
+\DoxyCodeLine{00087\ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{static\_cast<}\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}}*\textcolor{keyword}{>}(\mbox{\hyperlink{classIEntity_ad4ae0fcd548afa23974dcbcb0c45d318}{GetInstance}}(type));}
+\DoxyCodeLine{00088\ \ \ \ \ \}}
+\DoxyCodeLine{00089\ }
+\DoxyCodeLine{00090\ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{nullptr};}
+\DoxyCodeLine{00091\ \ \ \}}
+\DoxyCodeLine{00092\ }
+\DoxyCodeLine{00093\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00100\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classIEntity_ad4ae0fcd548afa23974dcbcb0c45d318}{GetInstance}}(\textcolor{keyword}{const}\ std::type\_info\&\ type)\ \{\ \textcolor{keywordflow}{return}\ \textcolor{keyword}{this};\ \}}
+\DoxyCodeLine{00101\ \};}
+\DoxyCodeLine{00102\ }
+\DoxyCodeLine{00103\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

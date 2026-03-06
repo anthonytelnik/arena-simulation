@@ -1,0 +1,129 @@
+\doxysection{Robot Class Reference}
+\hypertarget{classRobot}{}\label{classRobot}\index{Robot@{Robot}}
+
+
+Defines a robot that can move around in an arena.  
+
+
+
+
+{\ttfamily \#include $<$Robot.\+h$>$}
+
+
+
+Inheritance diagram for Robot\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=149pt]{classRobot__inherit__graph}
+\end{center}
+\end{figure}
+
+
+Collaboration diagram for Robot\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=200pt]{classRobot__coll__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classRobot_a69f8995aa6499456b1d1cd74b25c0309}\label{classRobot_a69f8995aa6499456b1d1cd74b25c0309} 
+{\bfseries Robot} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} radius, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Width, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Height, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion)
+\begin{DoxyCompactList}\small\item\em Initialize a robot with a motion behavior. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})
+\begin{DoxyCompactList}\small\item\em Update a robot over time. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classEntityBase}{Entity\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Entity\+Base} ()
+\begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classEntityBase_a017be3c667adc9fab16ba0d81e479d88}{\texorpdfstring{$\sim$}{\string~}\+Entity\+Base}} ()
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::string \& \mbox{\hyperlink{classEntityBase_ad260feb8c70a0ae552d33cff99ca1bc8}{Get\+Name}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{int}} \mbox{\hyperlink{classEntityBase_a640981b8fe5178d5aca829f0aa9147b3}{Get\+Id}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the unique entity id. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEntityBase_aee27747abba58cb7789a8c005379199d}{Get\+Position}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the entity\textquotesingle{}s position. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classVector3}{Vector3}} {\bfseries Get\+Position\+Vec} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the entity\textquotesingle{}s position as a \doxylink{classVector3}{Vector3}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classEntityBase_af7a2f47ce7e4b8fa6f4ecb0b1f024ec4}{Get\+Direction}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the entity\textquotesingle{}s direction as a unit vector with 3 components. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classVector3}{Vector3}} {\bfseries Get\+Direction\+Vec} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the entity\textquotesingle{}s position as a \doxylink{classVector3}{Vector3}. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classEntityBase_a509f8a93f9a2c72769c880220f975491}{Get\+Speed}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the entitiy\textquotesingle{}s current speed. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classEntityBase_aa7f691fc0105b61d9400119cda2d0c6c}{Get\+Radius}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Gets the entitiy\textquotesingle{}s radius. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::type\+\_\+info \& \mbox{\hyperlink{classEntityBase_a020296373b72eb2955a750daad9e7c26}{Get\+Type}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\begin{DoxyCompactList}\small\item\em Returns information about the specific C++ type of entity. This is used to efficiently check types rather than dynamic casting. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classIEntity}{IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor for dynamic memory of inherited classes. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\bool \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{Is\+Type}} () const
+\begin{DoxyCompactList}\small\item\em Returns whether or not the entity is of type T. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{typename}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} $>$ }\\\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntity_a5e607fc855f08b3c01ab98407012f3c4}{As\+Type}} ()
+\begin{DoxyCompactList}\small\item\em Uses a static cast to change the entity type if is of that type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{classEntityBase}{Entity\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+{\footnotesize template$<$\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{typename}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} $>$ }\\\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} {\bfseries Set\+Type} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::string \&type\+Name)
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::string \& {\bfseries Get\+Type\+Name} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \mbox{\hyperlink{classIEntity}{IEntity}}}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntity_ad4ae0fcd548afa23974dcbcb0c45d318}{Get\+Instance}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::type\+\_\+info \&type)
+\begin{DoxyCompactList}\small\item\em Polymorphic method that returns the underlying instance of an object. This is useful if we are using composition (e.\+g. decorator, proxy, or adapter pattern) and we want to cast to an underlying different type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsection*{Protected Attributes inherited from \mbox{\hyperlink{classEntityBase}{Entity\+Base}}}
+\begin{DoxyCompactItemize}
+\item 
+std\+::string {\bfseries name}
+\item 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries pos}
+\item 
+\mbox{\hyperlink{classVector3}{Vector3}} {\bfseries dir}
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} {\bfseries speed}
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} {\bfseries radius}
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+Defines a robot that can move around in an arena. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}\label{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a} 
+\index{Robot@{Robot}!Update@{Update}}
+\index{Update@{Update}!Robot@{Robot}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} Robot\+::\+Update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Update a robot over time. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & A time delta since the last call to Update. \\
+\hline
+\end{DoxyParams}
+
+
+Reimplemented from \mbox{\hyperlink{classEntityBase_af0f15fd23ca4efe3df68d1670d64162b}{Entity\+Base}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/loso0017/team-\/001-\/29-\/project/include/sim/entities/\mbox{\hyperlink{Robot_8h}{Robot.\+h}}\end{DoxyCompactItemize}
