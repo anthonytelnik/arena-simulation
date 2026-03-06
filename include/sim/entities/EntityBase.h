@@ -21,7 +21,7 @@ class EntityBase : public IEntity {
   EntityBase();
 
   /**
-   * Enables polymorphic destructors.
+   * @brief Enables polymorphic destructors.
    */
   virtual ~EntityBase() {}
 
@@ -76,6 +76,7 @@ class EntityBase : public IEntity {
   /**
    * @brief Returns information about the specific C++ type of entity.
    * This is used to efficiently check types rather than dynamic casting.
+   * @return The type information of this entity
    */
   const std::type_info& GetType() const { return *type; }
 

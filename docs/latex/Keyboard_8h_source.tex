@@ -1,0 +1,38 @@
+\doxysection{Keyboard.\+h}
+\hypertarget{Keyboard_8h_source}{}\label{Keyboard_8h_source}\index{/home/kugel018/csci-\/3081w-\/s26/team-\/001-\/29-\/project/include/sim/entities/Keyboard.h@{/home/kugel018/csci-\/3081w-\/s26/team-\/001-\/29-\/project/include/sim/entities/Keyboard.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ KEYBOARD\_H\_}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ KEYBOARD\_H\_}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{EntityBase_8h}{EntityBase.h}}"{}}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{struct\ }\mbox{\hyperlink{structKeyBoard}{KeyBoard}}\ \{}
+\DoxyCodeLine{00016\ \ \ std::string\ forwards;}
+\DoxyCodeLine{00017\ \ \ std::string\ left;}
+\DoxyCodeLine{00018\ \ \ std::string\ right;}
+\DoxyCodeLine{00019\ \ \ std::string\ backwards;}
+\DoxyCodeLine{00020\ \};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00025\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classKeyboardRobot}{KeyboardRobot}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classEntityBase}{EntityBase}}\ \{}
+\DoxyCodeLine{00026\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00037\ \ \ \mbox{\hyperlink{classKeyboardRobot_ab205aee6c8cc7f4cde8a03ebdcc7b816}{KeyboardRobot}}(\mbox{\hyperlink{classVector3}{Vector3}}\ pos,\ \mbox{\hyperlink{classVector3}{Vector3}}\ dir,\ \textcolor{keywordtype}{double}\ radius,}
+\DoxyCodeLine{00038\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ arenaWidth,\ \textcolor{keywordtype}{double}\ arenaHeight,\ \textcolor{keyword}{const}\ json\&\ motion,}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ std::unordered\_map<std::string,\ bool>*\ input\_map}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ );}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00046\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classKeyboardRobot_acb8bf9b1117d7cb7834276f506ac2325}{Update}}(\textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}});}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00049\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ vel;}
+\DoxyCodeLine{00050\ \ \ \textcolor{keywordtype}{double}\ arenaWidth;}
+\DoxyCodeLine{00051\ \ \ \textcolor{keywordtype}{double}\ arenaHeight;}
+\DoxyCodeLine{00052\ \ \ std::string\ motion;}
+\DoxyCodeLine{00053\ \ \ \textcolor{keyword}{const}\ std::unordered\_map<std::string,\ bool>*\ input;}
+\DoxyCodeLine{00054\ \ \ \mbox{\hyperlink{structKeyBoard}{KeyBoard}}\ keyboard;}
+\DoxyCodeLine{00055\ \};}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

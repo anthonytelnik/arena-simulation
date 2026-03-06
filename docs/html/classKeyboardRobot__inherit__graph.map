@@ -1,0 +1,7 @@
+<map id="KeyboardRobot" name="KeyboardRobot">
+<area shape="rect" id="Node000001" title="Defines a robot that can move around in an arena." alt="" coords="5,152,127,177"/>
+<area shape="rect" id="Node000002" href="$classEntityBase.html" title="EntityBase is a base class that has basic functionality that is shared across entities." alt="" coords="20,79,112,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,118,69,152,63,152,63,118"/>
+<area shape="rect" id="Node000003" href="$classIEntity.html" title="The IEntity interface represents an abstract entity used within a simulation." alt="" coords="34,5,98,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="69,44,69,79,63,79,63,44"/>
+</map>

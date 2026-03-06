@@ -9,6 +9,9 @@
 
 #include "EntityBase.h"
 
+/**
+ * @brief Helper struct for keyboard mappings.
+ */
 struct KeyBoard {
   std::string forwards;
   std::string left;
@@ -23,6 +26,13 @@ class KeyboardRobot : public EntityBase {
  public:
   /**
    * @brief Initialize a keyboard controllled robot.
+   * @param pos This robot's initial position
+   * @param dir This robot's initial direction
+   * @param radius This entity's radius
+   * @param arenaWidth The width of the containing arena
+   * @param arenaHeight The height of the containing arena
+   * @param motion Json data about this entity's motion
+   * @param input_map A map from keys to their state (pressed or not)
    */
   KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
         double arenaWidth, double arenaHeight, const json& motion,

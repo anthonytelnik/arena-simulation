@@ -21,6 +21,13 @@ class Braitenberg: public EntityBase {
 
     /**
      * @brief Initialize a Braitenberg robot with a behavior.
+     * @param pos The bv's initial position
+     * @param dir The bv's initial direction
+     * @param rad This entity's radius
+     * @param arenaWidth The width of the containing arena
+     * @param arenaHeight The width of the containing arena
+     * @param motion Json data about this entity's motion
+     * @param sim The containing simulation model
      */
     Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim);
 

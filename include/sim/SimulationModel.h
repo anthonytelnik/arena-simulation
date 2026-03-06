@@ -9,6 +9,9 @@
 
 #include "core/ISimulationModel.h"
 
+/**
+ * @brief Controller for time, the scene, and all entities.
+ */
 class SimulationModel : public ISimulationModel {
  public:
   /**
