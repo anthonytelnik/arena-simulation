@@ -1,5 +1,5 @@
 /**
- * @file LightSensor.h
+ * @file Sensor.h
  * 
  * @author Eric Kugel
  */
@@ -10,25 +10,33 @@
 #include "sim/entities/EntityBase.h"
 #include "sim/SimulationModel.h"
 
-class LightSensor {
+/**
+ * @brief Represents a sensor attached to a robot that is able to sense
+ * any type of entity. However, some entities (like predators or energy) may be
+ * disguised and unable to be sensed.
+ */
+class Sensor {
     public:
         /**
-         * Constructs a LightSensor using the simulationModel to get access
-         * to light information. Pass side='l' if this is the left sensor,
+         * @brief Constructs a Sensor using the simulationModel to get access
+         * to all entities' information. Pass side='l' if this is the left sensor,
          * or 'r' if this is the right sensor.
+         * 
          * @param simulationModel The model this braitenberg vehicle is in.
          * @param side A character representing whether the sensor is on the
          * left ('l') or right ('r') side of the vehicle.
          */
-        LightSensor(const SimulationModel *simulationModel, char side);
+        Sensor(const SimulationModel *simulationModel, char side);
 
         /**
-         * Gets the sensor reading. Returns a double greater than 0.
+         * @brief Gets the sensor reading of a specific entity type T. 
+         * Returns a double greater than 0.
          * 
          * @param hostPosition The position vector of the Braitenberg vehicle.
          * @param hostDirection The direction vector of the Braitenberg vehicle.
          * @param hostRadius The radius of the Braitenberg vehicle.
          */
+        template<typename T>
         double GetReading(Vector3 hostPosition, Vector3 hostDirection, double hostRadius);
     private:
         const SimulationModel *simulationModel;
