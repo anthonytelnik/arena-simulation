@@ -1,0 +1,158 @@
+\doxysection{Vector3 Class Reference}
+\hypertarget{classVector3}{}\label{classVector3}\index{Vector3@{Vector3}}
+
+
+The \doxylink{classVector3}{Vector3} class represents a 3D Vector as a mathematical object.  
+
+
+
+
+{\ttfamily \#include $<$Vector3.\+h$>$}
+
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classVector3_a0f49191f7e001e7f7ae1cb49522118b4}\label{classVector3_a0f49191f7e001e7f7ae1cb49522118b4} 
+{\bfseries Vector3} ()
+\begin{DoxyCompactList}\small\item\em Default constructor initializes vector to (0,0,0) \end{DoxyCompactList}\item 
+\Hypertarget{classVector3_a3b370f98c38f1221df9238a9b5f3200c}\label{classVector3_a3b370f98c38f1221df9238a9b5f3200c} 
+{\bfseries Vector3} (double x, double y, double z)
+\begin{DoxyCompactList}\small\item\em Constructor initializes vector to (x,y,z) \end{DoxyCompactList}\item 
+\Hypertarget{classVector3_ab9e8c1129b657758e2bf9f065a11d4c1}\label{classVector3_ab9e8c1129b657758e2bf9f065a11d4c1} 
+double {\bfseries operator\mbox{[}$\,$\mbox{]}} (int index) const
+\begin{DoxyCompactList}\small\item\em Access operator to modify vector components. \end{DoxyCompactList}\item 
+\Hypertarget{classVector3_a6947ea37f674ce8f7d40848f8c0e8f7e}\label{classVector3_a6947ea37f674ce8f7d40848f8c0e8f7e} 
+double \& {\bfseries operator\mbox{[}$\,$\mbox{]}} (int index)
+\begin{DoxyCompactList}\small\item\em Access operator to modify vector components. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classVector3_a10d674648aa2ae0a4850e9d4ef9c10f2}{operator\texorpdfstring{$\ast$}{*}}} (double val) const
+\begin{DoxyCompactList}\small\item\em Override \texorpdfstring{$\ast$}{*} operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classVector3_a5ad90a2bf68032dce761af898a538393}{operator/}} (double val) const
+\begin{DoxyCompactList}\small\item\em Override / operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classVector3_ab6ba04c74ad6b8cedc6dadec004ff030}{operator+}} (const \mbox{\hyperlink{classVector3}{Vector3}} v) const
+\begin{DoxyCompactList}\small\item\em Override + operator. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classVector3_aa47320a4f881e629b5fd92d146cc9e2a}{operator-\/}} (const \mbox{\hyperlink{classVector3}{Vector3}} v) const
+\begin{DoxyCompactList}\small\item\em Override -\/ operator. \end{DoxyCompactList}\item 
+\Hypertarget{classVector3_a285ae1caeca9cc575c776aa20de395a1}\label{classVector3_a285ae1caeca9cc575c776aa20de395a1} 
+double {\bfseries Length} ()
+\begin{DoxyCompactList}\small\item\em Represents an abstract simulation model that contains entities in a scene. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classVector3}{Vector3}} \mbox{\hyperlink{classVector3_a30da83fdd48983671ca25cb2e071249a}{Normalized}} ()
+\begin{DoxyCompactList}\small\item\em Returns a normalized version of the vector. \end{DoxyCompactList}\item 
+const double \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classVector3_ab2202cab64776e6636d0c261e9ade04e}{Get\+Array}} () const
+\begin{DoxyCompactList}\small\item\em Returns the vector as a double array. \end{DoxyCompactList}\item 
+double \mbox{\hyperlink{classVector3_aafd6c4548fe0dc97c4ac2b279c8e0c48}{Get\+Direction\+Radians}} () const
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The \doxylink{classVector3}{Vector3} class represents a 3D Vector as a mathematical object. 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classVector3_ab2202cab64776e6636d0c261e9ade04e}\label{classVector3_ab2202cab64776e6636d0c261e9ade04e} 
+\index{Vector3@{Vector3}!GetArray@{GetArray}}
+\index{GetArray@{GetArray}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{GetArray()}{GetArray()}}
+{\footnotesize\ttfamily const double \texorpdfstring{$\ast$}{*} Vector3\+::\+Get\+Array (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns the vector as a double array. 
+
+\begin{DoxyReturn}{Returns}
+A double array. 
+\end{DoxyReturn}
+\Hypertarget{classVector3_aafd6c4548fe0dc97c4ac2b279c8e0c48}\label{classVector3_aafd6c4548fe0dc97c4ac2b279c8e0c48} 
+\index{Vector3@{Vector3}!GetDirectionRadians@{GetDirectionRadians}}
+\index{GetDirectionRadians@{GetDirectionRadians}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{GetDirectionRadians()}{GetDirectionRadians()}}
+{\footnotesize\ttfamily double Vector3\+::\+Get\+Direction\+Radians (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const}
+
+Gets the angle of the xy components, from the +x axis, counterclockwise, in radians. \Hypertarget{classVector3_a30da83fdd48983671ca25cb2e071249a}\label{classVector3_a30da83fdd48983671ca25cb2e071249a} 
+\index{Vector3@{Vector3}!Normalized@{Normalized}}
+\index{Normalized@{Normalized}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{Normalized()}{Normalized()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classVector3}{Vector3}} Vector3\+::\+Normalized (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})}
+
+
+
+Returns a normalized version of the vector. 
+
+\begin{DoxyReturn}{Returns}
+New \doxylink{classVector3}{Vector3} that is the normalized version 
+\end{DoxyReturn}
+\Hypertarget{classVector3_a10d674648aa2ae0a4850e9d4ef9c10f2}\label{classVector3_a10d674648aa2ae0a4850e9d4ef9c10f2} 
+\index{Vector3@{Vector3}!operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}}
+\index{operator\texorpdfstring{$\ast$}{*}@{operator\texorpdfstring{$\ast$}{*}}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{operator\texorpdfstring{$\ast$}{*}()}{operator*()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classVector3}{Vector3}} Vector3\+::operator\texorpdfstring{$\ast$}{*} (\begin{DoxyParamCaption}\item[{double}]{val }\end{DoxyParamCaption}) const}
+
+
+
+Override \texorpdfstring{$\ast$}{*} operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em val} & Scalar value to multiply with \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New \doxylink{classVector3}{Vector3} that is the result of the multiplication 
+\end{DoxyReturn}
+\Hypertarget{classVector3_ab6ba04c74ad6b8cedc6dadec004ff030}\label{classVector3_ab6ba04c74ad6b8cedc6dadec004ff030} 
+\index{Vector3@{Vector3}!operator+@{operator+}}
+\index{operator+@{operator+}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{operator+()}{operator+()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classVector3}{Vector3}} Vector3\+::operator+ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classVector3}{Vector3}}}]{v }\end{DoxyParamCaption}) const}
+
+
+
+Override + operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & \doxylink{classVector3}{Vector3} to add \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New \doxylink{classVector3}{Vector3} that is the result of the addition 
+\end{DoxyReturn}
+\Hypertarget{classVector3_aa47320a4f881e629b5fd92d146cc9e2a}\label{classVector3_aa47320a4f881e629b5fd92d146cc9e2a} 
+\index{Vector3@{Vector3}!operator-\/@{operator-\/}}
+\index{operator-\/@{operator-\/}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{operator-\/()}{operator-()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classVector3}{Vector3}} Vector3\+::operator-\/ (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classVector3}{Vector3}}}]{v }\end{DoxyParamCaption}) const}
+
+
+
+Override -\/ operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em v} & \doxylink{classVector3}{Vector3} to subtract \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New \doxylink{classVector3}{Vector3} that is the result of the subtraction 
+\end{DoxyReturn}
+\Hypertarget{classVector3_a5ad90a2bf68032dce761af898a538393}\label{classVector3_a5ad90a2bf68032dce761af898a538393} 
+\index{Vector3@{Vector3}!operator/@{operator/}}
+\index{operator/@{operator/}!Vector3@{Vector3}}
+\doxysubsubsection{\texorpdfstring{operator/()}{operator/()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classVector3}{Vector3}} Vector3\+::operator/ (\begin{DoxyParamCaption}\item[{double}]{val }\end{DoxyParamCaption}) const}
+
+
+
+Override / operator. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em val} & Scalar value to divide by \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+New \doxylink{classVector3}{Vector3} that is the result of the division 
+\end{DoxyReturn}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/aditkadepurkar/dev/csci3081w/team-\/001-\/29-\/project/include/sim/\mbox{\hyperlink{Vector3_8h}{Vector3.\+h}}\end{DoxyCompactItemize}

@@ -3,7 +3,7 @@
 #include <iostream>
 
 #include "sim/entities/Robot.h"
-#include "sim/entities/Braitenberg.h"
+#include "sim/entities/BraitenbergVehicle.h"
 #include "sim/entities/Keyboard.h"
 #include "sim/entities/Light.h"
 

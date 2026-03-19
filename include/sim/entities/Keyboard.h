@@ -1,5 +1,7 @@
 /**
  * @file Robot.h
+ * 
+ * @author Adit Kadepurkar
  *
  * @copyright 2026 3081 Staff, All rights reserved.
  */

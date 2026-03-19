@@ -1,0 +1,43 @@
+\doxysection{Vector3.\+h}
+\hypertarget{Vector3_8h_source}{}\label{Vector3_8h_source}\index{/home/aditkadepurkar/dev/csci3081w/team-\/001-\/29-\/project/include/sim/Vector3.h@{/home/aditkadepurkar/dev/csci3081w/team-\/001-\/29-\/project/include/sim/Vector3.h}}
+\mbox{\hyperlink{Vector3_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#ifndef\ VECTOR3\_H\_}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#define\ VECTOR3\_H\_}}
+\DoxyCodeLine{00009\ }
+\DoxyCodeLine{00010\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00015\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classVector3}{Vector3}}\ \{}
+\DoxyCodeLine{00016\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00020\ \ \ \mbox{\hyperlink{classVector3_a0f49191f7e001e7f7ae1cb49522118b4}{Vector3}}();}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00025\ \ \ \mbox{\hyperlink{classVector3_a3b370f98c38f1221df9238a9b5f3200c}{Vector3}}(\textcolor{keywordtype}{double}\ x,\ \textcolor{keywordtype}{double}\ y,\ \textcolor{keywordtype}{double}\ z);}
+\DoxyCodeLine{00026\ \ \ }
+\DoxyCodeLine{00030\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classVector3_ab9e8c1129b657758e2bf9f065a11d4c1}{operator[]}}(\textcolor{keywordtype}{int}\ index)\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ vec[index];\ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{keywordtype}{double}\&\ \mbox{\hyperlink{classVector3_a6947ea37f674ce8f7d40848f8c0e8f7e}{operator[]}}(\textcolor{keywordtype}{int}\ index)\ \{\ \textcolor{keywordflow}{return}\ vec[index];\ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00042\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classVector3_a10d674648aa2ae0a4850e9d4ef9c10f2}{operator*}}(\textcolor{keywordtype}{double}\ val)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00049\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classVector3_a5ad90a2bf68032dce761af898a538393}{operator/}}(\textcolor{keywordtype}{double}\ val)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00056\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classVector3_ab6ba04c74ad6b8cedc6dadec004ff030}{operator+}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\ v)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00063\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classVector3_aa47320a4f881e629b5fd92d146cc9e2a}{operator-\/}}(\textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\ v)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00064\ }
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classVector3_a285ae1caeca9cc575c776aa20de395a1}{Length}}();}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00074\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classVector3_a30da83fdd48983671ca25cb2e071249a}{Normalized}}();}
+\DoxyCodeLine{00075\ }
+\DoxyCodeLine{00080\ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{classVector3_ab2202cab64776e6636d0c261e9ade04e}{GetArray}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ vec;\ \}}
+\DoxyCodeLine{00081\ }
+\DoxyCodeLine{00086\ \ \ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classVector3_aafd6c4548fe0dc97c4ac2b279c8e0c48}{GetDirectionRadians}}()\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00087\ }
+\DoxyCodeLine{00088\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00089\ \ \ \textcolor{keywordtype}{double}\ vec[3];}
+\DoxyCodeLine{00090\ \};}
+\DoxyCodeLine{00091\ }
+\DoxyCodeLine{00092\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

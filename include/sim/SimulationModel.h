@@ -9,6 +9,9 @@
 
 #include "core/ISimulationModel.h"
 
+/**
+ * @brief SimulationModel is the class that provides the functionality for the simulation to run.
+ */
 class SimulationModel : public ISimulationModel {
  public:
   /**
@@ -37,6 +40,7 @@ class SimulationModel : public ISimulationModel {
   /**
    * @brief Creates an entity based on json data structure.
    * @param data Data structure for an entity.
+   * @return Entity that was created.
    */
   virtual IEntity* CreateEntity(const json& data) const;
 

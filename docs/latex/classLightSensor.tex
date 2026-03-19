@@ -1,0 +1,50 @@
+\doxysection{Light\+Sensor Class Reference}
+\hypertarget{classLightSensor}{}\label{classLightSensor}\index{LightSensor@{LightSensor}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classLightSensor_a4a5d60f23c97f006770bdf13958a5c5d}{Light\+Sensor}} (const \mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}simulation\+Model, char side)
+\item 
+double \mbox{\hyperlink{classLightSensor_a139ccfbac14f74af419c80cd3293ebca}{Get\+Reading}} (\mbox{\hyperlink{classVector3}{Vector3}} host\+Position, \mbox{\hyperlink{classVector3}{Vector3}} host\+Direction, double host\+Radius)
+\end{DoxyCompactItemize}
+
+
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classLightSensor_a4a5d60f23c97f006770bdf13958a5c5d}\label{classLightSensor_a4a5d60f23c97f006770bdf13958a5c5d} 
+\index{LightSensor@{LightSensor}!LightSensor@{LightSensor}}
+\index{LightSensor@{LightSensor}!LightSensor@{LightSensor}}
+\doxysubsubsection{\texorpdfstring{LightSensor()}{LightSensor()}}
+{\footnotesize\ttfamily Light\+Sensor\+::\+Light\+Sensor (\begin{DoxyParamCaption}\item[{const \mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}}]{simulation\+Model,  }\item[{char}]{side }\end{DoxyParamCaption})}
+
+Constructs a \doxylink{classLightSensor}{Light\+Sensor} using the simulation\+Model to get access to light information. Pass side=\textquotesingle{}l\textquotesingle{} if this is the left sensor, or \textquotesingle{}r\textquotesingle{} if this is the right sensor. 
+\begin{DoxyParams}{Parameters}
+{\em simulation\+Model} & The model this braitenberg vehicle is in. \\
+\hline
+{\em side} & A character representing whether the sensor is on the left (\textquotesingle{}l\textquotesingle{}) or right (\textquotesingle{}r\textquotesingle{}) side of the vehicle. \\
+\hline
+\end{DoxyParams}
+
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classLightSensor_a139ccfbac14f74af419c80cd3293ebca}\label{classLightSensor_a139ccfbac14f74af419c80cd3293ebca} 
+\index{LightSensor@{LightSensor}!GetReading@{GetReading}}
+\index{GetReading@{GetReading}!LightSensor@{LightSensor}}
+\doxysubsubsection{\texorpdfstring{GetReading()}{GetReading()}}
+{\footnotesize\ttfamily double Light\+Sensor\+::\+Get\+Reading (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{host\+Position,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{host\+Direction,  }\item[{double}]{host\+Radius }\end{DoxyParamCaption})}
+
+Gets the sensor reading. Returns a double greater than 0.
+
+
+\begin{DoxyParams}{Parameters}
+{\em host\+Position} & The position vector of the Braitenberg vehicle. \\
+\hline
+{\em host\+Direction} & The direction vector of the Braitenberg vehicle. \\
+\hline
+{\em host\+Radius} & The radius of the Braitenberg vehicle. \\
+\hline
+\end{DoxyParams}
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/aditkadepurkar/dev/csci3081w/team-\/001-\/29-\/project/include/sim/entities/\mbox{\hyperlink{LightSensor_8h}{Light\+Sensor.\+h}}\end{DoxyCompactItemize}
