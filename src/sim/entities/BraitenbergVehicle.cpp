@@ -7,7 +7,7 @@
 
 #include <iostream>
 
-Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad,
+BraitenbergVehicle::BraitenbergVehicle(Vector3 pos, Vector3 dir, double rad,
                          double arenaWidth, double arenaHeight,
                          const json& motion, const SimulationModel* sim)
     : velocityLeft(1.0),
@@ -22,7 +22,7 @@ Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad,
       ddk(rad, pos, dir),
       leftSensor(sim, 'l'),
       rightSensor(sim, 'r') {
-  SetType<Braitenberg>("bv");
+  SetType<BraitenbergVehicle>("bv");
 
   // Update EntityBase inherited variables
   this->pos = pos;
@@ -30,7 +30,7 @@ Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad,
   this->radius = rad;
 }
 
-void Braitenberg::Update(double dt) {
+void BraitenbergVehicle::Update(double dt) {
   collisionTime += dt;
 
   // Check if the BV has collided with the wall

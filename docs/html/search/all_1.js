@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['braitenberg_0',['braitenberg',['../classBraitenberg.html',1,'Braitenberg'],['../classBraitenberg.html#a715734cd7491187e5c4b3f6b636c2252',1,'Braitenberg::Braitenberg()']]]
+  ['braitenbergvehicle_0',['braitenbergvehicle',['../classBraitenbergVehicle.html',1,'BraitenbergVehicle'],['../classBraitenbergVehicle.html#a234bf35128045bedf0b6faf3d50c8e2c',1,'BraitenbergVehicle::BraitenbergVehicle()']]]
 ];
