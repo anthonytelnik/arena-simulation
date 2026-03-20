@@ -1,0 +1,10 @@
+<map id="/home/telni003/Desktop/iter1/team&#45;001&#45;29&#45;project/include/core/ISimulationModel.h" name="/home/telni003/Desktop/iter1/team&#45;001&#45;29&#45;project/include/core/ISimulationModel.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="11,5,246,60"/>
+<area shape="rect" id="Node000002" href="$SimulationModel_8h.html" title="Declaration of the SimulationModel class that manages the simulation environment." alt="" coords="15,108,242,163"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,74,131,108,126,108,126,74"/>
+<area shape="rect" id="Node000003" href="$Braitenberg_8h.html" title="Declaration of the Braitenberg robot entity." alt="" coords="5,313,252,368"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="97,175,77,212,71,238,77,264,89,290,105,312,101,315,84,292,71,266,66,238,71,210,92,172"/>
+<area shape="rect" id="Node000004" href="$LightSensor_8h.html" title=" " alt="" coords="85,211,332,265"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="160,172,190,209,186,212,156,175"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="181,278,152,315,147,312,177,274"/>
+</map>

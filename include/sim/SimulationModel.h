@@ -1,5 +1,6 @@
 /**
  * @file SimulationModel.h
+ * @brief Declaration of the SimulationModel class that manages the simulation environment.
  *
  * @copyright 2026 3081 Staff, All rights reserved.
  */
@@ -9,6 +10,9 @@
 
 #include "core/ISimulationModel.h"
 
+/**
+ * @brief Manages the simulation environment, including entities and interactions.
+ */
 class SimulationModel : public ISimulationModel {
  public:
   /**

@@ -1,0 +1,13 @@
+<map id="IEntity" name="IEntity">
+<area shape="rect" id="Node000001" title="The IEntity interface represents an abstract entity used within a simulation." alt="" coords="213,5,277,31"/>
+<area shape="rect" id="Node000002" href="$classEntityBase.html" title="Base class that provides common functionality for all entities." alt="" coords="199,79,291,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="248,44,248,79,243,79,243,44"/>
+<area shape="rect" id="Node000003" href="$classBraitenberg.html" title="Defines a Braitenberg robot that moves based on light inputs." alt="" coords="5,152,104,177"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="203,111,87,154,85,149,201,106"/>
+<area shape="rect" id="Node000004" href="$classKeyboardRobot.html" title="Defines a robot that can move around in an arena." alt="" coords="129,152,250,177"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="230,117,200,154,196,150,225,113"/>
+<area shape="rect" id="Node000005" href="$classLight.html" title="Defines a light entity in the arena." alt="" coords="274,152,329,177"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="265,113,294,150,290,154,261,117"/>
+<area shape="rect" id="Node000006" href="$classRobot.html" title="Defines a robot that can move around in an arena." alt="" coords="353,152,413,177"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="281,108,361,149,359,154,278,113"/>
+</map>

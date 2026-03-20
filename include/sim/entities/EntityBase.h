@@ -1,5 +1,6 @@
 /**
  * @file EntityBase.h
+ * @brief Base class implementation for all simulation entities.
  *
  * @copyright 2026 3081 Staff, All rights reserved.
  */
@@ -11,7 +12,10 @@
 #include "sim/Vector3.h"
 
 /**
- * @brief EntityBase is a base class that has basic functionality that is shared across entities.  
+ * @brief Base class that provides common functionality for all entities.
+ * 
+ * EntityBase implements shared properties such as position, direction,
+ * speed, and identification.
  */
 class EntityBase : public IEntity {
  public:

@@ -1,0 +1,66 @@
+\doxysection{Entity\+Base.\+h}
+\hypertarget{EntityBase_8h_source}{}\label{EntityBase_8h_source}\index{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/entities/EntityBase.h@{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/entities/EntityBase.h}}
+\mbox{\hyperlink{EntityBase_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ENTITY\_BASE\_H\_}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ENTITY\_BASE\_H\_}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{IEntity_8h}{core/IEntity.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{Vector3_8h}{sim/Vector3.h}}"{}}}
+\DoxyCodeLine{00013\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classEntityBase}{EntityBase}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classIEntity}{IEntity}}\ \{}
+\DoxyCodeLine{00021\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00025\ \ \ \mbox{\hyperlink{classEntityBase_aab9c46c44490fe2b849b94cd576a60cb}{EntityBase}}();}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00030\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classEntityBase_a017be3c667adc9fab16ba0d81e479d88}{\string~EntityBase}}()\ \{\}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00035\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ std::string\&\ \mbox{\hyperlink{classEntityBase_ad260feb8c70a0ae552d33cff99ca1bc8}{GetName}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ name;\ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00040\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{int}\ \mbox{\hyperlink{classEntityBase_a640981b8fe5178d5aca829f0aa9147b3}{GetId}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ id;\ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{classEntityBase_aee27747abba58cb7789a8c005379199d}{GetPosition}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ pos.\mbox{\hyperlink{classVector3_ab2202cab64776e6636d0c261e9ade04e}{GetArray}}();\ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00050\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classEntityBase_a4a2b3679a66d25ad96c98947e7bb9e32}{GetPositionVec}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ pos;\ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00056\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}*\ \mbox{\hyperlink{classEntityBase_af7a2f47ce7e4b8fa6f4ecb0b1f024ec4}{GetDirection}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ dir.\mbox{\hyperlink{classVector3_ab2202cab64776e6636d0c261e9ade04e}{GetArray}}();\ \}}
+\DoxyCodeLine{00057\ \ }
+\DoxyCodeLine{00061\ \ \ \textcolor{keyword}{const}\ \mbox{\hyperlink{classVector3}{Vector3}}\ \mbox{\hyperlink{classEntityBase_a4dfb58ccbba3e4bdef307a0ffcf10d67}{GetDirectionVec}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ dir;\ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ }
+\DoxyCodeLine{00067\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classEntityBase_a509f8a93f9a2c72769c880220f975491}{GetSpeed}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ speed;\ \}}
+\DoxyCodeLine{00068\ }
+\DoxyCodeLine{00072\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classEntityBase_aa7f691fc0105b61d9400119cda2d0c6c}{GetRadius}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ radius;\ \}}
+\DoxyCodeLine{00073\ }
+\DoxyCodeLine{00078\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classEntityBase_af0f15fd23ca4efe3df68d1670d64162b}{Update}}(\textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})\ \{\}}
+\DoxyCodeLine{00079\ \ \ }
+\DoxyCodeLine{00084\ \ \ \textcolor{keyword}{const}\ std::type\_info\&\ \mbox{\hyperlink{classEntityBase_a020296373b72eb2955a750daad9e7c26}{GetType}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ *type;\ \}}
+\DoxyCodeLine{00085\ }
+\DoxyCodeLine{00086\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00087\ \ \ \textcolor{keyword}{template}\ <\textcolor{keyword}{typename}\ T>}
+\DoxyCodeLine{00088\ \ \ \textcolor{keywordtype}{void}\ SetType(\textcolor{keyword}{const}\ std::string\&\ typeName)\ \{}
+\DoxyCodeLine{00089\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ std::type\_info\&\ type\ =\ \textcolor{keyword}{typeid}(\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}});}
+\DoxyCodeLine{00090\ \ \ \ \ this-\/>type\ =\ \&type;}
+\DoxyCodeLine{00091\ \ \ \ \ this-\/>typeName\ =\ typeName;}
+\DoxyCodeLine{00092\ \ \ \ \ this-\/>name\ =\ typeName\ +\ \textcolor{stringliteral}{"{}\ "{}}\ +\ std::to\_string(\textcolor{keywordtype}{id});}
+\DoxyCodeLine{00093\ \ \ \}}
+\DoxyCodeLine{00094\ }
+\DoxyCodeLine{00095\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keyword}{const}\ std::string\&\ GetTypeName()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ typeName;\ \}}
+\DoxyCodeLine{00096\ }
+\DoxyCodeLine{00097\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00098\ \ \ \textcolor{keywordtype}{int}\ id;}
+\DoxyCodeLine{00099\ \ \ \textcolor{keyword}{const}\ std::type\_info*\ type;}
+\DoxyCodeLine{00100\ \ \ std::string\ typeName;}
+\DoxyCodeLine{00101\ }
+\DoxyCodeLine{00102\ \ \textcolor{keyword}{protected}:}
+\DoxyCodeLine{00103\ \ \ std::string\ name;}
+\DoxyCodeLine{00104\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ pos;}
+\DoxyCodeLine{00105\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ dir;}
+\DoxyCodeLine{00106\ \ \ \textcolor{keywordtype}{double}\ speed;}
+\DoxyCodeLine{00107\ \ \ \textcolor{keywordtype}{double}\ radius;}
+\DoxyCodeLine{00108\ \};}
+\DoxyCodeLine{00109\ }
+\DoxyCodeLine{00110\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

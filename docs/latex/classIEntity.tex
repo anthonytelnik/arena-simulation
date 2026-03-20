@@ -1,0 +1,228 @@
+\doxysection{IEntity Class Reference}
+\hypertarget{classIEntity}{}\label{classIEntity}\index{IEntity@{IEntity}}
+
+
+The \doxylink{classIEntity}{IEntity} interface represents an abstract entity used within a simulation. ~\newline
+  
+
+
+
+
+{\ttfamily \#include $<$IEntity.\+h$>$}
+
+
+
+Inheritance diagram for IEntity\+:
+\nopagebreak
+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[width=350pt]{classIEntity__inherit__graph}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{classIEntity_a8aea4fbca51d17a0ce314aaa4633f28e}\label{classIEntity_a8aea4fbca51d17a0ce314aaa4633f28e} 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} {\bfseries \texorpdfstring{$\sim$}{\string~}\+IEntity} ()
+\begin{DoxyCompactList}\small\item\em Virtual destructor for dynamic memory of inherited classes. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::string \& \mbox{\hyperlink{classIEntity_a2e9854e296fd5d24f498b99abfbfeb8d}{Get\+Name}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Gets the name. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{int}} \mbox{\hyperlink{classIEntity_a8bec786c7b06ad28fc042ef8e005160e}{Get\+Id}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Gets the unique entity id. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntity_a4709df04204a2ea4407c2eb82a2a14f0}{Get\+Position}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Gets the entity\textquotesingle{}s position. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntity_aa86ea37aa371adfced0c40fd673a60f7}{Get\+Direction}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Gets the entity\textquotesingle{}s direction as a unit vector with 3 components. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_ad6c294547a9119e89229ccbc0994bf1c}{Get\+Speed}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Gets the entitiy\textquotesingle{}s current speed. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_ac6e699bfd19b693abbeb22345dad3d38}{Get\+Radius}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Gets the entitiy\textquotesingle{}s radius. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classIEntity_a8e01341c16596bec9ddb158f56cd079f}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})=0
+\begin{DoxyCompactList}\small\item\em Updates the entity based on a timestep. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::type\+\_\+info \& \mbox{\hyperlink{classIEntity_a7aed95022ad31e4a63bfd036b43f8967}{Get\+Type}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} =0
+\begin{DoxyCompactList}\small\item\em Returns information about the specific C++ type of entity. This is used to efficiently check types rather than dynamic casting. \end{DoxyCompactList}\item 
+{\footnotesize template$<$typename T $>$ }\\bool \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{Is\+Type}} () const
+\begin{DoxyCompactList}\small\item\em Returns whether or not the entity is of type T. \end{DoxyCompactList}\item 
+{\footnotesize template$<$\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{typename}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} $>$ }\\\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntity_a5e607fc855f08b3c01ab98407012f3c4}{As\+Type}} ()
+\begin{DoxyCompactList}\small\item\em Uses a static cast to change the entity type if is of that type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\doxysubsubsection*{Protected Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} \mbox{\hyperlink{classIEntity_ad4ae0fcd548afa23974dcbcb0c45d318}{Get\+Instance}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::type\+\_\+info \&type)
+\begin{DoxyCompactList}\small\item\em Polymorphic method that returns the underlying instance of an object. This is useful if we are using composition (e.\+g. decorator, proxy, or adapter pattern) and we want to cast to an underlying different type. \end{DoxyCompactList}\end{DoxyCompactItemize}
+
+
+\doxysubsection{Detailed Description}
+The \doxylink{classIEntity}{IEntity} interface represents an abstract entity used within a simulation. ~\newline
+ 
+
+\doxysubsection{Member Function Documentation}
+\Hypertarget{classIEntity_a5e607fc855f08b3c01ab98407012f3c4}\label{classIEntity_a5e607fc855f08b3c01ab98407012f3c4} 
+\index{IEntity@{IEntity}!AsType@{AsType}}
+\index{AsType@{AsType}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{AsType()}{AsType()}}
+{\footnotesize\ttfamily template$<$\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{typename}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} $>$ \\
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{T}} \texorpdfstring{$\ast$}{*} IEntity\+::\+As\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Uses a static cast to change the entity type if is of that type. 
+
+\begin{DoxyReturn}{Returns}
+nullptr if the entity is not type T and the entity as type T if it is. 
+\end{DoxyReturn}
+\Hypertarget{classIEntity_aa86ea37aa371adfced0c40fd673a60f7}\label{classIEntity_aa86ea37aa371adfced0c40fd673a60f7} 
+\index{IEntity@{IEntity}!GetDirection@{GetDirection}}
+\index{GetDirection@{GetDirection}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetDirection()}{GetDirection()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \texorpdfstring{$\ast$}{*} IEntity\+::\+Get\+Direction (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the entity\textquotesingle{}s direction as a unit vector with 3 components. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_af7a2f47ce7e4b8fa6f4ecb0b1f024ec4}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_a8bec786c7b06ad28fc042ef8e005160e}\label{classIEntity_a8bec786c7b06ad28fc042ef8e005160e} 
+\index{IEntity@{IEntity}!GetId@{GetId}}
+\index{GetId@{GetId}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetId()}{GetId()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{int}} IEntity\+::\+Get\+Id (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the unique entity id. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_a640981b8fe5178d5aca829f0aa9147b3}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_ad4ae0fcd548afa23974dcbcb0c45d318}\label{classIEntity_ad4ae0fcd548afa23974dcbcb0c45d318} 
+\index{IEntity@{IEntity}!GetInstance@{GetInstance}}
+\index{GetInstance@{GetInstance}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetInstance()}{GetInstance()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity}{IEntity}} \texorpdfstring{$\ast$}{*} IEntity\+::\+Get\+Instance (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::type\+\_\+info \&}]{type }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [protected]}, {\ttfamily [virtual]}}
+
+
+
+Polymorphic method that returns the underlying instance of an object. This is useful if we are using composition (e.\+g. decorator, proxy, or adapter pattern) and we want to cast to an underlying different type. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em type} & Specific informaiton about the type that we are requesting. \\
+\hline
+\end{DoxyParams}
+\begin{DoxyReturn}{Returns}
+The instance of the type we would like to use. 
+\end{DoxyReturn}
+\Hypertarget{classIEntity_a2e9854e296fd5d24f498b99abfbfeb8d}\label{classIEntity_a2e9854e296fd5d24f498b99abfbfeb8d} 
+\index{IEntity@{IEntity}!GetName@{GetName}}
+\index{GetName@{GetName}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetName()}{GetName()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::string \& IEntity\+::\+Get\+Name (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the name. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_ad260feb8c70a0ae552d33cff99ca1bc8}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_a4709df04204a2ea4407c2eb82a2a14f0}\label{classIEntity_a4709df04204a2ea4407c2eb82a2a14f0} 
+\index{IEntity@{IEntity}!GetPosition@{GetPosition}}
+\index{GetPosition@{GetPosition}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetPosition()}{GetPosition()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \texorpdfstring{$\ast$}{*} IEntity\+::\+Get\+Position (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the entity\textquotesingle{}s position. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_aee27747abba58cb7789a8c005379199d}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_ac6e699bfd19b693abbeb22345dad3d38}\label{classIEntity_ac6e699bfd19b693abbeb22345dad3d38} 
+\index{IEntity@{IEntity}!GetRadius@{GetRadius}}
+\index{GetRadius@{GetRadius}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetRadius()}{GetRadius()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} IEntity\+::\+Get\+Radius (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the entitiy\textquotesingle{}s radius. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_aa7f691fc0105b61d9400119cda2d0c6c}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_ad6c294547a9119e89229ccbc0994bf1c}\label{classIEntity_ad6c294547a9119e89229ccbc0994bf1c} 
+\index{IEntity@{IEntity}!GetSpeed@{GetSpeed}}
+\index{GetSpeed@{GetSpeed}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetSpeed()}{GetSpeed()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} IEntity\+::\+Get\+Speed (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Gets the entitiy\textquotesingle{}s current speed. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_a509f8a93f9a2c72769c880220f975491}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_a7aed95022ad31e4a63bfd036b43f8967}\label{classIEntity_a7aed95022ad31e4a63bfd036b43f8967} 
+\index{IEntity@{IEntity}!GetType@{GetType}}
+\index{GetType@{GetType}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{GetType()}{GetType()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::type\+\_\+info \& IEntity\+::\+Get\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Returns information about the specific C++ type of entity. This is used to efficiently check types rather than dynamic casting. 
+
+
+
+Implemented in \mbox{\hyperlink{classEntityBase_a020296373b72eb2955a750daad9e7c26}{Entity\+Base}}.
+
+\Hypertarget{classIEntity_a750de1cd1b68b6484d5757ad74787793}\label{classIEntity_a750de1cd1b68b6484d5757ad74787793} 
+\index{IEntity@{IEntity}!IsType@{IsType}}
+\index{IsType@{IsType}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{IsType()}{IsType()}}
+{\footnotesize\ttfamily template$<$typename T $>$ \\
+bool IEntity\+::\+Is\+Type (\begin{DoxyParamCaption}{ }\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}}
+
+
+
+Returns whether or not the entity is of type T. 
+
+\begin{DoxyReturn}{Returns}
+True if the entity is of type T (defined by polymorphic method \doxylink{classIEntity_a7aed95022ad31e4a63bfd036b43f8967}{Get\+Type()}), false otherwise. 
+\end{DoxyReturn}
+\Hypertarget{classIEntity_a8e01341c16596bec9ddb158f56cd079f}\label{classIEntity_a8e01341c16596bec9ddb158f56cd079f} 
+\index{IEntity@{IEntity}!Update@{Update}}
+\index{Update@{Update}!IEntity@{IEntity}}
+\doxysubsubsection{\texorpdfstring{Update()}{Update()}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} IEntity\+::\+Update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [pure virtual]}}
+
+
+
+Updates the entity based on a timestep. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em dt} & A delta timestep from the last update. \\
+\hline
+\end{DoxyParams}
+
+
+Implemented in \mbox{\hyperlink{classBraitenberg_a48b07ec3a9d9b7b524d5a1c505735a95}{Braitenberg}}, \mbox{\hyperlink{classEntityBase_af0f15fd23ca4efe3df68d1670d64162b}{Entity\+Base}}, \mbox{\hyperlink{classKeyboardRobot_acb8bf9b1117d7cb7834276f506ac2325}{Keyboard\+Robot}}, \mbox{\hyperlink{classLight_a6bcc52296e0d8178c5131c230e6404cf}{Light}}, and \mbox{\hyperlink{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}{Robot}}.
+
+
+
+The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
+\item 
+/home/telni003/\+Desktop/iter1/team-\/001-\/29-\/project/include/core/\mbox{\hyperlink{IEntity_8h}{IEntity.\+h}}\end{DoxyCompactItemize}

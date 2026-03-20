@@ -1,0 +1,29 @@
+\doxysection{Robot.\+h}
+\hypertarget{Robot_8h_source}{}\label{Robot_8h_source}\index{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/entities/Robot.h@{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/entities/Robot.h}}
+\mbox{\hyperlink{Robot_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ ROBOT\_H\_}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ ROBOT\_H\_}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{EntityBase_8h}{EntityBase.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00020\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classRobot}{Robot}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classEntityBase}{EntityBase}}\ \{}
+\DoxyCodeLine{00021\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00031\ \ \ \mbox{\hyperlink{classRobot_a69f8995aa6499456b1d1cd74b25c0309}{Robot}}(\mbox{\hyperlink{classVector3}{Vector3}}\ pos,\ \mbox{\hyperlink{classVector3}{Vector3}}\ dir,\ \textcolor{keywordtype}{double}\ radius,}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ arenaWidth,\ \textcolor{keywordtype}{double}\ arenaHeight,\ \textcolor{keyword}{const}\ json\&\ motion);}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00038\ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}{Update}}(\textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}});}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00041\ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ vel;}
+\DoxyCodeLine{00042\ \ \ \textcolor{keywordtype}{double}\ arenaWidth;}
+\DoxyCodeLine{00043\ \ \ \textcolor{keywordtype}{double}\ arenaHeight;}
+\DoxyCodeLine{00044\ \ \ \textcolor{keywordtype}{bool}\ collisionMode;}
+\DoxyCodeLine{00045\ \ \ \textcolor{keywordtype}{double}\ collisionTime;}
+\DoxyCodeLine{00046\ \ \ std::string\ motion;}
+\DoxyCodeLine{00047\ \};}
+\DoxyCodeLine{00048\ }
+\DoxyCodeLine{00049\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

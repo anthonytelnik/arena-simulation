@@ -1,0 +1,42 @@
+\doxysection{Simulation\+Model.\+h}
+\hypertarget{SimulationModel_8h_source}{}\label{SimulationModel_8h_source}\index{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/SimulationModel.h@{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/SimulationModel.h}}
+\mbox{\hyperlink{SimulationModel_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ SIMULATION\_MODEL\_H\_}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ SIMULATION\_MODEL\_H\_}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{ISimulationModel_8h}{core/ISimulationModel.h}}"{}}}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00016\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classSimulationModel}{SimulationModel}}\ :\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classISimulationModel}{ISimulationModel}}\ \{}
+\DoxyCodeLine{00017\ \ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00021\ \ \ \mbox{\hyperlink{classSimulationModel_a1e2444947af649ab69c4a8b4f56d040d}{SimulationModel}}();}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00026\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classSimulationModel_afaa9224f88d209c9dc37b1c549d6fbef}{\string~SimulationModel}}();}
+\DoxyCodeLine{00027\ }
+\DoxyCodeLine{00033\ \ \ \textcolor{keyword}{virtual}\ json\ \mbox{\hyperlink{classSimulationModel_a173fd1e21cf43ef02baa87b7524b148a}{CreateScene}}(\textcolor{keyword}{const}\ json\&\ data);}
+\DoxyCodeLine{00034\ }
+\DoxyCodeLine{00039\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_ae5e4c46d134e172aa688f35d9d75f817}{Update}}(\textcolor{keywordtype}{double}\ dt);}
+\DoxyCodeLine{00040\ }
+\DoxyCodeLine{00045\ \ \ \textcolor{keyword}{virtual}\ \mbox{\hyperlink{classIEntity}{IEntity}}*\ \mbox{\hyperlink{classSimulationModel_ae877e4ead14c660a98427375a30c3da4}{CreateEntity}}(\textcolor{keyword}{const}\ json\&\ data)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00051\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_acd472302c41c7b75cdae35aa11e2bffc}{AddEntity}}(\mbox{\hyperlink{classIEntity}{IEntity}}*\ entity);}
+\DoxyCodeLine{00052\ }
+\DoxyCodeLine{00058\ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classSimulationModel_aa642156ab95f3f1d33fbc62d99abce43}{HandleEvent}}(\textcolor{keyword}{const}\ std::string\&\ event,\ \textcolor{keyword}{const}\ json\&\ data);}
+\DoxyCodeLine{00059\ \ \ }
+\DoxyCodeLine{00064\ \ \ \textcolor{keyword}{const}\ std::vector<IEntity*>\&\ \mbox{\hyperlink{classSimulationModel_aabe12d4d67d4576bdcb13a002412b290}{GetEntities}}()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ entities;\ \}}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00067\ \ \ \textcolor{keywordtype}{int}\ width;}
+\DoxyCodeLine{00068\ \ \ \textcolor{keywordtype}{int}\ height;}
+\DoxyCodeLine{00069\ \ \ std::vector<IEntity*>\ entities;}
+\DoxyCodeLine{00070\ \ \ \textcolor{comment}{//\ this\ method\ makes\ it\ easier\ to\ scale\ and\ is}}
+\DoxyCodeLine{00071\ \ \ \textcolor{comment}{//\ able\ to\ handle\ robots\ with\ overlapping\ input}}
+\DoxyCodeLine{00072\ \ \ \textcolor{comment}{//\ keys\ efficiently(for\ whatever\ reason).\ All}}
+\DoxyCodeLine{00073\ \ \ \textcolor{comment}{//\ keyboard\ robots\ have\ a\ R/O\ view\ of\ this\ map.}}
+\DoxyCodeLine{00074\ \ \ std::unordered\_map<std::string,\ bool>\ input\_map;}
+\DoxyCodeLine{00075\ \};}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}

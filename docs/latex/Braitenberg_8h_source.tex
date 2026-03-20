@@ -1,0 +1,39 @@
+\doxysection{Braitenberg.\+h}
+\hypertarget{Braitenberg_8h_source}{}\label{Braitenberg_8h_source}\index{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/entities/Braitenberg.h@{/home/telni003/Desktop/iter1/team-\/001-\/29-\/project/include/sim/entities/Braitenberg.h}}
+\mbox{\hyperlink{Braitenberg_8h}{Go to the documentation of this file.}}
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ }
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#ifndef\ BRAITENBERG\_H\_}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ BRAITENBERG\_H\_}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{LightSensor_8h}{sim/entities/LightSensor.h}}"{}}}
+\DoxyCodeLine{00012\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{EntityBase_8h}{sim/entities/EntityBase.h}}"{}}}
+\DoxyCodeLine{00013\ \textcolor{preprocessor}{\#include\ "{}sim/physics/DifferentialDriveKinematics.h"{}}}
+\DoxyCodeLine{00014\ \textcolor{preprocessor}{\#include\ "{}\mbox{\hyperlink{SimulationModel_8h}{sim/SimulationModel.h}}"{}}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00024\ \textcolor{keyword}{class\ }\mbox{\hyperlink{classBraitenberg}{Braitenberg}}:\ \textcolor{keyword}{public}\ \mbox{\hyperlink{classEntityBase}{EntityBase}}\ \{}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keyword}{public}:\ }
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00037\ \ \ \ \ \mbox{\hyperlink{classBraitenberg_a715734cd7491187e5c4b3f6b636c2252}{Braitenberg}}(\mbox{\hyperlink{classVector3}{Vector3}}\ pos,\ \mbox{\hyperlink{classVector3}{Vector3}}\ dir,\ \textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{rad}},\ \textcolor{keywordtype}{double}\ arenaWidth,\ \textcolor{keywordtype}{double}\ arenaHeight,\ \textcolor{keyword}{const}\ json\&\ motion,\ \textcolor{keyword}{const}\ \mbox{\hyperlink{classSimulationModel}{SimulationModel}}\ *\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{sim}});}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{void}\ \mbox{\hyperlink{classBraitenberg_a48b07ec3a9d9b7b524d5a1c505735a95}{Update}}(\textcolor{keywordtype}{double}\ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}});}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{DifferentialDriveKinematics}}\ ddk;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classLightSensor}{LightSensor}}\ leftSensor;}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classLightSensor}{LightSensor}}\ rightSensor;}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \mbox{\hyperlink{classVector3}{Vector3}}\ velocity;}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ maxSpeed;}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ velocityLeft;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ velocityRight;}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ arenaHeight;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ arenaWidth;}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ collisionTime;}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{bool}\ collisionMode;}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ std::string\ motion;}
+\DoxyCodeLine{00058\ \};}
+\DoxyCodeLine{00059\ }
+\DoxyCodeLine{00060\ \textcolor{preprocessor}{\#endif}}
+
+\end{DoxyCode}
