@@ -1,20 +1,20 @@
 <map id="/home/telni003/Desktop/iter1/team&#45;001&#45;29&#45;project/include/core/IEntity.h" name="/home/telni003/Desktop/iter1/team&#45;001&#45;29&#45;project/include/core/IEntity.h">
 <area shape="rect" id="Node000001" title=" " alt="" coords="181,5,376,60"/>
 <area shape="rect" id="Node000002" href="$ISimulationModel_8h.html" title=" " alt="" coords="84,108,319,163"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,73,224,110,219,106,248,69"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="252,73,223,110,219,106,248,69"/>
 <area shape="rect" id="Node000006" href="$EntityBase_8h.html" title="Base class implementation for all simulation entities." alt="" coords="316,211,556,265"/>
 <area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="309,69,417,208,413,212,305,72"/>
 <area shape="rect" id="Node000003" href="$SimulationModel_8h.html" title="Declaration of the SimulationModel class that manages the simulation environment." alt="" coords="37,211,264,265"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="184,176,166,212,161,209,180,174"/>
-<area shape="rect" id="Node000004" href="$Braitenberg_8h.html" title="Declaration of the Braitenberg robot entity." alt="" coords="27,416,274,471"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="60,274,36,292,17,315,10,329,8,341,10,353,17,367,41,394,72,414,69,418,37,398,12,369,5,354,3,341,5,327,12,312,32,288,57,270"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="184,176,166,212,161,209,179,174"/>
+<area shape="rect" id="Node000004" href="$BraitenbergVehicle_8h.html" title="Declaration of the Braitenberg robot entity." alt="" coords="33,416,268,485"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="60,274,36,292,17,315,10,329,8,340,17,367,38,393,66,414,63,418,35,397,12,369,3,341,5,327,12,312,32,288,57,270"/>
 <area shape="rect" id="Node000005" href="$LightSensor_8h.html" title=" " alt="" coords="27,313,274,368"/>
 <area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="153,279,153,313,148,313,148,279"/>
 <area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="153,382,153,416,148,416,148,382"/>
-<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="389,275,339,315,314,343,287,370,248,396,209,418,206,413,245,392,284,366,310,340,335,311,386,271"/>
+<area shape="poly" id="edge7_Node000006_Node000004" title=" " alt="" coords="389,275,339,315,314,343,287,370,215,418,212,414,283,366,310,339,335,311,385,271"/>
 <area shape="poly" id="edge10_Node000006_Node000005" title=" " alt="" coords="350,272,226,316,224,311,348,267"/>
 <area shape="rect" id="Node000007" href="$Keyboard_8h_source.html" title=" " alt="" coords="349,313,579,368"/>
-<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="450,278,459,313,454,314,444,279"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="449,278,459,313,454,314,444,279"/>
 <area shape="rect" id="Node000008" href="$Light_8h.html" title="Light entity class used in the simulation." alt="" coords="604,313,807,368"/>
 <area shape="poly" id="edge9_Node000006_Node000008" title=" " alt="" coords="520,268,636,311,634,316,518,273"/>
 <area shape="rect" id="Node000009" href="$Robot_8h.html" title="Declaration of the Robot entity class." alt="" coords="831,313,1039,368"/>

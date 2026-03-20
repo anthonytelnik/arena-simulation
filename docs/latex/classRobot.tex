@@ -11,8 +11,7 @@ Defines a robot that can move around in an arena.
 
 
 
-Inheritance diagram for Robot\+:
-\nopagebreak
+Inheritance diagram for Robot\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -21,8 +20,7 @@ Inheritance diagram for Robot\+:
 \end{figure}
 
 
-Collaboration diagram for Robot\+:
-\nopagebreak
+Collaboration diagram for Robot\+:\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
@@ -33,7 +31,7 @@ Collaboration diagram for Robot\+:
 \begin{DoxyCompactItemize}
 \item 
 \mbox{\hyperlink{classRobot_a69f8995aa6499456b1d1cd74b25c0309}{Robot}} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} radius, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Width, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Height, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion)
-\item 
+\begin{DoxyCompactList}\small\item\em Constructs a \doxylink{classRobot}{Robot} with position, direction, and motion behavior. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classRobot_a3c3d2d0837b61ba09c44c35e85a42f4a}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})
 \begin{DoxyCompactList}\small\item\em Update a robot over time. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classEntityBase}{Entity\+Base}}}
@@ -41,8 +39,8 @@ Collaboration diagram for Robot\+:
 \item 
 {\bfseries Entity\+Base} ()
 \begin{DoxyCompactList}\small\item\em Default constructor. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classEntityBase_a017be3c667adc9fab16ba0d81e479d88}{\texorpdfstring{$\sim$}{\string~}\+Entity\+Base}} ()
-\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} {\bfseries \texorpdfstring{$\sim$}{\string~}\+Entity\+Base} ()
+\begin{DoxyCompactList}\small\item\em Enables polymorphic destructors. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} std\+::string \& \mbox{\hyperlink{classEntityBase_ad260feb8c70a0ae552d33cff99ca1bc8}{Get\+Name}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
 \begin{DoxyCompactList}\small\item\em Gets the name. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{virtual}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{int}} \mbox{\hyperlink{classEntityBase_a640981b8fe5178d5aca829f0aa9147b3}{Get\+Id}} () \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}}
@@ -109,6 +107,10 @@ The \doxylink{classRobot}{Robot} class represents an entity that navigates the a
 \index{Robot@{Robot}!Robot@{Robot}}
 \doxysubsubsection{\texorpdfstring{Robot()}{Robot()}}
 {\footnotesize\ttfamily Robot\+::\+Robot (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{dir,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{radius,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Width,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Height,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&}]{motion }\end{DoxyParamCaption})}
+
+
+
+Constructs a \doxylink{classRobot}{Robot} with position, direction, and motion behavior. 
 
 
 \begin{DoxyParams}{Parameters}
