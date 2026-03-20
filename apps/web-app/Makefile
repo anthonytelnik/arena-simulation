@@ -3,8 +3,8 @@ ROOTDIR = $(shell git rev-parse --show-toplevel)
 BUILDDIR = $(ROOTDIR)/build
 BINDIR = $(BUILDDIR)/bin
 OBJDIR = $(BUILDDIR)/web-app/obj
-INCLUDES = -I$(ROOTDIR)/include -I$(ROOTDIR)/lib -I$(ROOTDIR)/lib/CppWebServer/build/install/include
-LIBDIRS = -L$(BUILDDIR)/lib -L$(ROOTDIR)/lib/CppWebServer/build/install/lib
+INCLUDES = -I$(ROOTDIR)/include -I$(ROOTDIR)/lib -I$(ROOTDIR)/lib/CppWebServer/build/build/install/include
+LIBDIRS = -L$(BUILDDIR)/lib -L$(ROOTDIR)/lib/CppWebServer/build/build/install/lib
 LIBS = -lsim -lCppWebServer -lwebsockets -lcap -lcrypto -lssl -lz
 
 LIBFILE = $(BUILDDIR)/lib/libsim.a

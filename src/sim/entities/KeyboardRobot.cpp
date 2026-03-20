@@ -5,15 +5,14 @@
  */
 
 #define _USE_MATH_DEFINES
-#include "sim/entities/Keyboard.h"
-
 #include <cmath>
 
-KeyboardRobot::KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
-  double arenaWidth, double arenaHeight, const json& motion,
-  const std::unordered_map<std::string, bool>* input_map
-) {
+#include "sim/entities/Keyboard.h"
 
+KeyboardRobot::KeyboardRobot(
+    Vector3 pos, Vector3 dir, double radius, double arenaWidth,
+    double arenaHeight, const json& motion,
+    const std::unordered_map<std::string, bool>* input_map) {
   // Set the type and the type name of the entity. (Do this with all entities)
   SetType<KeyboardRobot>("KeyboardRobot");
 
@@ -21,14 +20,13 @@ KeyboardRobot::KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
   if (motion.contains("speed")) {
     this->speed = motion["speed"];
   }
-  this->motion = motion["type"]; // not really needed
+  this->motion = motion["type"];  // not really needed
 
   // init keyboard
   this->keyboard.forwards = motion["keys"][0];
   this->keyboard.right = motion["keys"][1];
   this->keyboard.backwards = motion["keys"][2];
   this->keyboard.left = motion["keys"][3];
-
 
   this->input = input_map;
 
@@ -46,48 +44,49 @@ KeyboardRobot::KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
 void KeyboardRobot::Update(double dt) {
   // lambda since we need to chck this a few times
   auto isPressed = [this](const std::string& key) {
-      if (!this->input) {
+    if (!this->input) {
       return false;
-      }
-      auto keyState = this->input->find(key);
-      if (keyState == this->input->end()) {
+    }
+    auto keyState = this->input->find(key);
+    if (keyState == this->input->end()) {
       return false;
-      }
-      return keyState->second;
+    }
+    return keyState->second;
   };
-  
+
   bool forwardsPressed = isPressed(this->keyboard.forwards);
   bool rightPressed = isPressed(this->keyboard.right);
   bool leftPressed = isPressed(this->keyboard.left);
   bool backwardsPressed = isPressed(this->keyboard.backwards);
-  
+
   // to cancel out when a user is say pressing a and s at the same time
-  int linInput = static_cast<int>(forwardsPressed) - static_cast<int>(backwardsPressed);
-  int horizontalInput = static_cast<int>(rightPressed) - static_cast<int>(leftPressed);
-  
-      int dy = linInput;
-      int dx = horizontalInput;
-      dir[0] = dx;
-      dir[1] = dy;
-      if (dy != 0 || dx != 0)
-      	dir = dir.Normalized();
+  int linInput =
+      static_cast<int>(forwardsPressed) - static_cast<int>(backwardsPressed);
+  int horizontalInput =
+      static_cast<int>(rightPressed) - static_cast<int>(leftPressed);
+
+  int dy = linInput;
+  int dx = horizontalInput;
+  dir[0] = dx;
+  dir[1] = dy;
+  if (dy != 0 || dx != 0) dir = dir.Normalized();
 
   vel = dir * speed;
 
   // Euler Integration: Integrate position based on the velocity.
   pos = pos + vel * dt;
-  
+
   // check the bounds
   if (pos[0] > arenaWidth - radius) {
-      pos[0] = arenaWidth - radius;
+    pos[0] = arenaWidth - radius;
   }
   if (pos[0] < radius) {
-      pos[0] = radius;
+    pos[0] = radius;
   }
   if (pos[1] > arenaHeight - radius) {
-      pos[1] = arenaHeight - radius;
+    pos[1] = arenaHeight - radius;
   }
   if (pos[1] < radius) {
-      pos[1] = radius;
+    pos[1] = radius;
   }
 }

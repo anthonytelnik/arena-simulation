@@ -9,9 +9,8 @@
 
 #include <cmath>
 
-Robot::Robot(Vector3 pos, Vector3 dir, double radius,
-  double arenaWidth, double arenaHeight, const json& motion) {
-
+Robot::Robot(Vector3 pos, Vector3 dir, double radius, double arenaWidth,
+             double arenaHeight, const json& motion) {
   // Set the type and the type name of the entity. (Do this with all entities)
   SetType<Robot>("Robot");
 
@@ -50,7 +49,7 @@ void Robot::Update(double dt) {
       // Register a collision and the time since a collision
       collisionMode = true;
       collisionTime = 0.0;
-      
+
       // Reverse direction and go backwards one time step (euler integration).
       vel = vel * -1.0;
       pos = pos + vel * dt;

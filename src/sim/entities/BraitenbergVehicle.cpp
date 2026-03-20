@@ -8,8 +8,9 @@
 #include <iostream>
 
 BraitenbergVehicle::BraitenbergVehicle(Vector3 pos, Vector3 dir, double rad,
-                         double arenaWidth, double arenaHeight,
-                         const json& motion, const SimulationModel* sim)
+                                       double arenaWidth, double arenaHeight,
+                                       const json& motion,
+                                       const SimulationModel* sim)
     : velocityLeft(1.0),
       velocityRight(1.0),
       velocity(1.0, 1.0, 0.0),

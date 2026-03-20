@@ -10,8 +10,9 @@
 #include "core/ISimulationModel.h"
 
 /**
- * @brief Defines a simulation model that can be used to create and update a simulation.
- * 
+ * @brief Defines a simulation model that can be used to create and update a
+ * simulation.
+ *
  */
 class SimulationModel : public ISimulationModel {
  public:
@@ -21,12 +22,14 @@ class SimulationModel : public ISimulationModel {
   SimulationModel();
 
   /**
-   * @brief Virtual destructor is needed for dynamic memory management in inherited classes.
+   * @brief Virtual destructor is needed for dynamic memory management in
+   * inherited classes.
    */
   virtual ~SimulationModel();
 
   /**
-   * @brief Creates a scene for a simulation (e.g. sets boundaries and initial entities).
+   * @brief Creates a scene for a simulation (e.g. sets boundaries and initial
+   * entities).
    * @param data Data structure that stores scene data using json library.
    * @return Modifications to the scene based on the simulation.
    */
@@ -52,12 +55,13 @@ class SimulationModel : public ISimulationModel {
   virtual void AddEntity(IEntity* entity);
 
   /**
-   * @brief Handles input events (e.g. keyboard or mouse input).  Events can also be generic external input.
+   * @brief Handles input events (e.g. keyboard or mouse input).  Events can
+   * also be generic external input.
    * @param event The event name.
    * @param data Additional event data.
    */
   virtual void HandleEvent(const std::string& event, const json& data);
-  
+
   /**
    * @brief Gets all the entities in the simulation.
    * @return A vector of entities.

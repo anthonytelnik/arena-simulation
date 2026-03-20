@@ -23,8 +23,8 @@ class Robot : public EntityBase {
    * @param arenaHeight The height of the arena.
    * @param motion A json object defining the motion behavior of the robot.
    */
-  Robot(Vector3 pos, Vector3 dir, double radius,
-        double arenaWidth, double arenaHeight, const json& motion);
+  Robot(Vector3 pos, Vector3 dir, double radius, double arenaWidth,
+        double arenaHeight, const json& motion);
 
   /**
    * @brief Update a robot over time.

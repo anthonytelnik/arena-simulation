@@ -2,11 +2,10 @@
 
 #include <iostream>
 
-#include "sim/entities/Robot.h"
 #include "sim/entities/BraitenbergVehicle.h"
 #include "sim/entities/Keyboard.h"
 #include "sim/entities/Light.h"
-
+#include "sim/entities/Robot.h"
 
 SimulationModel::SimulationModel() {}
 
@@ -43,39 +42,35 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     json pos = data["position"];
     json dir = data["direction"];
 
-      if (data.contains("motion") && data["motion"].contains("type") &&
-          data["motion"]["type"] == "keyboard") {
+    if (data.contains("motion") && data["motion"].contains("type") &&
+        data["motion"]["type"] == "keyboard") {
       return new KeyboardRobot(Vector3(pos[0], pos[1], pos[2]),
-        Vector3(dir[0], dir[1], dir[2]).Normalized(),
-        data["radius"], width, height,
-        data["motion"],
-        &this->input_map
-      );
+                               Vector3(dir[0], dir[1], dir[2]).Normalized(),
+                               data["radius"], width, height, data["motion"],
+                               &this->input_map);
     } else {
       return new Robot(Vector3(pos[0], pos[1], pos[2]),
-        Vector3(dir[0], dir[1], dir[2]).Normalized(),
-        data["radius"], width, height,
-        data["motion"]
-      );
+                       Vector3(dir[0], dir[1], dir[2]).Normalized(),
+                       data["radius"], width, height, data["motion"]);
     }
   }
 
   else if (data["type"] == "bv") {
     json pos = data["position"];
     json dir = data["direction"];
-    
+
     return new BraitenbergVehicle(Vector3(pos[0], pos[1], pos[2]),
-                          Vector3(dir[0], dir[1], dir[2]).Normalized(),
-                          data["radius"], width, height, data["motion"], this);
+                                  Vector3(dir[0], dir[1], dir[2]).Normalized(),
+                                  data["radius"], width, height, data["motion"],
+                                  this);
   }
-  
+
   else if (data["type"] == "light") {
     json pos = data["position"];
     json dir = data["direction"];
-    return new Light(Vector3(pos[0], pos[1], pos[2]), Vector3(dir[0], dir[1], dir[2]),
-                      data["radius"],
-                      data["motion"]);
-
+    return new Light(Vector3(pos[0], pos[1], pos[2]),
+                     Vector3(dir[0], dir[1], dir[2]), data["radius"],
+                     data["motion"]);
   }
 
   return nullptr;

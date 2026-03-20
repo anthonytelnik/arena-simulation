@@ -11,11 +11,12 @@
 #include "sim/Vector3.h"
 
 /**
- * @brief EntityBase is a base class that has basic functionality that is shared across entities.  
+ * @brief EntityBase is a base class that has basic functionality that is shared
+ * across entities.
  */
 class EntityBase : public IEntity {
  public:
-  /** 
+  /**
    * @brief Default constructor.
    */
   EntityBase();
@@ -27,7 +28,7 @@ class EntityBase : public IEntity {
 
   /**
    * @brief Gets the name.
-   */ 
+   */
   virtual const std::string& GetName() const { return name; }
 
   /**
@@ -40,22 +41,20 @@ class EntityBase : public IEntity {
    */
   virtual const double* GetPosition() const { return pos.GetArray(); }
 
-  /** 
+  /**
    * @brief Gets the entity's position as a Vector3.
    */
   const Vector3 GetPositionVec() const { return pos; }
-
 
   /**
    * @brief Gets the entity's direction as a unit vector with 3 components.
    */
   virtual const double* GetDirection() const { return dir.GetArray(); }
- 
-  /** 
+
+  /**
    * @brief Gets the entity's position as a Vector3.
    */
   const Vector3 GetDirectionVec() const { return dir; }
-
 
   /**
    * @brief Gets the entitiy's current speed.
@@ -72,7 +71,7 @@ class EntityBase : public IEntity {
    * @param dt A delta timestep from the last update.
    */
   virtual void Update(double dt) {}
-  
+
   /**
    * @brief Returns information about the specific C++ type of entity.
    * This is used to efficiently check types rather than dynamic casting.
