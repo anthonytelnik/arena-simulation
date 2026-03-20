@@ -30,8 +30,7 @@ Collaboration diagram for Light\+:\nopagebreak
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\Hypertarget{classLight_a59f8be1371ea9f0582c0e703bd2b3762}\label{classLight_a59f8be1371ea9f0582c0e703bd2b3762} 
-{\bfseries Light} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} radius, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion)
+\mbox{\hyperlink{classLight_a59f8be1371ea9f0582c0e703bd2b3762}{Light}} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} radius, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion)
 \begin{DoxyCompactList}\small\item\em Initialize the light with motion behavior. \end{DoxyCompactList}\item 
 \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classLight_a6bcc52296e0d8178c5131c230e6404cf}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})
 \begin{DoxyCompactList}\small\item\em Update the light over time. \end{DoxyCompactList}\end{DoxyCompactItemize}
@@ -100,6 +99,30 @@ std\+::string {\bfseries name}
 \doxysubsection{Detailed Description}
 Defines a light entity in the arena. 
 
+\doxysubsection{Constructor \& Destructor Documentation}
+\Hypertarget{classLight_a59f8be1371ea9f0582c0e703bd2b3762}\label{classLight_a59f8be1371ea9f0582c0e703bd2b3762} 
+\index{Light@{Light}!Light@{Light}}
+\index{Light@{Light}!Light@{Light}}
+\doxysubsubsection{\texorpdfstring{Light()}{Light()}}
+{\footnotesize\ttfamily Light\+::\+Light (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{dir,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{radius,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&}]{motion }\end{DoxyParamCaption})}
+
+
+
+Initialize the light with motion behavior. 
+
+
+\begin{DoxyParams}{Parameters}
+{\em pos} & The initial position of the light. \\
+\hline
+{\em dir} & The initial direction of the light. \\
+\hline
+{\em radius} & The radius of the light entity. \\
+\hline
+{\em motion} & A json object defining the motion behavior of the light \\
+\hline
+\end{DoxyParams}
+
+
 \doxysubsection{Member Function Documentation}
 \Hypertarget{classLight_a6bcc52296e0d8178c5131c230e6404cf}\label{classLight_a6bcc52296e0d8178c5131c230e6404cf} 
 \index{Light@{Light}!Update@{Update}}
@@ -124,4 +147,4 @@ Reimplemented from \mbox{\hyperlink{classEntityBase_af0f15fd23ca4efe3df68d1670d6
 
 The documentation for this class was generated from the following file\+:\begin{DoxyCompactItemize}
 \item 
-/home/loso0017/team-\/001-\/29-\/project/include/sim/entities/\mbox{\hyperlink{Light_8h}{Light.\+h}}\end{DoxyCompactItemize}
+/home/bailey-\/loso/\+School/csci3081/team-\/001-\/29-\/project/include/sim/entities/\mbox{\hyperlink{Light_8h}{Light.\+h}}\end{DoxyCompactItemize}

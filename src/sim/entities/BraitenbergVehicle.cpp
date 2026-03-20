@@ -3,7 +3,7 @@
  *
  * @author Bailey Loso
  */
-#include "sim/entities/Braitenberg.h"
+#include "sim/entities/BraitenbergVehicle.h"
 
 #include <iostream>
 

@@ -16,6 +16,10 @@ class Light : public EntityBase {
 public:
     /**
      * @brief Initialize the light with motion behavior.
+     * @param pos The initial position of the light.
+     * @param dir The initial direction of the light.
+     * @param radius The radius of the light entity.
+     * @param motion A json object defining the motion behavior of the light
      */
     Light(Vector3 pos, Vector3 dir, double radius, const json& motion);
 

@@ -2,7 +2,7 @@ var indexSectionsWithContent =
 {
   0: "abceghiklnorsuv~",
   1: "beiklrsv",
-  2: "beilrsv",
+  2: "eilrsv",
   3: "abceghiklnorsuv~"
 };
 

@@ -109,9 +109,8 @@ Collaboration diagram for Light:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:a59f8be1371ea9f0582c0e703bd2b3762" id="r_a59f8be1371ea9f0582c0e703bd2b3762"><td class="memItemLeft" align="right" valign="top"><a id="a59f8be1371ea9f0582c0e703bd2b3762" name="a59f8be1371ea9f0582c0e703bd2b3762"></a>
-&#160;</td><td class="memItemRight" valign="bottom"><b>Light</b> (<a class="el" href="classVector3.html">Vector3</a> pos, <a class="el" href="classVector3.html">Vector3</a> dir, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> radius, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">const</a> json &amp;motion)</td></tr>
-<tr class="memdesc:a59f8be1371ea9f0582c0e703bd2b3762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the light with motion behavior. <br /></td></tr>
+<tr class="memitem:a59f8be1371ea9f0582c0e703bd2b3762" id="r_a59f8be1371ea9f0582c0e703bd2b3762"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLight.html#a59f8be1371ea9f0582c0e703bd2b3762">Light</a> (<a class="el" href="classVector3.html">Vector3</a> pos, <a class="el" href="classVector3.html">Vector3</a> dir, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> radius, <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">const</a> json &amp;motion)</td></tr>
+<tr class="memdesc:a59f8be1371ea9f0582c0e703bd2b3762"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the light with motion behavior.  <br /></td></tr>
 <tr class="separator:a59f8be1371ea9f0582c0e703bd2b3762"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6bcc52296e0d8178c5131c230e6404cf" id="r_a6bcc52296e0d8178c5131c230e6404cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classLight.html#a6bcc52296e0d8178c5131c230e6404cf">Update</a> (<a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a> <a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">dt</a>)</td></tr>
 <tr class="memdesc:a6bcc52296e0d8178c5131c230e6404cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update the light over time.  <br /></td></tr>
@@ -199,7 +198,59 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td><
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Defines a light entity in the arena. </p>
-</div><h2 class="groupheader">Member Function Documentation</h2>
+</div><h2 class="groupheader">Constructor &amp; Destructor Documentation</h2>
+<a id="a59f8be1371ea9f0582c0e703bd2b3762" name="a59f8be1371ea9f0582c0e703bd2b3762"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a59f8be1371ea9f0582c0e703bd2b3762">&#9670;&#160;</a></span>Light()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">Light::Light </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="classVector3.html">Vector3</a>&#160;</td>
+          <td class="paramname"><em>pos</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classVector3.html">Vector3</a>&#160;</td>
+          <td class="paramname"><em>dir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">double</a>&#160;</td>
+          <td class="paramname"><em>radius</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="classIEntity.html#a750de1cd1b68b6484d5757ad74787793">const</a> json &amp;&#160;</td>
+          <td class="paramname"><em>motion</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Initialize the light with motion behavior. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">pos</td><td>The initial position of the light. </td></tr>
+    <tr><td class="paramname">dir</td><td>The initial direction of the light. </td></tr>
+    <tr><td class="paramname">radius</td><td>The radius of the light entity. </td></tr>
+    <tr><td class="paramname">motion</td><td>A json object defining the motion behavior of the light </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<h2 class="groupheader">Member Function Documentation</h2>
 <a id="a6bcc52296e0d8178c5131c230e6404cf" name="a6bcc52296e0d8178c5131c230e6404cf"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6bcc52296e0d8178c5131c230e6404cf">&#9670;&#160;</a></span>Update()</h2>
 
@@ -237,7 +288,7 @@ std::string&#160;</td><td class="memItemRight" valign="bottom"><b>name</b></td><
 </div>
 </div>
 <hr/>The documentation for this class was generated from the following file:<ul>
-<li>/home/loso0017/team-001-29-project/include/sim/entities/<a class="el" href="Light_8h_source.html">Light.h</a></li>
+<li>/home/bailey-loso/School/csci3081/team-001-29-project/include/sim/entities/<a class="el" href="Light_8h_source.html">Light.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->
