@@ -25,7 +25,7 @@ class EntityBase : public IEntity {
   EntityBase();
 
   /**
-   * Enables polymorphic destructors.
+   * @brief Enables polymorphic destructors.
    */
   virtual ~EntityBase() {}
 

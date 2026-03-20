@@ -1,5 +1,5 @@
 /**
- * @file Braitenberg.h
+ * @file BraitenbergVehicle.h
  * @brief Declaration of the Braitenberg robot entity.
  * 
  * @author Bailey Loso

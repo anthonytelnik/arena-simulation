@@ -3,7 +3,7 @@
  * 
  * @author Bailey Loso
  */
-#include "sim/entities/Braitenberg.h"
+#include "sim/entities/BraitenbergVehicle.h
 #include <iostream>
 
 Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim):

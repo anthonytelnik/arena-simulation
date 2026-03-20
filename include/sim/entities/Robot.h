@@ -20,6 +20,7 @@
 class Robot : public EntityBase {
  public:
   /**
+   * @brief Constructs a Robot with position, direction, and motion behavior.
    * 
    * @param pos Initial position of the robot.
    * @param dir Initial direction of the robot.
