@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['braitenberg_0',['Braitenberg',['../classBraitenberg.html',1,'']]]
+  ['braitenbergvehicle_0',['BraitenbergVehicle',['../classBraitenbergVehicle.html',1,'']]]
 ];

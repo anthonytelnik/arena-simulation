@@ -1,8 +1,8 @@
-\doxysection{Braitenberg Class Reference}
-\hypertarget{classBraitenberg}{}\label{classBraitenberg}\index{Braitenberg@{Braitenberg}}
+\doxysection{Braitenberg\+Vehicle Class Reference}
+\hypertarget{classBraitenbergVehicle}{}\label{classBraitenbergVehicle}\index{BraitenbergVehicle@{BraitenbergVehicle}}
 
 
-Defines a \doxylink{classBraitenberg}{Braitenberg} robot that moves based on light inputs.  
+Defines a Braitenberg robot that moves based on light inputs.  
 
 
 
@@ -11,29 +11,31 @@ Defines a \doxylink{classBraitenberg}{Braitenberg} robot that moves based on lig
 
 
 
-Inheritance diagram for Braitenberg\+:\nopagebreak
+Inheritance diagram for Braitenberg\+Vehicle\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=154pt]{classBraitenberg__inherit__graph}
+\includegraphics[width=190pt]{classBraitenbergVehicle__inherit__graph}
 \end{center}
 \end{figure}
 
 
-Collaboration diagram for Braitenberg\+:\nopagebreak
+Collaboration diagram for Braitenberg\+Vehicle\+:
+\nopagebreak
 \begin{figure}[H]
 \begin{center}
 \leavevmode
-\includegraphics[width=200pt]{classBraitenberg__coll__graph}
+\includegraphics[width=200pt]{classBraitenbergVehicle__coll__graph}
 \end{center}
 \end{figure}
 \doxysubsubsection*{Public Member Functions}
 \begin{DoxyCompactItemize}
 \item 
-\mbox{\hyperlink{classBraitenberg_a715734cd7491187e5c4b3f6b636c2252}{Braitenberg}} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{rad}}, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Width, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Height, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{sim}})
-\begin{DoxyCompactList}\small\item\em Initialize a \doxylink{classBraitenberg}{Braitenberg} robot with a behavior. \end{DoxyCompactList}\item 
-\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classBraitenberg_a48b07ec3a9d9b7b524d5a1c505735a95}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})
-\begin{DoxyCompactList}\small\item\em Update the \doxylink{classBraitenberg}{Braitenberg} robot over time. \end{DoxyCompactList}\end{DoxyCompactItemize}
+\mbox{\hyperlink{classBraitenbergVehicle_a234bf35128045bedf0b6faf3d50c8e2c}{Braitenberg\+Vehicle}} (\mbox{\hyperlink{classVector3}{Vector3}} pos, \mbox{\hyperlink{classVector3}{Vector3}} dir, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{rad}}, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Width, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} arena\+Height, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&motion, \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{sim}})
+\begin{DoxyCompactList}\small\item\em Initialize a Braitenberg robot with a behavior. \end{DoxyCompactList}\item 
+\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} \mbox{\hyperlink{classBraitenbergVehicle_ac54c2db956863b4f66c246a95adb823f}{Update}} (\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}} \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{dt}})
+\begin{DoxyCompactList}\small\item\em Update the Braitenberg robot over time. \end{DoxyCompactList}\end{DoxyCompactItemize}
 \doxysubsection*{Public Member Functions inherited from \mbox{\hyperlink{classEntityBase}{Entity\+Base}}}
 \begin{DoxyCompactItemize}
 \item 
@@ -97,20 +99,20 @@ std\+::string {\bfseries name}
 
 
 \doxysubsection{Detailed Description}
-Defines a \doxylink{classBraitenberg}{Braitenberg} robot that moves based on light inputs. 
+Defines a Braitenberg robot that moves based on light inputs. 
 
 This robot uses two light sensors to detect nearby light sources and changes its wheel velocities using differential drive kinematics. Motion type can be changed through JSON. 
 
 \doxysubsection{Constructor \& Destructor Documentation}
-\Hypertarget{classBraitenberg_a715734cd7491187e5c4b3f6b636c2252}\label{classBraitenberg_a715734cd7491187e5c4b3f6b636c2252} 
-\index{Braitenberg@{Braitenberg}!Braitenberg@{Braitenberg}}
-\index{Braitenberg@{Braitenberg}!Braitenberg@{Braitenberg}}
-\doxysubsubsection{\texorpdfstring{Braitenberg()}{Braitenberg()}}
-{\footnotesize\ttfamily Braitenberg\+::\+Braitenberg (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{dir,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{rad,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Width,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Height,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&}]{motion,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}}]{sim }\end{DoxyParamCaption})}
+\Hypertarget{classBraitenbergVehicle_a234bf35128045bedf0b6faf3d50c8e2c}\label{classBraitenbergVehicle_a234bf35128045bedf0b6faf3d50c8e2c} 
+\index{BraitenbergVehicle@{BraitenbergVehicle}!BraitenbergVehicle@{BraitenbergVehicle}}
+\index{BraitenbergVehicle@{BraitenbergVehicle}!BraitenbergVehicle@{BraitenbergVehicle}}
+\doxysubsubsection{\texorpdfstring{BraitenbergVehicle()}{BraitenbergVehicle()}}
+{\footnotesize\ttfamily Braitenberg\+Vehicle\+::\+Braitenberg\+Vehicle (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{pos,  }\item[{\mbox{\hyperlink{classVector3}{Vector3}}}]{dir,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{rad,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Width,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{arena\+Height,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} json \&}]{motion,  }\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{const}} \mbox{\hyperlink{classSimulationModel}{Simulation\+Model}} \texorpdfstring{$\ast$}{*}}]{sim }\end{DoxyParamCaption})}
 
 
 
-Initialize a \doxylink{classBraitenberg}{Braitenberg} robot with a behavior. 
+Initialize a Braitenberg robot with a behavior. 
 
 
 \begin{DoxyParams}{Parameters}
@@ -132,15 +134,15 @@ Initialize a \doxylink{classBraitenberg}{Braitenberg} robot with a behavior.
 
 
 \doxysubsection{Member Function Documentation}
-\Hypertarget{classBraitenberg_a48b07ec3a9d9b7b524d5a1c505735a95}\label{classBraitenberg_a48b07ec3a9d9b7b524d5a1c505735a95} 
-\index{Braitenberg@{Braitenberg}!Update@{Update}}
-\index{Update@{Update}!Braitenberg@{Braitenberg}}
+\Hypertarget{classBraitenbergVehicle_ac54c2db956863b4f66c246a95adb823f}\label{classBraitenbergVehicle_ac54c2db956863b4f66c246a95adb823f} 
+\index{BraitenbergVehicle@{BraitenbergVehicle}!Update@{Update}}
+\index{Update@{Update}!BraitenbergVehicle@{BraitenbergVehicle}}
 \doxysubsubsection{\texorpdfstring{Update()}{Update()}}
-{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} Braitenberg\+::\+Update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
+{\footnotesize\ttfamily \mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{void}} Braitenberg\+Vehicle\+::\+Update (\begin{DoxyParamCaption}\item[{\mbox{\hyperlink{classIEntity_a750de1cd1b68b6484d5757ad74787793}{double}}}]{dt }\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [virtual]}}
 
 
 
-Update the \doxylink{classBraitenberg}{Braitenberg} robot over time. 
+Update the Braitenberg robot over time. 
 
 
 \begin{DoxyParams}{Parameters}

@@ -1,0 +1,7 @@
+<map id="BraitenbergVehicle" name="BraitenbergVehicle">
+<area shape="rect" id="Node000001" title="Defines a Braitenberg robot that moves based on light inputs." alt="" coords="5,152,152,177"/>
+<area shape="rect" id="Node000002" href="$classEntityBase.html" title="Base class that provides common functionality for all entities." alt="" coords="33,79,125,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,118,81,152,76,152,76,118"/>
+<area shape="rect" id="Node000003" href="$classIEntity.html" title="The IEntity interface represents an abstract entity used within a simulation." alt="" coords="47,5,111,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="81,44,81,79,76,79,76,44"/>
+</map>

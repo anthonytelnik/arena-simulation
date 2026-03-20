@@ -21,7 +21,7 @@
  * changes its wheel velocities using differential drive
  * kinematics. Motion type can be changed through JSON.
  */
-class Braitenberg: public EntityBase {
+class BraitenbergVehicle: public EntityBase {
     public: 
 
     /**
@@ -34,7 +34,7 @@ class Braitenberg: public EntityBase {
      * @param motion JSON object with the robot's motion behavior type.
      * @param sim Pointer to the simulation.
      */
-    Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim);
+    BraitenbergVehicle(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim);
 
    /**
     * @brief Update the Braitenberg robot over time
