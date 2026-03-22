@@ -8,6 +8,7 @@
 #define BRAITENBERG_H_
 
 #include "sim/entities/Sensor.h"
+#include "sim/entities/Light.h"
 #include "sim/entities/EntityBase.h"
 #include "sim/physics/DifferentialDriveKinematics.h"
 #include "sim/SimulationModel.h"
