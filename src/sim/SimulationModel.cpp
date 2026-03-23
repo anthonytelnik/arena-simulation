@@ -6,6 +6,7 @@
 #include "sim/entities/Braitenberg.h"
 #include "sim/entities/Keyboard.h"
 #include "sim/entities/Light.h"
+#include "sim/entities/Energy.h"
 
 
 SimulationModel::SimulationModel() {}
@@ -75,7 +76,14 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     return new Light(Vector3(pos[0], pos[1], pos[2]), Vector3(dir[0], dir[1], dir[2]),
                       data["radius"],
                       data["motion"]);
+  }
 
+  else if (data["type"] == "energy") {
+    json pos = data["position"];
+    json dir = data["direction"];
+    return new Energy(Vector3(pos[0], pos[1], pos[2]), Vector3(dir[0], dir[1], dir[2]),
+                      data["radius"],
+                      data["motion"]);
   }
 
   return nullptr;

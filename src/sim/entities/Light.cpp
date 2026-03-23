@@ -9,10 +9,10 @@
 
 #include <cmath>
 
-Light::Light(Vector3 pos, Vector3 dir, double radius,  const json& motion){
+Light::Light(Vector3 pos, Vector3 dir, double radius, const json& motion) {
 
     // Sets type and type name of entity
-    SetType<Light>("Light");
+    SetType<Light>("light");
 
     // Initialize variables
     if(motion.contains("speed")){
@@ -48,6 +48,10 @@ Light::Light(Vector3 pos, Vector3 dir, double radius,  const json& motion){
     this->pos = pos;
     this->radius = radius;
 
+}
+
+double Light::GetIntensity() const {
+    return (100.0 / radius);
 }
 
 void Light::Update(double dt){

@@ -69,6 +69,14 @@
             "position" : [1000.0, 250.0, 0],
             "direction" : [-1.0, 0.0, 0],
             "radius" : 50.0
+        },
+        {
+            "type" : "energy", 
+            "image" : "/assets/sprites/blue_light.png",
+            "motion": {"type": "default"},
+            "position" : [800.0, 600.0, 0],
+            "direction" : [-1.0, 0.0, 0],
+            "radius" : 50.0
         }
     ]
 }

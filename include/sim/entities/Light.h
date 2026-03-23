@@ -25,6 +25,13 @@ public:
     */
     void Update(double dt);
 
+
+    /**
+     * @brief Give the intensity of the light
+     * @return Light intensity value
+     */
+    double GetIntensity() const;
+
 private:
     std::string motionType;
     // Back and fourth motion
