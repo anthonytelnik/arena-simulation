@@ -20,4 +20,4 @@ docker build $1 \
 	--build-arg USER_ID="$(id -u)" \
 	--build-arg GROUP_ID="$(id -g)" \
 	--target env \
-	-t csci3081s26/env "${EXTRA_SLASH}${ROOTDIR}"
+	-t csci3081s26/env "${EXTRA_SLASH}${ROOTDIR}/env"
