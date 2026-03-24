@@ -4,6 +4,8 @@
  * @author Bailey Loso
  */
 #include "sim/entities/Braitenberg.h"
+#include "sim/entities/Light.h"
+#include "sim/entities/Sensor.h"
 #include <iostream>
 
 Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim):
@@ -50,20 +52,20 @@ void Braitenberg::Update(double dt) {
 
     if (!collisionMode) {
         if (motion == "explore") {
-            velocityLeft = std::min(1.0 / rightSensor.GetReading(pos, dir, radius), maxSpeed);
-            velocityRight = std::min(1.0 / leftSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityLeft = std::min(1.0 / rightSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
+            velocityRight = std::min(1.0 / leftSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
         }
         else if (motion == "love") {
-            velocityLeft  = std::min(1.0 / leftSensor.GetReading(pos, dir, radius), maxSpeed);
-            velocityRight  = std::min(1.0 / rightSensor.GetReading(pos, dir, radius), maxSpeed); 
+            velocityLeft  = std::min(1.0 / leftSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
+            velocityRight  = std::min(1.0 / rightSensor.GetReading<Light>(pos, dir, radius), maxSpeed); 
         }
         else if (motion == "fear") {
-            velocityLeft = std::min(leftSensor.GetReading(pos, dir, radius), maxSpeed);
-            velocityRight = std::min(rightSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityLeft = std::min(leftSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
+            velocityRight = std::min(rightSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
         }
         else if (motion == "aggression" || motion == "agression") {
-            velocityLeft = std::min(rightSensor.GetReading(pos, dir, radius), maxSpeed);
-            velocityRight = std::min(leftSensor.GetReading(pos, dir, radius), maxSpeed);
+            velocityLeft = std::min(rightSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
+            velocityRight = std::min(leftSensor.GetReading<Light>(pos, dir, radius), maxSpeed);
         }
         // BV shouldn't update if set to default.
         else if (motion == "default") {}
