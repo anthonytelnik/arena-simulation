@@ -13,4 +13,9 @@ EntityBase::EntityBase() {
     SetType<EntityBase>("Entity");
     radius = 10.0;
     speed = 0.0;
+    motion = nullptr;
+}
+
+void EntityBase::SetMotion(IMotion* nextMotion) {
+    motion = nextMotion;
 }
