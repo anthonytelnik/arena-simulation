@@ -20,4 +20,3 @@ void BackAndForthMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &ou
         }
     }
 }
-

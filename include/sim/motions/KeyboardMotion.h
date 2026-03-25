@@ -15,9 +15,6 @@
  */
 class KeyboardMotion : public IMotion {
     public:
-  
-        
-        ~KeyboardMotion() = default;
         /**
          * @brief Constructor for the keyboard controlled motion.
          * 

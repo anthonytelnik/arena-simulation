@@ -1,4 +1,3 @@
-
 #ifndef IMOTION_H_
 #define IMOTION_H_
 
@@ -7,8 +6,6 @@
  */
 
 #include "sim/Vector3.h"
-#include "json.hpp"
-using json = nlohmann::json;
 
 /**
  * @brief An interface for the motion strategy patterns.
