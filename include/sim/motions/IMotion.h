@@ -2,6 +2,8 @@
 #define IMOTION_H
 
 #include "sim/Vector3.h"
+#include "json.hpp"
+using json = nlohmann::json;
 
 /** 
  * @brief Defines an interface used by classes defining entity motion types 
