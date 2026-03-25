@@ -1,17 +1,12 @@
-#ifndef DEFAULT_MOVEMENT_H
-#define DEFAULT_MOVEMENT_H
+#ifndef SIM_MOTIONS_DEFAULT_MOTION_H_
+#define SIM_MOTIONS_DEFAULT_MOTION_H_
 
-#include "IMotion.h"
+#include "sim/motions/IMotion.h"
 
-class DefaultMovement: public IMotion {
-  public:
-    DefaultMovement() = default;
-    ~DefaultMovement() = default;
-
-    /**
-     * @brief Entities with the Default motion do not move, so Update() should
-     * do nothing.
-     */
-    void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel, Vector3& outPos) override { return; }
+class DefaultMotion : public IMotion {
+ public:
+  void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) override;
 };
+
 #endif
+

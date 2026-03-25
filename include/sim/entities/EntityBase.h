@@ -9,7 +9,7 @@
 
 #include "core/IEntity.h"
 #include "sim/Vector3.h"
-#include "../motions/IMotion.h"
+#include "sim/motions/IMotion.h"
 
 /**
  * @brief EntityBase is a base class that has basic functionality that is shared across entities.  
@@ -91,6 +91,8 @@ class EntityBase : public IEntity {
   const IMotion* GetMotion() const { return entityMotion; }
 
  protected:
+  void SetMotion(IMotion* nextMotion);
+
   template <typename T>
   void SetType(const std::string& typeName) {
     static const std::type_info& type = typeid(T);
@@ -105,12 +107,13 @@ class EntityBase : public IEntity {
   Vector3 dir;
   double speed;
   double radius;
-  IMotion* entityMotion;
 
  private:
   int id;
   const std::type_info* type;
   std::string typeName;
+  IMotion* entityMotion;
+
 };
 
 #endif

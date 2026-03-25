@@ -9,18 +9,24 @@
 
 #include <cmath>
 
-Light::Light(Vector3 pos, Vector3 dir, double radius,  const json& motion){
+#include "sim/motions/AroundMotion.h"
+#include "sim/motions/BackAndForthMotion.h"
+#include "sim/motions/DefaultMotion.h"
+
+Light::Light(Vector3 pos, Vector3 dir, double radius, const json& motionjson) {
 
     // Sets type and type name of entity
-    SetType<Light>("Light");
+    SetType<Light>("light");
 
     // Initialize variables
-    if(motion.contains("speed")){
-        this->speed = motion["speed"];
+    if(motionjson.contains("speed")){
+        this->speed = motionjson["speed"];
     }
 
-    if(motion.contains("points")){
-        json points = motion["points"];
+    Vector3 p1;
+    Vector3 p2;
+    if(motionjson.contains("points")){
+        json points = motionjson["points"];
 
         p1 = Vector3(points[0][0],
                     points[0][1],
@@ -31,66 +37,53 @@ Light::Light(Vector3 pos, Vector3 dir, double radius,  const json& motion){
                     points[1][2]);
     }
 
-    if(motion.contains("center")) {
-        json centerJson = motion["center"];
+    Vector3 center;
+    if(motionjson.contains("center")) {
+        json centerJson = motionjson["center"];
 
         center = Vector3(centerJson[0],
                         centerJson[1],
                         centerJson[2]);
     }
 
-    if(motion.contains("radius")) {
-        centerRadius = motion["radius"];
+    double centerRadius = 0.0;
+    if(motionjson.contains("radius")) {
+        centerRadius = motionjson["radius"];
     }
 
-    this->motionType = motion["type"];
+    if(motionjson["type"] == "back_and_forth") {
+        SetMotion(new BackAndForthMotion(p1, p2, speed));
+    }
+    else if(motionjson["type"] == "around") {
+        SetMotion(new AroundMotion(center, centerRadius, speed));
+    }
+    else {
+        SetMotion(new DefaultMotion());
+    }
+
     this->dir = dir;
     this->pos = pos;
     this->radius = radius;
+    vel = dir * speed;
 
 }
 
+double Light::GetIntensity() const {
+    return (100.0 / radius);
+}
+
 void Light::Update(double dt){
-    if(motionType == "default"){
-        //do nothing
+    if (motion == nullptr) {
         return;
     }
-    else if(motionType == "back_and_forth"){
-        // If going towards second point
-        if(toP2 == true){
-            // Movement to go to second point
-            dir = (p2 - pos).Normalized();
-            pos = pos + (dir * speed * dt);
-            // Change direction if reaches second point
-            if ((p2 - pos).Length() < 1.0) {
-                toP2 = false;
-            }
-        }
-        // If going towards first point
-        else {
-            // Movement to go to first point
-            dir = (p1 - pos).Normalized();
-            pos = pos + (dir * speed * dt);
-            // Change direction if reaches first point
-            if ((p1 - pos).Length() < 1.0) {
-                toP2 = true;
-            }
-        }
-    }
-    else if(motionType == "around"){
-        // To prevent divide by 0 errors
-        if (centerRadius <= 0.0) return;
-        // Circular motion calculations
-        double omega = speed / centerRadius;
-        // Positive speed means clockwise
-        angle -= omega * dt;
 
-        // Movement based on circular motion
-        pos[0] = center[0] + centerRadius * cos(angle);
-        pos[1] = center[1] + centerRadius * sin(angle);
-        pos[2] = 0;
+    Vector3 outVel;
+    Vector3 outPos;
+    motion->Update(dt, vel, pos, outVel, outPos);
+    vel = outVel;
+    pos = outPos;
 
-        // Update direction based on tangent
-        dir = Vector3(-sin(angle), cos(angle), 0).Normalized();
+    if (vel.Length() > 0.0) {
+        dir = vel.Normalized();
     }
 }

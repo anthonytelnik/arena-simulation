@@ -8,6 +8,7 @@
 #include "sim/motions/IMotion.h"
 
 EntityBase::EntityBase() {
+
   static int count = 0;
   id = count;
   count++;
@@ -28,3 +29,4 @@ void EntityBase::Update(double dt) {
     dir = vel.Normalized();
   }
 }
+

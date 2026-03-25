@@ -7,7 +7,8 @@
 #ifndef BRAITENBERG_H_
 #define BRAITENBERG_H_
 
-#include "sim/entities/LightSensor.h"
+#include "sim/entities/Sensor.h"
+#include "sim/entities/Light.h"
 #include "sim/entities/EntityBase.h"
 #include "sim/physics/DifferentialDriveKinematics.h"
 #include "sim/SimulationModel.h"
@@ -32,8 +33,8 @@ class Braitenberg: public EntityBase {
 
     private:
         DifferentialDriveKinematics ddk;
-        LightSensor leftSensor;
-        LightSensor rightSensor;
+        Sensor leftSensor;
+        Sensor rightSensor;
         Vector3 velocity;
         double maxSpeed;
         double velocityLeft;

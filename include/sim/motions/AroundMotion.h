@@ -1,19 +1,22 @@
-#ifndef AROUND_MOTION_H
-#define AROUND_MOTION_H
 
-#include "IMotion.h"
+#ifndef AROUND_MOTION_H_
+#define AROUND_MOTION_H_
 
-class AroundMotion: public IMotion {
-  public:
-    AroundMotion(Vector3 center, double radius, double vel)
-      : center(center), centerRadius(radius), velocity(vel), angle(0.0) {}
+#include "sim/motions/IMotion.h"
 
-    void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, Vector3& outVel) override;
+class AroundMotion : public IMotion {
+    public:
+        AroundMotion(Vector3 center, double radius, double speed)
+            : center(center), radius(radius), speed(speed) {}
+
+        void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) override;
 
     private:
-      Vector3 center;
-      double centerRadius;
-      double velocity;
-      double angle;
+        Vector3 center;
+        double radius;
+        double speed;
+        double angle = 0.0;
 };
+
 #endif
+
