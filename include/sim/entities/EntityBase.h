@@ -9,6 +9,7 @@
 
 #include "core/IEntity.h"
 #include "sim/Vector3.h"
+#include "../motions/IMotion.h"
 
 /**
  * @brief EntityBase is a base class that has basic functionality that is shared across entities.  
@@ -45,7 +46,6 @@ class EntityBase : public IEntity {
    */
   const Vector3 GetPositionVec() const { return pos; }
 
-
   /**
    * @brief Gets the entity's direction as a unit vector with 3 components.
    */
@@ -55,7 +55,6 @@ class EntityBase : public IEntity {
    * @brief Gets the entity's position as a Vector3.
    */
   const Vector3 GetDirectionVec() const { return dir; }
-
 
   /**
    * @brief Gets the entitiy's current speed.
@@ -68,16 +67,28 @@ class EntityBase : public IEntity {
   virtual double GetRadius() const { return radius; }
 
   /**
-   * @brief Updates the entity based on a timestep.
+   * @brief Updates the entity's motion based on a timestep.
    * @param dt A delta timestep from the last update.
    */
-  virtual void Update(double dt) {}
+  virtual void Update(double dt);
   
   /**
    * @brief Returns information about the specific C++ type of entity.
    * This is used to efficiently check types rather than dynamic casting.
    */
   const std::type_info& GetType() const { return *type; }
+
+  /**
+   * @brief Sets the entity's motion behavior.
+   */
+  void SetMotion(IMotion* motion) { 
+    entityMotion = motion;
+  }
+
+  /**
+   * @brief Returns information about the specific Motion type of the entity.
+   */
+  const IMotion* GetMotion() const { return entityMotion; }
 
  protected:
   template <typename T>
@@ -87,20 +98,19 @@ class EntityBase : public IEntity {
     this->typeName = typeName;
     this->name = typeName + " " + std::to_string(id);
   }
-
   virtual const std::string& GetTypeName() const { return typeName; }
 
- private:
-  int id;
-  const std::type_info* type;
-  std::string typeName;
-
- protected:
   std::string name;
   Vector3 pos;
   Vector3 dir;
   double speed;
   double radius;
+  IMotion* entityMotion;
+
+ private:
+  int id;
+  const std::type_info* type;
+  std::string typeName;
 };
 
 #endif
