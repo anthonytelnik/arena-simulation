@@ -5,12 +5,28 @@
 
 class CompositeMotion: public IMotion {
   public:
-  CompositeMotion() {}
-  ~CompositeMotion() = default;
+    /**
+     * @brief Constructs a Composite motion strategy.
+     * 
+     * @param motions All motions involved in this composition.
+     */
+    CompositeMotion(std::vector<IMotion*> motions): motions(motions) {}
+    ~CompositeMotion() = default;
 
-  void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, Vector3& outVel) override;
+    /**
+     * @brief Updates an entity's motion based on a composite strategy. Each call
+     * to this update function uses the next motion strategy in motions.
+     * 
+     * @param dt The time since the last update
+     * @param vel The entity's current velocity
+     * @param pos The entity's current position
+     * @param outVel The entity's velocity after this update
+     * @param outPos The entity's position after this update
+     */
+    void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, Vector3& outVel) override;
 
-  private:
-  
+  protected:
+    std::vector<IMotion*> motions;
+    int currentIndex = 0;
 };
 #endif
