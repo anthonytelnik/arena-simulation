@@ -7,7 +7,7 @@
 #define _USE_MATH_DEFINES
 #include "sim/entities/Keyboard.h"
 
-#include <cmath>
+#include "sim/motions/KeyboardMotion.h"
 
 KeyboardRobot::KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
   double arenaWidth, double arenaHeight, const json& motion,
@@ -21,73 +21,37 @@ KeyboardRobot::KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
   if (motion.contains("speed")) {
     this->speed = motion["speed"];
   }
-  this->motion = motion["type"]; // not really needed
-
-  // init keyboard
-  this->keyboard.forwards = motion["keys"][0];
-  this->keyboard.right = motion["keys"][1];
-  this->keyboard.backwards = motion["keys"][2];
-  this->keyboard.left = motion["keys"][3];
-
-
-  this->input = input_map;
 
   // Initialize entity variables
   this->pos = pos;
   this->radius = radius;
   vel = dir * speed;
   this->dir = dir;
-
-  // Arena information is need for wall collisions.
-  this->arenaWidth = arenaWidth;
-  this->arenaHeight = arenaHeight;
+  SetMotion(new KeyboardMotion(
+    arenaWidth,
+    arenaHeight,
+    radius,
+    dir,
+    speed,
+    motion["keys"][0],
+    motion["keys"][1],
+    motion["keys"][2],
+    motion["keys"][3],
+    input_map
+  ));
 }
 
 void KeyboardRobot::Update(double dt) {
-  // lambda since we need to chck this a few times
-  auto isPressed = [this](const std::string& key) {
-      if (!this->input) {
-      return false;
-      }
-      auto keyState = this->input->find(key);
-      if (keyState == this->input->end()) {
-      return false;
-      }
-      return keyState->second;
-  };
-  
-  bool forwardsPressed = isPressed(this->keyboard.forwards);
-  bool rightPressed = isPressed(this->keyboard.right);
-  bool leftPressed = isPressed(this->keyboard.left);
-  bool backwardsPressed = isPressed(this->keyboard.backwards);
-  
-  // to cancel out when a user is say pressing a and s at the same time
-  int linInput = static_cast<int>(forwardsPressed) - static_cast<int>(backwardsPressed);
-  int horizontalInput = static_cast<int>(rightPressed) - static_cast<int>(leftPressed);
-  
-      int dy = linInput;
-      int dx = horizontalInput;
-      dir[0] = dx;
-      dir[1] = dy;
-      if (dy != 0 || dx != 0)
-      	dir = dir.Normalized();
+  if (motion == nullptr) {
+      return;
+  }
 
-  vel = dir * speed;
-
-  // Euler Integration: Integrate position based on the velocity.
-  pos = pos + vel * dt;
-  
-  // check the bounds
-  if (pos[0] > arenaWidth - radius) {
-      pos[0] = arenaWidth - radius;
-  }
-  if (pos[0] < radius) {
-      pos[0] = radius;
-  }
-  if (pos[1] > arenaHeight - radius) {
-      pos[1] = arenaHeight - radius;
-  }
-  if (pos[1] < radius) {
-      pos[1] = radius;
+  Vector3 outVel;
+  Vector3 outPos;
+  motion->Update(dt, vel, pos, outVel, outPos);
+  vel = outVel;
+  pos = outPos;
+  if (vel.Length() > 0.0) {
+      dir = vel.Normalized();
   }
 }
