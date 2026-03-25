@@ -13,6 +13,7 @@
  */
 class DifferentialDriveMotion : public IMotion {
     public:
+        ~DifferentialDriveMotion() = default;
         /**
          * @brief constructor for the ddk motion.
          * 
