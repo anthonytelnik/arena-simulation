@@ -6,7 +6,7 @@
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dred.png",
-            "motion": {"type": "love", "maxSpeed" : 50.0},
+            "motion": {"type": "love", "speed" : 100.0},
             "position" : [100.0, 400.0, 0], 
             "direction" : [1.0, 0.0, 0],
             "radius" : 30.0
@@ -14,7 +14,7 @@
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dgreen.png",
-            "motion": {"type": "explore", "maxSpeed" : 50.0},
+            "motion": {"type": "explore", "speed" : 100.0},
             "position" : [100.0, 200.0, 0], 
             "direction" : [1.0, 0.0, 0],
             "radius" : 30.0
@@ -22,7 +22,7 @@
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dblue.png",
-            "motion": {"type": "fear", "maxSpeed" : 50.0},
+            "motion": {"type": "fear", "speed" : 100.0},
             "position" : [500.0, 250.0, 0], 
             "direction" : [-1.0, 0.0, 0],
             "radius" : 30.0
@@ -30,7 +30,7 @@
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dyellow.png",
-            "motion": {"type": "agression", "maxSpeed" : 50.0},
+            "motion": {"type": "agression", "speed" : 100.0},
             "position" : [500.0, 350.0, 0], 
             "direction" : [-1.0, 0.0, 0],
             "radius" : 30.0

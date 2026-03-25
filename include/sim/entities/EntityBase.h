@@ -91,6 +91,15 @@ class EntityBase : public IEntity {
   const IMotion* GetMotion() const { return entityMotion; }
 
  protected:
+  template <typename T>
+  void SetType(const std::string& typeName, T* currentObject) {
+    static const std::type_info& type = typeid(T);
+    this->type = &type;
+    this->typeName = typeName;
+    this->currentObject = this;
+    this->name = typeName + " " + std::to_string(id);
+  }
+
   void SetMotion(IMotion* nextMotion);
 
   template <typename T>
@@ -98,10 +107,20 @@ class EntityBase : public IEntity {
     static const std::type_info& type = typeid(T);
     this->type = &type;
     this->typeName = typeName;
+    this->currentObject = currentObject;
     this->name = typeName + " " + std::to_string(id);
   }
   virtual const std::string& GetTypeName() const { return typeName; }
 
+  IEntity* GetInstance() { return currentObject; }
+
+ private:
+  int id;
+  const std::type_info* type;
+  std::string typeName;
+  IEntity* currentObject;
+
+ protected:
   std::string name;
   Vector3 pos;
   Vector3 dir;
