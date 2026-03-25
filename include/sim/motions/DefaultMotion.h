@@ -25,4 +25,3 @@ class DefaultMotion : public IMotion {
 };
 
 #endif
-

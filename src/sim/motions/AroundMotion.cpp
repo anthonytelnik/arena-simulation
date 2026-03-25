@@ -1,4 +1,5 @@
 #include "sim/motions/AroundMotion.h"
+
 #include <cmath>
 
 void AroundMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) {
@@ -18,4 +19,3 @@ void AroundMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, 
 
     outVel = Vector3(-sin(angle), cos(angle), 0).Normalized() * speed;
 }
-

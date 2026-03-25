@@ -1,4 +1,3 @@
-
 #ifndef AROUND_MOTION_H_
 #define AROUND_MOTION_H_
 
@@ -42,4 +41,3 @@ class AroundMotion : public IMotion {
 };
 
 #endif
-
