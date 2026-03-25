@@ -1,5 +1,116 @@
-#include "sim/motions/BraitenbergBehavior.h"
+#include "sim/motions/BraitenbergMotion.h"
 
-void BraitenbergBehavior::Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, Vector3& outVel) {
-    
+#include <algorithm>
+#include <cctype>
+#include <cmath>
+#include <iostream>
+
+static std::string ToLower(std::string value) {
+    for (char &c : value) {
+        c = std::tolower(static_cast<unsigned char>(c));
+    }
+    return value;
+}
+
+BraitenbergMotion::BraitenbergMotion(
+    double radius,
+    double arenaWidth,
+    double arenaHeight,                                 
+    Vector3 pos,
+    Vector3 dir,
+    std::string motionType,
+    double maxSpeed,
+    const SimulationModel *sim
+)
+    : radius(radius),
+      arenaWidth(arenaWidth),
+      arenaHeight(arenaHeight),
+      maxSpeed(maxSpeed),
+      leftSensor(sim, 'l'),
+      rightSensor(sim, 'r'),
+      differentialDrive(radius, pos, dir),
+      dir(dir) {
+    std::string normalized = ToLower(motionType);
+    std::size_t dash = normalized.find('-');
+    if (dash == std::string::npos) {
+        behavior = normalized;
+        targetType = "light";
+    } else {
+        behavior = normalized.substr(0, dash);
+        targetType = normalized.substr(dash + 1);
+    }
+}
+
+double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos) const {
+    if (targetType == "light") {
+        return sensor.GetReading<Light>(pos, dir, radius);
+    }
+    if (targetType == "energy") {
+        return sensor.GetReading<Energy>(pos, dir, radius);
+    }
+    if (targetType == "robot") {
+        return sensor.GetReading<Robot>(pos, dir, radius);
+    }
+    return sensor.GetReading<Light>(pos, dir, radius);
+}
+
+void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos) {
+    if (behavior == "explore") {
+        leftVelocity = std::min(1.0 / GetReading(rightSensor, pos), maxSpeed);
+        rightVelocity = std::min(1.0 / GetReading(leftSensor, pos), maxSpeed);
+    } else if (behavior == "love") {
+        leftVelocity = std::min(1.0 / GetReading(leftSensor, pos), maxSpeed);
+        rightVelocity = std::min(1.0 / GetReading(rightSensor, pos), maxSpeed);
+    } else if (behavior == "fear") {
+        leftVelocity = std::min(GetReading(leftSensor, pos), maxSpeed);
+        rightVelocity = std::min(GetReading(rightSensor, pos), maxSpeed);
+    } else if (behavior == "aggression" || behavior == "agression") {
+        leftVelocity = std::min(GetReading(rightSensor, pos), maxSpeed);
+        rightVelocity = std::min(GetReading(leftSensor, pos), maxSpeed);
+    } else if (behavior != "default") {
+        std::cout << "Invalid Braitenberg robot type." << std::endl;
+    }
+}
+
+void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) {
+    collisionTime += dt;
+    outVel = vel;
+    outPos = pos;
+
+    if (pos[0] > arenaWidth - radius || pos[1] > arenaHeight - radius ||
+        pos[0] < radius || pos[1] < radius) {
+        collisionMode = true;
+        collisionTime = 0.0;
+        leftVelocity *= -1.0;
+        rightVelocity *= -1.0;
+        differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
+        differentialDrive.Update(dt, vel, pos, outVel, outPos);
+        if (outVel.Length() > 0.0) {
+            dir = outVel.Normalized();
+            differentialDrive.SetDirection(dir);
+        }
+        return;
+    }
+
+    if (collisionMode && collisionTime > 1.0) {
+        collisionMode = false;
+        double angle = M_PI / 4.0;
+        double dx = dir[0] * std::cos(angle) - dir[1] * std::sin(angle);
+        double dy = dir[0] * std::sin(angle) + dir[1] * std::cos(angle);
+        dir[0] = dx;
+        dir[1] = dy;
+        dir = dir.Normalized();
+        differentialDrive.SetDirection(dir);
+    }
+
+    if (!collisionMode) {
+        UpdateWheelVelocities(pos);
+    }
+
+    differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
+    differentialDrive.Update(dt, vel, pos, outVel, outPos);
+    if (outVel.Length() > 0.0) {
+        dir = outVel.Normalized();
+        differentialDrive.SetDirection(dir);
+    }
 }

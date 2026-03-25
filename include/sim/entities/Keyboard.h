@@ -33,15 +33,10 @@ class KeyboardRobot : public EntityBase {
    * @brief Update a robot over time.
    * @param dt A time delta since the last call to Update.
    */
-  void Update(double dt);
+ void Update(double dt);
 
  private:
   Vector3 vel;
-  double arenaWidth;
-  double arenaHeight;
-  std::string motion;
-  const std::unordered_map<std::string, bool>* input;
-  KeyBoard keyboard;
 };
 
 #endif
