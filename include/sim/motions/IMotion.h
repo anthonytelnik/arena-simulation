@@ -6,6 +6,7 @@
  */
 
 #include "sim/Vector3.h"
+#include <string>
 
 /**
  * @brief An interface for the motion strategy patterns.

@@ -8,6 +8,13 @@
 #include "sim/entities/Light.h"
 #include "sim/entities/Energy.h"
 
+#include "sim/motions/IMotion.h"
+#include "sim/motions/FearMotion.h"
+#include "sim/motions/KeyboardMotion.h"
+#include "sim/motions/DefaultMotion.h"
+#include "sim/motions/DifferentialDriveMotion.h"
+#include "sim/motions/BounceMotion.h"
+
 
 SimulationModel::SimulationModel() {}
 
@@ -39,11 +46,58 @@ void SimulationModel::Update(double dt) {
   }
 }
 
+IMotion* SimulationModel::CreateMotion(const json& entityjson) const  {
+  if (!entityjson.contains("motion")) {
+    return new DefaultMotion();
+  }
+
+  const json& motionjson = entityjson["motion"];
+  json posjson = entityjson["position"];
+  Vector3 pos = Vector3(posjson[0], posjson[1], posjson[2]);
+  json dirjson = entityjson["direction"];
+  Vector3 dir = Vector3(dir[0], dir[1], dir[2]).Normalized();
+  double radius = entityjson["radius"];
+  std::string type = "default";
+  if (motionjson.contains("type")) {
+    type = motionjson["type"];
+  }
+
+  if (type == "braitenberg_behavior") {
+
+  } else if (type == "around") {
+
+  } else if (type == "back_and_forth") {
+    
+  } else if (type == "bounce") {
+    return new BounceMotion();
+  } else if (type == "composite") {
+
+  } else if (type == "default") {
+    return new DefaultMotion();
+  } else if (type == "differential_drive") {
+    return new DifferentialDriveMotion(radius, pos, dir);
+  } else if (type == "keyboard") {
+    return new KeyboardMotion(
+      width,
+      height,
+      radius,
+      dir,
+      entityjson["speed"],
+      motionjson["keys"][0],
+      motionjson["keys"][1],
+      motionjson["keys"][2],
+      motionjson["keys"][3],
+      &this->input_map
+    );
+  }
+}
+
 IEntity* SimulationModel::CreateEntity(const json& data) const {
+  IMotion *motion = CreateMotion(data);
+  
   if (data["type"] == "robot") {
     json pos = data["position"];
     json dir = data["direction"];
-
       if (data.contains("motion") && data["motion"].contains("type") &&
           data["motion"]["type"] == "keyboard") {
       return new KeyboardRobot(Vector3(pos[0], pos[1], pos[2]),

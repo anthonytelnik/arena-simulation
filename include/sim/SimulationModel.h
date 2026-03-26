@@ -41,6 +41,12 @@ class SimulationModel : public ISimulationModel {
   virtual IEntity* CreateEntity(const json& data) const;
 
   /**
+   * @brief Creates an entity based on json data structure.
+   * @param data Data structure for an entity.
+   */
+  virtual IMotion* CreateMotion(const json& motionjson) const = 0;
+
+  /**
    * @brief Adds an entity to the simulation model.
    * @param entity An entity object.
    */

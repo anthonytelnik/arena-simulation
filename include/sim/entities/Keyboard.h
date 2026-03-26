@@ -24,10 +24,7 @@ class KeyboardRobot : public EntityBase {
   /**
    * @brief Initialize a keyboard controllled robot.
    */
-  KeyboardRobot(Vector3 pos, Vector3 dir, double radius,
-        double arenaWidth, double arenaHeight, const json& motion,
-        const std::unordered_map<std::string, bool>* input_map
-      );
+  KeyboardRobot(Vector3 pos, Vector3 dir, double radius, double speed, IMotion *motion);
 
   /**
    * @brief Update a robot over time.
