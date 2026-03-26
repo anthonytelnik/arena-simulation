@@ -10,16 +10,18 @@
             "position" : [200.0, 500.0, 0], 
             "direction" : [0.0, -1.0, 0], 
             "speed": 100.0, 
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "robot", 
             "image" : "/assets/robot_pack/robot_red.png",
-            "motion": {"type": "simple", "speed" : 100.0},
+            "motion": {"type": "bounce", "speed" : 100.0},
             "position" : [300.0, 100.0, 0], 
             "direction" : [1.0, 1.0, 0], 
             "speed": 100.0, 
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 100.0
         },
         {
             "type" : "robot", 
@@ -27,43 +29,73 @@
             "motion": {"type": "keyboard", "keys": ["w", "d", "s", "a"], "speed" : 50.0},
             "position" : [100.0, 350.0, 0], 
             "direction" : [1.0, -1.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 75.0
         },
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dyellow.png",
-            "motion": {"type": "explore", "maxSpeed" : 50.0},
+            "motion": {"type": "inverse-weighted", "entity-type": ["water", "energy", "light", "robot", "predator"], "search-radius": 500,
+                "children" : [
+                    {"type": "braitenberg_behavior", "behavior": "fear", "target": "water", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "aggression", "target": "energy", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "explore", "target": "light", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "love", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "fear", "target": "predator", "speed" : 100.0, "maxSpeed" : 50.0}
+                ]
+            },
             "position" : [800.0, 100.0, 0], 
             "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "bv", 
             "image" : "/assets/robot_pack/robot_3Dblue.png",
-            "motion": {"type": "explore", "maxSpeed" : 50.0},
+            "motion": {"type": "composite",
+                "children" : [
+                    {"type": "braitenberg_behavior", "behavior": "fear", "target": "water", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "aggression", "target": "energy", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "explore", "target": "light", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "love", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "fear", "target": "predator", "speed" : 100.0, "maxSpeed" : 50.0}
+                ]
+            },
             "position" : [1400.0, 600.0, 0], 
+            "direction" : [-1.0, 0.0, 0],
+            "radius" : 30.0,
+            "capacity": 75.0
+        },
+        {
+            "type" : "predator",
+            "image" : "/assets/sprites/robot1.png",
+            "disguise" : {"type" : "light"},
+            "motion": {"type": "bounce", "speed" : 100.0},
+            "speed": 100.0, 
+            "position": [200.0, 400.0, 0],
+            "direction": [-1.0, 0.0, 0],
+            "radius": 40.0,
+            "capacity": 100.0
+        },
+        {
+            "type" : "energy", 
+            "image" : "/assets/sprites/energy.png",
+            "motion": {"type": "around", "center": [900.0, 250.0, 0], "radius" : 100.0, "speed" : 100.0},
+            "position" : [300.0, 350.0, 0], 
+            "direction" : [1.0, 0.0, 0], 
+            "speed": 0.0, 
+            "radius" : 35.0
+        },
+        {
+            "type" : "water", 
+            "image" : "/assets/sprites/water.jpg",
+            "motion": {"type": "back_and_forth", "points" : [[1200.0, 600.0, 0], [1200.0, 100.0, 0]], "speed" : 100.0},
+            "position" : [1200.0, 600.0, 0], 
             "direction" : [-1.0, 0.0, 0],
             "radius" : 30.0
         },
         {
-            "type" : "light", 
-            "image" : "/assets/sprites/light.png",
-            "motion": {"type": "default"},
-            "position" : [300.0, 350.0, 0], 
-            "direction" : [-1.0, 0.0, 0], 
-            "speed": 0.0, 
-            "radius" : 50.0
-        },
-        {
-            "type" : "light", 
-            "image" : "/assets/sprites/light.png",
-            "motion": {"type": "back_and_forth", "points" : [[1200.0, 600.0, 0], [1200.0, 100.0, 0]], "speed" : 100.0},
-            "position" : [1200.0, 600.0, 0], 
-            "direction" : [-1.0, 0.0, 0],
-            "radius" : 50.0
-        },
-        {
-            "type" : "light", 
+            "type" : "light",
             "image" : "/assets/sprites/light.png",
             "motion": {"type": "around", "center": [900.0, 250.0, 0], "radius" : 100.0, "speed" : 100.0},
             "position" : [1000.0, 250.0, 0],
@@ -71,11 +103,21 @@
             "radius" : 50.0
         },
         {
-            "type" : "energy", 
-            "image" : "/assets/sprites/blue_light.png",
-            "motion": {"type": "default"},
-            "position" : [800.0, 600.0, 0],
+            "type" : "bv", 
+            "image" : "/assets/robot_pack/robot_3Dyellow.png",
+            "motion": {"type": "braitenberg_behavior", "behavior": "aggression", "target": "light", "speed" : 100.0},
+            "position" : [500.0, 350.0, 0], 
             "direction" : [-1.0, 0.0, 0],
+            "radius" : 30.0,
+            "capacity": 50.0
+        },
+        {
+            "type" : "light", 
+            "image" : "/assets/sprites/light.png",
+            "motion": {"type": "default"},
+            "position" : [400.0, 300.0, 0], 
+            "direction" : [1.0, 0.0, 0], 
+            "speed": 0.0, 
             "radius" : 50.0
         }
     ]

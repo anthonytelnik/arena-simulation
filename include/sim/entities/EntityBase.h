@@ -84,19 +84,32 @@ class EntityBase : public IEntity {
   void SetMotion(IMotion* nextMotion);
 
   template <typename T>
+  void SetType(const std::string& typeName, T* currentObject) {
+    static const std::type_info& type = typeid(T);
+    this->type = &type;
+    this->typeName = typeName;
+    this->currentObject = this;
+    this->name = typeName + " " + std::to_string(id);
+  }
+
+  template <typename T>
   void SetType(const std::string& typeName) {
     static const std::type_info& type = typeid(T);
     this->type = &type;
     this->typeName = typeName;
+    this->currentObject = currentObject;
     this->name = typeName + " " + std::to_string(id);
   }
 
   virtual const std::string& GetTypeName() const { return typeName; }
 
+  IEntity* GetInstance() { return currentObject; }
+
  private:
   int id;
   const std::type_info* type;
   std::string typeName;
+  IEntity* currentObject;
 
  protected:
   std::string name;
