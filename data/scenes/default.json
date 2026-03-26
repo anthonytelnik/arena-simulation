@@ -10,7 +10,8 @@
             "position" : [200.0, 500.0, 0], 
             "direction" : [0.0, -1.0, 0], 
             "speed": 100.0, 
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "robot", 
@@ -19,7 +20,8 @@
             "position" : [300.0, 100.0, 0], 
             "direction" : [1.0, 1.0, 0], 
             "speed": 100.0, 
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 100.0
         },
         {
             "type" : "robot", 
@@ -27,7 +29,8 @@
             "motion": {"type": "keyboard", "keys": ["w", "d", "s", "a"], "speed" : 50.0},
             "position" : [100.0, 350.0, 0], 
             "direction" : [1.0, -1.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 75.0
         },
         {
             "type" : "bv", 
@@ -43,7 +46,8 @@
             },
             "position" : [800.0, 100.0, 0], 
             "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "bv", 
@@ -59,60 +63,24 @@
             },
             "position" : [1400.0, 600.0, 0], 
             "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 75.0
         },
         {
-            "type" : "predator", 
+            "type" : "predator",
             "image" : "/assets/sprites/robot1.png",
-            "disguise" : {"type" : "light"}, 
-            "motion": {"type": "charge-level", "weights" : [1.0, 0.5, 0.2],
-                "children" : [
-                    {"type": "percent", "weights" : [0.1, 0.1, 0.1, 0.1, 0.3, 0.3],
-                        "children": [
-                            {"type": "braitenberg_behavior", "behavior": "fear", "target": "water", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "aggression", "target": "energy", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "explore", "target": "light", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "love", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "fear", "target": "predator", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "aggression", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0}
-                        ]
-                    },
-                    {"type": "percent", "weights" : [0.2, 0.2, 0.2, 0.2, 0.1, 0.1],
-                        "children": [
-                            {"type": "braitenberg_behavior", "behavior": "fear", "target": "water", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "aggression", "target": "energy", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "explore", "target": "light", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "love", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "fear", "target": "predator", "speed" : 100.0, "maxSpeed" : 50.0},
-                            {"type": "braitenberg_behavior", "behavior": "aggression", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0}
-                        ]
-                    },
-                    {"type": "closest-switch", "entity-type": ["light", "robot"],
-                        "children": [
-                            {"type": "composite",
-                                "children": [
-                                    {"type": "braitenberg_behavior", "behavior": "explore", "target": "light", "speed" : 100.0, "maxSpeed" : 50.0},
-                                    {"type": "braitenberg_behavior", "behavior": "aggression", "target": "energy", "speed" : 100.0, "maxSpeed" : 50.0}
-                                ]
-                            },
-                            {"type": "composite",
-                                "children": [
-                                    {"type": "braitenberg_behavior", "behavior": "explore", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0},
-                                    {"type": "braitenberg_behavior", "behavior": "aggression", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0} 
-                                ]
-                            }
-                        ]
-                    }
-                ]
-            },
-            "position" : [500.0, 350.0, 0],
-            "direction" : [-1.0, 0.0, 0],
-            "radius" : 50.0
+            "disguise" : {"type" : "light"},
+            "motion": {"type": "bounce", "speed" : 100.0},
+            "speed": 100.0, 
+            "position": [200.0, 400.0, 0],
+            "direction": [-1.0, 0.0, 0],
+            "radius": 40.0,
+            "capacity": 100.0
         },
         {
             "type" : "energy", 
             "image" : "/assets/sprites/energy.png",
-            "motion": {"type": "default", "keys": ["i", "l", "k", "j"], "speed" : 50.0},
+            "motion": {"type": "around", "center": [900.0, 250.0, 0], "radius" : 100.0, "speed" : 100.0},
             "position" : [300.0, 350.0, 0], 
             "direction" : [1.0, 0.0, 0], 
             "speed": 0.0, 
@@ -140,7 +108,8 @@
             "motion": {"type": "braitenberg_behavior", "behavior": "aggression", "target": "light", "speed" : 100.0},
             "position" : [500.0, 350.0, 0], 
             "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "light", 
