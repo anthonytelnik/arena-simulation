@@ -98,12 +98,19 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
   } else if (type == "bounce" || type == "simple") {
     return new BounceMotion(radius, width, height, dir, extractSpeed(motionjson));
   } else if (type == "composite" || type == "inverse-weighted") {
+    std::cout << "Here's the composite motion" << std::endl;
     std::vector<IMotion*> motions;
     if (motionjson.contains("children")) {
       for (const json& child : motionjson["children"]) {
         motions.push_back(CreateMotionAux(pos, dir, radius, child));
       }
     }
+
+    // std::cout << "Your size is " << motions.size() << std::endl;
+    // for (auto motion : motions) {
+    //   std::cout << motion->GetSpeed() << std::endl;
+    // }
+
     if (type == "composite") {
       return new CompositeMotion(motions);
     } else if (type == "inverse-weighted") {

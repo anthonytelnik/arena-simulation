@@ -7,6 +7,7 @@
 
 #include "sim/motions/IMotion.h"
 #include <vector>
+#include <iostream>
 
 /**
  * @brief Represents a motion strategy that includes many different motions, 
@@ -19,7 +20,7 @@ class CompositeMotion: public IMotion {
          * 
          * @param motions All motions involved in this composition.
          */
-        CompositeMotion(const std::vector<IMotion*> &motions): motions(motions) {};
+        CompositeMotion(const std::vector<IMotion*> motions): motions(motions) {};
 
         /**
          * @brief Updates an entity's motion based on a composite strategy. Each call
@@ -33,7 +34,7 @@ class CompositeMotion: public IMotion {
          */
         void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos);
     protected:
-        const std::vector<IMotion*> &motions;
+        const std::vector<IMotion*> motions;
         int currentIndex = 0;
 };
 
