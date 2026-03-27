@@ -48,7 +48,6 @@ class EntityBase : public IEntity {
    */
   virtual const double* GetPosition() const { 
     const double* array = pos.GetArray();
-    std::cout << array[0] << ", " << array[1] << ", " << array[2] << std::endl;
     return array; 
   }
 

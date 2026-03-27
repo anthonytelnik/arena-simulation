@@ -86,6 +86,7 @@ function drawAll(entities) {
   
   fill(color.r, color.g, color.b, color.a)
   for (let i = 0; i < entities.length; i++) {
+	console.log(entities[i]);
 	 translate(entities[i].p[0], entities[i].p[1])
 	 let a = atan2(entities[i].d[1], entities[i].d[0]);
 	 rotate(a);
