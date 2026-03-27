@@ -74,6 +74,11 @@ class Vector3 {
   Vector3 Normalized();
 
   /**
+   * @brief Calculates the dot product between two vectors
+   */
+  static double Dot(Vector3 vec1, Vector3 vec2);
+  
+  /**
    * @brief Returns the vector as a double array.
    * @return A double array.
    */
