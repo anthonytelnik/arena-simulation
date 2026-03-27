@@ -1,7 +1,9 @@
 #include "sim/SimulationModel.h"
 
 #include <iostream>
+#include <vector>
 
+#include "sim/Vector3.h"
 #include "sim/entities/Robot.h"
 #include "sim/entities/Braitenberg.h"
 #include "sim/entities/Keyboard.h"
@@ -14,11 +16,10 @@
 #include "sim/motions/DefaultMotion.h"
 #include "sim/motions/DifferentialDriveMotion.h"
 #include "sim/motions/BounceMotion.h"
-
-
-SimulationModel::SimulationModel() {}
-
-SimulationModel::~SimulationModel() {}
+#include "sim/motions/BackAndForthMotion.h"
+#include "sim/motions/AroundMotion.h"
+#include "sim/motions/CompositeMotion.h"
+#include "sim/motions/InverseWeightedMotion.h"
 
 json SimulationModel::CreateScene(const json& data) {
   json returnVal = data;
@@ -46,6 +47,75 @@ void SimulationModel::Update(double dt) {
   }
 }
 
+double getSpeed(const json& motionjson) {
+  if (motionjson.contains("speed")) {
+    return motionjson["speed"];
+  }
+  std::cout << "Speed is a required parameter missing from motionjson" << std::endl;
+  return 0.0001;
+}
+
+IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const {
+  std::string type = motionjson.contains("type") ? motionjson["type"] : "default";
+  if (type == "braitenberg_behavior") {
+
+  } else if (type == "around") {
+    if(motionjson.contains("center") && motionjson.contains("radius")) {
+      json centerJson = motionjson["center"];
+      Vector3 center = Vector3(centerJson[0],
+                       centerJson[1],
+                       centerJson[2]);
+      return new AroundMotion(center, motionjson["radius"], getSpeed(motionjson));
+    }
+  } else if (type == "back_and_forth") {
+    if(motionjson.contains("points")) {
+      json points = motionjson["points"];
+      Vector3 p1 = Vector3(points[0][0],
+                   points[0][1],
+                   points[0][2]);
+
+      Vector3 p2 = Vector3(points[1][0],
+                   points[1][1],
+                   points[1][2]);
+
+      return new BackAndForthMotion(p1, p2, getSpeed(motionjson));
+    }
+  } else if (type == "bounce") {
+    return new BounceMotion();
+  } else if (type == "composite" || type == "inverse-weighted") {
+    std::vector<IMotion*> motions;
+    if (motionjson.contains("children")) {
+      for (const json& child : motionjson["children"]) {
+        motions.push_back(CreateMotionAux(pos, dir, radius, child));
+      }
+    }
+    if (type == "composite") {
+      return new CompositeMotion(motions);
+    } else if (type == "inverse-weighted") {
+      return new InverseWeightedMotion(motions);
+    }
+  } else if (type == "default") {
+    return new DefaultMotion();
+  } else if (type == "differential_drive") {
+    return new DifferentialDriveMotion(radius, pos, dir);
+  } else if (type == "keyboard") {
+    return new KeyboardMotion(
+      width,
+      height,
+      radius,
+      dir,
+      getSpeed(motionjson),
+      motionjson["keys"][0],
+      motionjson["keys"][1],
+      motionjson["keys"][2],
+      motionjson["keys"][3],
+      &this->input_map
+    );
+  }
+
+  return new DefaultMotion();
+}
+
 IMotion* SimulationModel::CreateMotion(const json& entityjson) const  {
   if (!entityjson.contains("motion")) {
     return new DefaultMotion();
@@ -57,39 +127,8 @@ IMotion* SimulationModel::CreateMotion(const json& entityjson) const  {
   json dirjson = entityjson["direction"];
   Vector3 dir = Vector3(dir[0], dir[1], dir[2]).Normalized();
   double radius = entityjson["radius"];
-  std::string type = "default";
-  if (motionjson.contains("type")) {
-    type = motionjson["type"];
-  }
-
-  if (type == "braitenberg_behavior") {
-
-  } else if (type == "around") {
-
-  } else if (type == "back_and_forth") {
-    
-  } else if (type == "bounce") {
-    return new BounceMotion();
-  } else if (type == "composite") {
-
-  } else if (type == "default") {
-    return new DefaultMotion();
-  } else if (type == "differential_drive") {
-    return new DifferentialDriveMotion(radius, pos, dir);
-  } else if (type == "keyboard") {
-    return new KeyboardMotion(
-      width,
-      height,
-      radius,
-      dir,
-      entityjson["speed"],
-      motionjson["keys"][0],
-      motionjson["keys"][1],
-      motionjson["keys"][2],
-      motionjson["keys"][3],
-      &this->input_map
-    );
-  }
+  
+  return CreateMotionAux(pos, dir, radius, motionjson);
 }
 
 IEntity* SimulationModel::CreateEntity(const json& data) const {
@@ -98,8 +137,8 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   if (data["type"] == "robot") {
     json pos = data["position"];
     json dir = data["direction"];
-      if (data.contains("motion") && data["motion"].contains("type") &&
-          data["motion"]["type"] == "keyboard") {
+    if (data.contains("motion") && data["motion"].contains("type") &&
+        data["motion"]["type"] == "keyboard") {
       return new KeyboardRobot(Vector3(pos[0], pos[1], pos[2]),
         Vector3(dir[0], dir[1], dir[2]).Normalized(),
         data["radius"], width, height,

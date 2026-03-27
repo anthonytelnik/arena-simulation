@@ -23,6 +23,11 @@ class IMotion {
          * @param outPos The entity's position after this update
          */
         virtual void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) = 0;
+
+        /**
+         * @brief Enables polymorphic destructors
+         */
+        virtual ~IMotion() {};
 };
 
 #endif
