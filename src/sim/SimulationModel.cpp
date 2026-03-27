@@ -95,7 +95,7 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
 
       return new BackAndForthMotion(p1, p2, extractSpeed(motionjson));
     }
-  } else if (type == "bounce") {
+  } else if (type == "bounce" || type == "simple") {
     return new BounceMotion(radius, width, height, dir, extractSpeed(motionjson));
   } else if (type == "composite" || type == "inverse-weighted") {
     std::vector<IMotion*> motions;
@@ -153,7 +153,7 @@ IMotion* SimulationModel::CreateMotion(const json& entityjson) const  {
   json posjson = entityjson["position"];
   Vector3 pos = Vector3(posjson[0], posjson[1], posjson[2]);
   json dirjson = entityjson["direction"];
-  Vector3 dir = Vector3(dir[0], dir[1], dir[2]).Normalized();
+  Vector3 dir = Vector3(dirjson[0], dirjson[1], dirjson[2]).Normalized();
   double radius = entityjson["radius"];
   
   return CreateMotionAux(pos, dir, radius, motionjson);

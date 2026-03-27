@@ -11,6 +11,8 @@
 #include "sim/Vector3.h"
 #include "sim/motions/IMotion.h"
 
+#include <iostream>
+
 /**
  * @brief EntityBase is a base class that has basic functionality that is shared across entities.  
  */
@@ -44,7 +46,11 @@ class EntityBase : public IEntity {
   /**
    * @brief Gets the entity's position.
    */
-  virtual const double* GetPosition() const { return pos.GetArray(); }
+  virtual const double* GetPosition() const { 
+    const double* array = pos.GetArray();
+    std::cout << array[0] << ", " << array[1] << ", " << array[2] << std::endl;
+    return array; 
+  }
 
   /** 
    * @brief Gets the entity's position as a Vector3.
@@ -54,7 +60,7 @@ class EntityBase : public IEntity {
   /**
    * @brief Gets the entity's direction as a unit vector with 3 components.
    */
-  virtual const double* GetDirection() const { return GetDirectionVec().GetArray(); }
+  virtual const double* GetDirection() const { return dir.GetArray(); }
  
   /** 
    * @brief Gets the entity's direction as a Vector3.
@@ -85,6 +91,7 @@ class EntityBase : public IEntity {
 
  protected:
   void Initialize();
+  void InitializeVel();
 
   void SetMotion(IMotion* nextMotion);
 
