@@ -20,6 +20,7 @@
 #include "sim/motions/AroundMotion.h"
 #include "sim/motions/CompositeMotion.h"
 #include "sim/motions/InverseWeightedMotion.h"
+#include "sim/motions/BraitenbergMotion.h"
 
 json SimulationModel::CreateScene(const json& data) {
   json returnVal = data;
@@ -58,7 +59,18 @@ double getSpeed(const json& motionjson) {
 IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const {
   std::string type = motionjson.contains("type") ? motionjson["type"] : "default";
   if (type == "braitenberg_behavior") {
-
+    if (motionjson.contains("behavior") && motionjson.contains("target") && motionjson.contains("maxSpeed")) {
+      return new BraitenbergMotion(
+        radius,
+        width,
+        height,
+        pos,
+        dir,
+        motionjson["target"],
+        motionjson["maxSpeed"],
+        this
+      );
+    }
   } else if (type == "around") {
     if(motionjson.contains("center") && motionjson.contains("radius")) {
       json centerJson = motionjson["center"];
@@ -133,50 +145,29 @@ IMotion* SimulationModel::CreateMotion(const json& entityjson) const  {
 
 IEntity* SimulationModel::CreateEntity(const json& data) const {
   IMotion *motion = CreateMotion(data);
-  
-  if (data["type"] == "robot") {
-    json pos = data["position"];
-    json dir = data["direction"];
-    if (data.contains("motion") && data["motion"].contains("type") &&
-        data["motion"]["type"] == "keyboard") {
-      return new KeyboardRobot(Vector3(pos[0], pos[1], pos[2]),
-        Vector3(dir[0], dir[1], dir[2]).Normalized(),
-        data["radius"], width, height,
-        data["motion"],
-        &this->input_map
-      );
-    } else {
-      return new Robot(Vector3(pos[0], pos[1], pos[2]),
-        Vector3(dir[0], dir[1], dir[2]).Normalized(),
-        data["radius"], width, height,
-        data["motion"]
-      );
-    }
-  }
 
-  else if (data["type"] == "bv") {
-    json pos = data["position"];
-    json dir = data["direction"];
-    
-    return new Braitenberg(Vector3(pos[0], pos[1], pos[2]),
-                          Vector3(dir[0], dir[1], dir[2]).Normalized(),
-                          data["radius"], width, height, data["motion"], this);
-  }
+  // There SHOULD always be a position, direction, and radius.
+  // But in the case of weird failures check here.
+  if (!data.contains("position") || 
+      !data.contains("direction") || 
+      !data.contains("radius") ||
+      !data.contains("type"))
+    return nullptr;
   
-  else if (data["type"] == "light") {
-    json pos = data["position"];
-    json dir = data["direction"];
-    return new Light(Vector3(pos[0], pos[1], pos[2]), Vector3(dir[0], dir[1], dir[2]),
-                      data["radius"],
-                      data["motion"]);
-  }
+  std::string type = data["type"];
+  double radius = data["radius"];
+  json posjson = data["position"];
+  json dirjson = data["direction"];
+  Vector3 pos = Vector3(posjson[0], posjson[1], posjson[2]);
+  Vector3 dir = Vector3(dirjson[0], dirjson[1], dirjson[2]);
 
-  else if (data["type"] == "energy") {
-    json pos = data["position"];
-    json dir = data["direction"];
-    return new Energy(Vector3(pos[0], pos[1], pos[2]), Vector3(dir[0], dir[1], dir[2]),
-                      data["radius"],
-                      data["motion"]);
+  // Technically speeaking there's no need for KeyboardRobot or Braitenberg vehicles now...
+  if (type == "robot") {
+    return new Robot(pos, dir, radius, motion);
+  } else if (type == "light") {
+    return new Light(pos, dir, radius, motion);
+  } else if (type == "energy") {
+    return new Energy(pos, dir, radius, motion);
   }
 
   return nullptr;

@@ -17,22 +17,21 @@ class Robot : public EntityBase {
   /**
    * @brief Initialize a robot with a motion behavior.
    */
-  Robot(Vector3 pos, Vector3 dir, double radius,
-        double arenaWidth, double arenaHeight, const json& motion);
+  Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
 
-  /**
-   * @brief Update a robot over time.
-   * @param dt A time delta since the last call to Update.
-   */
-  void Update(double dt);
+//   /**
+//    * @brief Update a robot over time.
+//    * @param dt A time delta since the last call to Update.
+//    */
+//   void Update(double dt);
 
- private:
-  Vector3 vel;
-  double arenaWidth;
-  double arenaHeight;
-  bool collisionMode;
-  double collisionTime;
-  std::string motion;
+//  private:
+//   Vector3 vel;
+//   double arenaWidth;
+//   double arenaHeight;
+//   bool collisionMode;
+//   double collisionTime;
+//   std::string motion;
 };
 
 #endif

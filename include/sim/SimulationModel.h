@@ -9,6 +9,8 @@
 
 #include "core/ISimulationModel.h"
 
+#include "sim/motions/IMotion.h"
+
 class SimulationModel : public ISimulationModel {
  public:
   /**
@@ -35,10 +37,10 @@ class SimulationModel : public ISimulationModel {
   virtual void Update(double dt);
 
   /**
-   * @brief Creates an entity based on json data structure.
-   * @param data Data structure for an entity.
+   * @brief Helper function to recursively create IMotions from a json.
+   * @param motionjson Data structure for a potentially nested motion.
    */
-  virtual IEntity* CreateEntity(const json& data) const;
+  virtual IMotion* CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const;
 
   /**
    * @brief Creates an IMotion based on json data structure.
@@ -46,12 +48,11 @@ class SimulationModel : public ISimulationModel {
    */
   virtual IMotion* CreateMotion(const json& entityjson) const;
 
-
   /**
-   * @brief Helper function to recursively create IMotions from a json.
-   * @param motionjson Data structure for a potentially nested motion.
+   * @brief Creates an entity based on json data structure.
+   * @param data Data structure for an entity.
    */
-  virtual IMotion* CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const;
+  virtual IEntity* CreateEntity(const json& data) const;
 
 
   /**

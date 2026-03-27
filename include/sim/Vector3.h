@@ -65,13 +65,13 @@ class Vector3 {
   /**
    * @brief Represents an abstract simulation model that contains entities in a scene.
    */
-  double Length();
+  double Length() const;
 
   /**
    * @brief Returns a normalized version of the vector
    * @return New Vector3 that is the normalized version
    */
-  Vector3 Normalized();
+  Vector3 Normalized() const;
 
   /**
    * @brief Returns the vector as a double array.

@@ -22,6 +22,11 @@ class EntityBase : public IEntity {
   EntityBase();
 
   /**
+   * @brief Constructor for most moving entities.
+   */
+  EntityBase(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
+
+  /**
    * Enables polymorphic destructors.
    */
   virtual ~EntityBase() {}
@@ -46,22 +51,20 @@ class EntityBase : public IEntity {
    */
   const Vector3 GetPositionVec() const { return pos; }
 
-
   /**
    * @brief Gets the entity's direction as a unit vector with 3 components.
    */
-  virtual const double* GetDirection() const { return dir.GetArray(); }
+  virtual const double* GetDirection() const { return GetDirectionVec().GetArray(); }
  
   /** 
-   * @brief Gets the entity's position as a Vector3.
+   * @brief Gets the entity's direction as a Vector3.
    */
   const Vector3 GetDirectionVec() const { return dir; }
-
 
   /**
    * @brief Gets the entitiy's current speed.
    */
-  virtual double GetSpeed() const { return speed; }
+  virtual double GetSpeed() const { return vel.Length(); }
 
   /**
    * @brief Gets the entitiy's radius.
@@ -72,7 +75,7 @@ class EntityBase : public IEntity {
    * @brief Updates the entity based on a timestep.
    * @param dt A delta timestep from the last update.
    */
-  virtual void Update(double dt) {}
+  virtual void Update(double dt);
   
   /**
    * @brief Returns information about the specific C++ type of entity.
@@ -81,6 +84,8 @@ class EntityBase : public IEntity {
   const std::type_info& GetType() const { return *type; }
 
  protected:
+  void SetTrackers();
+
   void SetMotion(IMotion* nextMotion);
 
   template <typename T>
@@ -115,7 +120,7 @@ class EntityBase : public IEntity {
   std::string name;
   Vector3 pos;
   Vector3 dir;
-  double speed;
+  Vector3 vel;
   double radius;
   IMotion* motion;
 };

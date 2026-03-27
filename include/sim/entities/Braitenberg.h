@@ -20,16 +20,13 @@ class Braitenberg: public EntityBase {
     /**
      * @brief Initialize a Braitenberg robot with a behavior.
      */
-    Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim);
+    Braitenberg(Vector3 pos, Vector3 dir, double radius, IMotion *motion, const SimulationModel *sim);
 
-   /**
-    * @brief Update the Braitenberg robot over time
-    * @param dt A time delta since the last call to update
-    */
-    void Update(double dt);
-
-    private:
-        Vector3 velocity;
+//    /**
+//     * @brief Update the Braitenberg robot over time
+//     * @param dt A time delta since the last call to update
+//     */
+//     void Update(double dt);
 };
 
 #endif

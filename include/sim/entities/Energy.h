@@ -17,7 +17,7 @@ public:
     /**
      * @brief Initialize the energy with motion behavior.
      */
-    Energy(Vector3 pos, Vector3 dir, double radius, const json& motion);
+    Energy(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
 };
 
 #endif

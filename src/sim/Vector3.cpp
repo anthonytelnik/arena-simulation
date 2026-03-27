@@ -34,11 +34,11 @@ Vector3 Vector3::operator-(const Vector3 v) const {
     return Vector3(vec[0] - v[0], vec[1] - v[1], vec[2] - v[2]);
 }
 
-double Vector3::Length() {
+double Vector3::Length() const {
     return std::sqrt(vec[0] * vec[0] + vec[1] * vec[1] + vec[2] * vec[2]);
 }
 
-Vector3 Vector3::Normalized() {
+Vector3 Vector3::Normalized() const {
     double l = Length();
     if (l < 0.0001) {
         return Vector3(1.0, 0.0, 0.0);
