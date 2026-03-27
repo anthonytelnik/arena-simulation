@@ -20,7 +20,9 @@ class AroundMotion : public IMotion {
          * @param speed The speed at which to travel the circle.
          */
         AroundMotion(Vector3 center, double radius, double speed)
-            : center(center), radius(radius), speed(speed) {}
+            : center(center), radius(radius) {
+                this->speed = speed;
+            }
 
         /**
          * @brief Updates an entity's motion based on this strategy.
@@ -36,7 +38,6 @@ class AroundMotion : public IMotion {
     private:
         Vector3 center;
         double radius;
-        double speed;
         double angle = 0.0;
 };
 

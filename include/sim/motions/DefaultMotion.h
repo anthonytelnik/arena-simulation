@@ -12,6 +12,12 @@
  */
 class DefaultMotion : public IMotion {
  public:
+
+  /**
+   * @brief Constructs a motion that does nothing
+   */
+  DefaultMotion() { this->speed = 0.0; }
+
   /**
    * @brief Updates an entity's motion based on this strategy.
    * 

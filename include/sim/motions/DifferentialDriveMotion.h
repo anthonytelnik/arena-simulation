@@ -20,8 +20,10 @@ class DifferentialDriveMotion : public IMotion {
          * @param pos vec3 pos of robot.
          * @param dir vec3 heading dir of robot.
          */
-        DifferentialDriveMotion(double radius, Vector3 pos, Vector3 dir)
-            : ddk(radius, pos, dir) {}
+        DifferentialDriveMotion(double radius, Vector3 pos, Vector3 dir, double speed)
+            : ddk(radius, pos, dir) {
+                this->speed = speed;
+            }
 
         /**
          * @brief Sets wheel velocities.

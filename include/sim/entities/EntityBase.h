@@ -64,7 +64,7 @@ class EntityBase : public IEntity {
   /**
    * @brief Gets the entitiy's current speed.
    */
-  virtual double GetSpeed() const { return vel.Length(); }
+  virtual double GetSpeed() const { return motion->GetSpeed(); }
 
   /**
    * @brief Gets the entitiy's radius.
@@ -84,7 +84,7 @@ class EntityBase : public IEntity {
   const std::type_info& GetType() const { return *type; }
 
  protected:
-  void SetTrackers();
+  void Initialize();
 
   void SetMotion(IMotion* nextMotion);
 

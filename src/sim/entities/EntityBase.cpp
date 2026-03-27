@@ -6,27 +6,26 @@
 
 #include "sim/entities/EntityBase.h"
 
-void EntityBase::SetTrackers() {
+void EntityBase::Initialize() {
     static int count = 0;
     id = count;
     count++;
     SetType<EntityBase>("Entity");
     radius = 10.0;
-    motion = nullptr;
+    this->motion = motion;
 }
 
 EntityBase::EntityBase() {
-    SetTrackers();
+    Initialize();
 }
 
 EntityBase::EntityBase(Vector3 pos, Vector3 dir, double radius, IMotion *motion){
-    SetTrackers();
+    Initialize();
     this->pos = pos;
     this->dir = dir;
     this->radius = radius;
     this->motion = motion;
 }
-      
 
 void EntityBase::SetMotion(IMotion* nextMotion) {
     motion = nextMotion;

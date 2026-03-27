@@ -27,7 +27,8 @@ class BraitenbergMotion : public IMotion {
          * @param anenaHeight height of the arena.
          * @param pos position of the robot.
          * @param dir vec3 heading direction fo the robot.
-         * @param motionType which braitenberg behavior to follow.
+         * @param behavior which braitenberg behavior to follow.
+         * @param target which typename to follow.
          * @param maxSpeed maximum speed for motion.
          * @param sim const pointer to sim so we can find the sensors.
          */
@@ -37,8 +38,10 @@ class BraitenbergMotion : public IMotion {
             double arenaHeight,              
             Vector3 pos,
             Vector3 dir,
-            std::string motionType,
+            std::string behavior,
+            std::string target,
             double maxSpeed,
+            double speed,
             const SimulationModel *sim
         );
 

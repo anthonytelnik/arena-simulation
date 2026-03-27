@@ -18,25 +18,27 @@ BraitenbergMotion::BraitenbergMotion(
     double arenaHeight,                                 
     Vector3 pos,
     Vector3 dir,
-    std::string motionType,
+    std::string behavior,
+    std::string target,
     double maxSpeed,
+    double speed,
     const SimulationModel *sim
 )
     : radius(radius),
+      behavior(behavior),
       arenaWidth(arenaWidth),
       arenaHeight(arenaHeight),
       maxSpeed(maxSpeed),
       leftSensor(sim, 'l'),
       rightSensor(sim, 'r'),
-      differentialDrive(radius, pos, dir),
+      differentialDrive(radius, pos, dir, speed),
       dir(dir) {
-    std::string normalized = ToLower(motionType);
+    this->speed = speed;
+    std::string normalized = ToLower(target);
     std::size_t dash = normalized.find('-');
     if (dash == std::string::npos) {
-        behavior = normalized;
         targetType = "light";
     } else {
-        behavior = normalized.substr(0, dash);
         targetType = normalized.substr(dash + 1);
     }
 }

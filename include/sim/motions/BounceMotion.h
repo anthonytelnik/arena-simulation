@@ -17,8 +17,10 @@ class BounceMotion: public IMotion {
    * @param arenaHeight The height of the arena measured in pixels.
    * @param dir A reference to the entity's direction vector.
    */
-    BounceMotion(double radius, double arenaWidth, double arenaHeight, Vector3& dir): 
-      radius(radius), arenaWidth(arenaWidth), arenaHeight(arenaHeight), dir(dir) {}
+    BounceMotion(double radius, double arenaWidth, double arenaHeight, Vector3& dir, double speed): 
+      radius(radius), arenaWidth(arenaWidth), arenaHeight(arenaHeight), dir(dir) {
+        this->speed = speed;
+      }
 
     ~BounceMotion() = default;
 

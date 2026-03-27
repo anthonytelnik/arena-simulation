@@ -28,6 +28,14 @@ class IMotion {
          * @brief Enables polymorphic destructors
          */
         virtual ~IMotion() {};
+
+        /**
+         * @brief Gets the motion's speed, defined by the json.
+         * @return This motion's speed
+         */
+        double GetSpeed() const { return speed; }
+    protected:
+        double speed;
 };
 
 #endif
