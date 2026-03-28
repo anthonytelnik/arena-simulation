@@ -23,6 +23,6 @@ void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, 
   else if (pos[1] <= radius) {
     outVel = outVel - (borderBottom * Vector3::Dot(borderBottom, outVel)) * 2;
   }
-
+  outVel = outVel.Normalized() * speed;
   outPos = pos + outVel * dt;
 }

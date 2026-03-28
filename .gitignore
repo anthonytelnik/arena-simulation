@@ -43,3 +43,6 @@ build
 # IDE Junk
 .idea
 compile_commands.json
+
+# MacOS system files
+.DS_Store

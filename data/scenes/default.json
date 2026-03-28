@@ -67,17 +67,6 @@
             "capacity": 75.0
         },
         {
-            "type" : "predator",
-            "image" : "/assets/sprites/robot1.png",
-            "disguise" : {"type" : "light"},
-            "motion": {"type": "bounce", "speed" : 100.0},
-            "speed": 100.0, 
-            "position": [200.0, 400.0, 0],
-            "direction": [-1.0, 0.0, 0],
-            "radius": 40.0,
-            "capacity": 100.0
-        },
-        {
             "type" : "energy", 
             "image" : "/assets/sprites/energy.png",
             "motion": {"type": "around", "center": [900.0, 250.0, 0], "radius" : 100.0, "speed" : 100.0},
@@ -85,14 +74,6 @@
             "direction" : [1.0, 0.0, 0], 
             "speed": 0.0, 
             "radius" : 35.0
-        },
-        {
-            "type" : "water", 
-            "image" : "/assets/sprites/water.jpg",
-            "motion": {"type": "back_and_forth", "points" : [[1200.0, 600.0, 0], [1200.0, 100.0, 0]], "speed" : 100.0},
-            "position" : [1200.0, 600.0, 0], 
-            "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
         },
         {
             "type" : "light",
