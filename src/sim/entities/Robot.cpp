@@ -40,7 +40,7 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius,
   charge = 100.0;
 
   if (motionType == "bounce") {
-    SetMotion(new BounceMotion(radius, arenaWidth, arenaHeight, dir));
+    SetMotion(new BounceMotion(radius, arenaWidth, arenaHeight, dir, speed));
   }
 }
 
