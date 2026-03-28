@@ -47,8 +47,7 @@ class EntityBase : public IEntity {
    * @brief Gets the entity's position.
    */
   virtual const double* GetPosition() const { 
-    const double* array = pos.GetArray();
-    return array; 
+    return pos.GetArray(); 
   }
 
   /** 

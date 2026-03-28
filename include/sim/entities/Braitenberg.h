@@ -15,18 +15,14 @@
  * @brief Defines a Braitenberg robot that moves based on light inputs
  */
 class Braitenberg: public EntityBase {
-    public: 
-
-    /**
-     * @brief Initialize a Braitenberg robot with a behavior.
-     */
-    Braitenberg(Vector3 pos, Vector3 dir, double radius, IMotion *motion, const SimulationModel *sim);
-
-//    /**
-//     * @brief Update the Braitenberg robot over time
-//     * @param dt A time delta since the last call to update
-//     */
-//     void Update(double dt);
+    public:
+        /**
+         * @brief Initialize a Braitenberg robot with a behavior.
+         */
+        Braitenberg(Vector3 pos, Vector3 dir, double radius, IMotion *motion, const SimulationModel *sim)
+        : EntityBase(pos, dir, radius, motion) {
+            SetType<Braitenberg>("bv");
+        }
 };
 
 #endif

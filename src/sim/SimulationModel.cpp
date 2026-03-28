@@ -6,7 +6,6 @@
 #include "sim/Vector3.h"
 #include "sim/entities/Robot.h"
 #include "sim/entities/Braitenberg.h"
-#include "sim/entities/Keyboard.h"
 #include "sim/entities/Light.h"
 #include "sim/entities/Energy.h"
 
@@ -47,6 +46,9 @@ void SimulationModel::Update(double dt) {
   }
 }
 
+/**
+ * Get a motionjson's speed, or print a warning if not found
+ */
 double extractSpeed(const json& motionjson) {
   if (motionjson.contains("speed")) {
     return motionjson["speed"];
@@ -58,20 +60,7 @@ double extractSpeed(const json& motionjson) {
 IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const {
   std::string type = motionjson.contains("type") ? motionjson["type"] : "default";
   
-  if (type == "braitenberg_behavior") {
-    if (motionjson.contains("behavior") && motionjson.contains("target") && motionjson.contains("maxSpeed")) {
-      return new BraitenbergMotion(
-        radius,
-        width,
-        height,
-        motionjson["behavior"],
-        motionjson["target"],
-        motionjson["maxSpeed"],
-        extractSpeed(motionjson),
-        this
-      );
-    }
-  } else if (type == "around") {
+  if (type == "around") {
     if(motionjson.contains("center") && motionjson.contains("radius")) {
       json centerJson = motionjson["center"];
       Vector3 center = Vector3(centerJson[0],
@@ -79,7 +68,9 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
                        centerJson[2]);
       return new AroundMotion(center, motionjson["radius"], extractSpeed(motionjson));
     }
-  } else if (type == "back_and_forth") {
+  }
+
+  else if (type == "back_and_forth") {
     if(motionjson.contains("points")) {
       json points = motionjson["points"];
       Vector3 p1 = Vector3(points[0][0],
@@ -92,9 +83,28 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
 
       return new BackAndForthMotion(p1, p2, extractSpeed(motionjson));
     }
-  } else if (type == "bounce" || type == "simple") {
+  }
+
+  else if (type == "braitenberg_behavior") {
+    if (motionjson.contains("behavior") && motionjson.contains("target") && motionjson.contains("maxSpeed")) {
+      return new BraitenbergMotion(
+        radius,
+        width,
+        height,
+        motionjson["behavior"],
+        motionjson["target"],
+        motionjson["maxSpeed"],
+        extractSpeed(motionjson),
+        this
+      );
+    }
+  } 
+  
+  else if (type == "bounce" || type == "simple") {
     return new BounceMotion(radius, width, height, extractSpeed(motionjson));
-  } else if (type == "composite" || type == "inverse-weighted") {
+  } 
+  
+  else if (type == "composite" || type == "inverse-weighted") {
     std::vector<IMotion*> motions;
     if (motionjson.contains("children")) {
       for (const json& child : motionjson["children"]) {
@@ -107,11 +117,17 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
     } else if (type == "inverse-weighted") {
       return new InverseWeightedMotion(motions);
     }
-  } else if (type == "default") {
+  } 
+  
+  else if (type == "default") {
     return new DefaultMotion();
-  } else if (type == "differential_drive") {
+  } 
+  
+  else if (type == "differential_drive") {
     return new DifferentialDriveMotion(radius, extractSpeed(motionjson));
-  } else if (type == "keyboard") {
+  } 
+  
+  else if (type == "keyboard") {
     return new KeyboardMotion(
       width,
       height,
@@ -123,7 +139,9 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
       motionjson["keys"][3],
       &this->input_map
     );
-  } else if (type == "love" || type == "aggression" || type == "agression" || type == "fear" || type == "explore") {
+  } 
+  
+  else if (type == "love" || type == "aggression" || type == "agression" || type == "fear" || type == "explore") {
     return new BraitenbergMotion(
       radius,
       width,

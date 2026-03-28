@@ -13,11 +13,11 @@
  * @brief Defines a light entity in the arena.
  */
 class Energy : public Light {
-public:
-    /**
-     * @brief Initialize the energy with motion behavior.
-     */
-    Energy(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
+    public:
+        /**
+         * @brief Initialize the energy with motion behavior.
+         */
+        Energy(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
 };
 
 #endif

@@ -13,7 +13,7 @@
 class AroundMotion : public IMotion {
     public:
         /**
-         * @brief Constructor for the aroudn motion.
+         * @brief Constructor for the around motion.
          * 
          * @param center The point to rotate around.
          * @param radius The radius of the circle to follow about the center.

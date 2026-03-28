@@ -14,7 +14,6 @@ void EntityBase::Initialize() {
     count++;
     SetType<EntityBase>("Entity");
     radius = 10.0;
-    // this->motion = motion;
 }
 
 EntityBase::EntityBase() {

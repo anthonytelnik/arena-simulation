@@ -24,7 +24,7 @@ class BraitenbergMotion : public IMotion {
          * 
          * @param radius radius of robot.
          * @param arenaWidth width of the arena.
-         * @param anenaHeight height of the arena.
+         * @param arenaHeight height of the arena.
          * @param behavior which braitenberg behavior to follow.
          * @param target which typename to follow.
          * @param maxSpeed maximum speed for motion.
@@ -59,8 +59,10 @@ class BraitenbergMotion : public IMotion {
          * 
          * @param sensor sensor to get the reading from.
          * @param pos vec3 pos to get the reading from.
+         * @param dir vec3 dir to get the reading from.
          */
         double GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) const;
+        
         /**
          * @brief Update wheel velocities.
          * 
