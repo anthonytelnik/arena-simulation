@@ -7,29 +7,28 @@
 #ifndef BRAITENBERG_H_
 #define BRAITENBERG_H_
 
-#include "sim/entities/EntityBase.h"
+#include "sim/entities/Robot.h"
 #include "sim/SimulationModel.h"
 
 
 /**
  * @brief Defines a Braitenberg robot that moves based on light inputs
  */
-class Braitenberg: public EntityBase {
+class Braitenberg: public Robot {
     public: 
 
     /**
      * @brief Initialize a Braitenberg robot with a behavior.
      */
-    Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motion, const SimulationModel *sim);
+    Braitenberg(Vector3 pos, Vector3 dir, double rad,
+    double arenaWidth, double arenaHeight,
+    const json& motion, const SimulationModel *sim);
 
    /**
     * @brief Update the Braitenberg robot over time
     * @param dt A time delta since the last call to update
     */
     void Update(double dt);
-
-    private:
-        Vector3 velocity;
 };
 
 #endif

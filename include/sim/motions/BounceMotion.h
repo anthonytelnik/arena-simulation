@@ -31,7 +31,7 @@ class BounceMotion: public IMotion {
      * @param outVel The entity's velocity after this update
      * @param outPos The entity's position after this update
      */
-    void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, Vector3& outVel) override;
+    void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel, Vector3& outPos) override;
 
   private:
     double radius;

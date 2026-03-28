@@ -18,7 +18,7 @@ class Robot : public EntityBase {
    * @brief Initialize a robot with a motion behavior.
    */
   Robot(Vector3 pos, Vector3 dir, double radius,
-        double arenaWidth, double arenaHeight, const json& motion);
+        double arenaWidth, double arenaHeight, const json& motionjson);
 
   /**
    * @brief Update a robot over time.
@@ -26,13 +26,14 @@ class Robot : public EntityBase {
    */
   void Update(double dt);
 
- private:
+ protected:
   Vector3 vel;
   double arenaWidth;
   double arenaHeight;
   bool collisionMode;
   double collisionTime;
-  std::string motion;
+  std::string motionType;
+  float charge;
 };
 
 #endif

@@ -15,7 +15,7 @@
         {
             "type" : "robot", 
             "image" : "/assets/robot_pack/robot_red.png",
-            "motion": {"type": "simple", "speed" : 100.0},
+            "motion": {"type": "bounce", "speed" : 100.0},
             "position" : [300.0, 100.0, 0], 
             "direction" : [1.0, 1.0, 0], 
             "speed": 100.0, 

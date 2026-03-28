@@ -1,8 +1,8 @@
 
 #include "sim/motions/BounceMotion.h"
 
-void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, Vector3& outVel) {
-  outVel = vel;
+void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel, Vector3& outPos) {
+    outVel = vel;
 
   /** @if The entity collides with the right wall. */
   if (pos[0] >= arenaWidth - radius) {
@@ -23,7 +23,6 @@ void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, 
   else if (pos[1] <= radius) {
     outVel = outVel - (borderBottom * Vector3::Dot(borderBottom, outVel)) * 2;
   }
-
   outPos = pos + outVel * dt;
   dir = outVel.Normalized();
 }
