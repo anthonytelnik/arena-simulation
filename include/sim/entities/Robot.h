@@ -7,7 +7,8 @@
 #ifndef ROBOT_H_
 #define ROBOT_H_
 
-#include "EntityBase.h"
+#include "sim/entities/Robot.h"
+#include "sim/entities/EntityBase.h"
 
 /**
  * @brief Defines a robot that can move around in an arena.
@@ -17,12 +18,7 @@ class Robot : public EntityBase {
   /**
    * @brief Initialize a robot with a motion behavior.
    */
-  Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion)
-    : EntityBase(pos, dir, radius, motion) {
-    // Set the type and the type name of the entity. (Do this with all entities)
-    SetType<Robot>("Robot");
-  }
-
+  Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
 };
 
 #endif
