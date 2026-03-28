@@ -57,7 +57,7 @@ double extractSpeed(const json& motionjson) {
   return 0.0;
 }
 
-IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const {
+IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const {
   std::string type = motionjson.contains("type") ? motionjson["type"] : "default";
   
   if (type == "around") {
@@ -108,7 +108,7 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
     std::vector<IMotion*> motions;
     if (motionjson.contains("children")) {
       for (const json& child : motionjson["children"]) {
-        motions.push_back(CreateMotionAux(pos, dir, radius, child));
+        motions.push_back(CreateMotion(pos, dir, radius, child));
       }
     }
 
@@ -157,24 +157,7 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
   return new DefaultMotion();
 }
 
-IMotion* SimulationModel::CreateMotion(const json& entityjson) const  {
-  if (!entityjson.contains("motion")) {
-    return new DefaultMotion();
-  }
-
-  const json& motionjson = entityjson["motion"];
-  json posjson = entityjson["position"];
-  Vector3 pos = Vector3(posjson[0], posjson[1], posjson[2]);
-  json dirjson = entityjson["direction"];
-  Vector3 dir = Vector3(dirjson[0], dirjson[1], dirjson[2]).Normalized();
-  double radius = entityjson["radius"];
-  
-  return CreateMotionAux(pos, dir, radius, motionjson);
-}
-
 IEntity* SimulationModel::CreateEntity(const json& data) const {
-  IMotion *motion = CreateMotion(data);
-
   // There SHOULD always be a position, direction, and radius.
   // But in the case of weird failures check here.
   if (!data.contains("position") || 
@@ -182,13 +165,20 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
       !data.contains("radius") ||
       !data.contains("type"))
     return nullptr;
-  
+
   std::string type = data["type"];
   double radius = data["radius"];
   json posjson = data["position"];
   json dirjson = data["direction"];
   Vector3 pos = Vector3(posjson[0], posjson[1], posjson[2]);
-  Vector3 dir = Vector3(dirjson[0], dirjson[1], dirjson[2]);
+  Vector3 dir = Vector3(dirjson[0], dirjson[1], dirjson[2]).Normalized();
+
+  IMotion *motion = nullptr;
+  if (!data.contains("motion")) {
+    motion = new DefaultMotion();
+  } else {
+    motion = CreateMotion(pos, dir, radius, data["motion"]);
+  }
 
   if (type == "robot") {
     return new Robot(pos, dir, radius, motion);

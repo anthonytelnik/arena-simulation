@@ -40,13 +40,7 @@ class SimulationModel : public ISimulationModel {
    * @brief Helper function to recursively create IMotions from a json.
    * @param motionjson Data structure for a potentially nested motion.
    */
-  virtual IMotion* CreateMotionAux(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const;
-
-  /**
-   * @brief Creates an IMotion based on json data structure.
-   * @param motionjson Data structure for a motion.
-   */
-  virtual IMotion* CreateMotion(const json& entityjson) const;
+  virtual IMotion* CreateMotion(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const;
 
   /**
    * @brief Creates an entity based on json data structure.
