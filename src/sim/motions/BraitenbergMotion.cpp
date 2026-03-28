@@ -75,7 +75,6 @@ void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos) {
 }
 
 void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) {
-    std::cout << "Starting to update instance now" << std::endl;
     collisionTime += dt;
     outVel = vel;
     outPos = pos;

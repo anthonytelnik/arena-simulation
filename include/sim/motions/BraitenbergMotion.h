@@ -25,8 +25,6 @@ class BraitenbergMotion : public IMotion {
          * @param radius radius of robot.
          * @param arenaWidth width of the arena.
          * @param anenaHeight height of the arena.
-         * @param pos position of the robot.
-         * @param dir vec3 heading direction fo the robot.
          * @param behavior which braitenberg behavior to follow.
          * @param target which typename to follow.
          * @param maxSpeed maximum speed for motion.

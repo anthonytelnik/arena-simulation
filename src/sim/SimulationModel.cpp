@@ -21,6 +21,7 @@
 #include "sim/motions/CompositeMotion.h"
 #include "sim/motions/InverseWeightedMotion.h"
 #include "sim/motions/BraitenbergMotion.h"
+#include "sim/motions/TestMotion.h"
 
 json SimulationModel::CreateScene(const json& data) {
   json returnVal = data;
@@ -96,20 +97,14 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
       return new BackAndForthMotion(p1, p2, extractSpeed(motionjson));
     }
   } else if (type == "bounce" || type == "simple") {
-    return new BounceMotion(radius, width, height, dir, extractSpeed(motionjson));
+    return new BounceMotion(radius, width, height, extractSpeed(motionjson));
   } else if (type == "composite" || type == "inverse-weighted") {
-    std::cout << "Here's the composite motion" << std::endl;
     std::vector<IMotion*> motions;
     if (motionjson.contains("children")) {
       for (const json& child : motionjson["children"]) {
         motions.push_back(CreateMotionAux(pos, dir, radius, child));
       }
     }
-
-    // std::cout << "Your size is " << motions.size() << std::endl;
-    // for (auto motion : motions) {
-    //   std::cout << motion->GetSpeed() << std::endl;
-    // }
 
     if (type == "composite") {
       return new CompositeMotion(motions);
@@ -125,7 +120,6 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
       width,
       height,
       radius,
-      dir,
       extractSpeed(motionjson),
       motionjson["keys"][0],
       motionjson["keys"][1],
@@ -146,6 +140,8 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
       extractSpeed(motionjson),
       this
     );
+  } else if (type == "test") {
+    return new TestMotion(extractSpeed(motionjson));
   }
 
   return new DefaultMotion();

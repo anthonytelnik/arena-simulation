@@ -26,5 +26,5 @@ void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3& outPos, 
 
   outPos = pos + outVel * dt;
   // outPos = pos + Vector3(0, 0, 0) * dt;
-  dir = outVel.Normalized();
+  // dir = outVel.Normalized();
 }
