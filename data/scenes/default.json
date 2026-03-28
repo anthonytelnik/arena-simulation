@@ -10,7 +10,8 @@
             "position" : [200.0, 500.0, 0], 
             "direction" : [0.0, -1.0, 0], 
             "speed": 100.0, 
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "robot", 
@@ -19,7 +20,8 @@
             "position" : [300.0, 100.0, 0], 
             "direction" : [1.0, 1.0, 0], 
             "speed": 100.0, 
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 100.0
         },
         {
             "type" : "robot", 
@@ -27,7 +29,8 @@
             "motion": {"type": "keyboard", "keys": ["w", "d", "s", "a"], "speed" : 50.0},
             "position" : [100.0, 350.0, 0], 
             "direction" : [1.0, -1.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 75.0
         },
         {
             "type" : "bv", 
@@ -35,7 +38,8 @@
             "motion": {"type": "explore", "maxSpeed" : 50.0},
             "position" : [800.0, 100.0, 0], 
             "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 50.0
         },
         {
             "type" : "bv", 
@@ -43,7 +47,8 @@
             "motion": {"type": "explore", "maxSpeed" : 50.0},
             "position" : [1400.0, 600.0, 0], 
             "direction" : [-1.0, 0.0, 0],
-            "radius" : 30.0
+            "radius" : 30.0,
+            "capacity": 75.0
         },
         {
             "type" : "light", 

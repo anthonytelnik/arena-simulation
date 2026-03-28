@@ -9,6 +9,7 @@
 #include "sim/motions/BounceMotion.h"
 
 #include <cmath>
+#include <iostream>
 
 Robot::Robot(Vector3 pos, Vector3 dir, double radius,
   double arenaWidth, double arenaHeight, const json& motionjson) {
@@ -45,14 +46,22 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius,
 }
 
 void Robot::Update(double dt) {
-    if (motion) {
-        Vector3 outVel, outPos;
-        motion->Update(dt, vel, pos, outVel, outPos); 
-        vel = outVel;
-        pos = outPos;
-        if (vel.Length() > 0.0) {
-            dir = vel.Normalized();
-        }
+  Vector3 oldPos = pos;
+  if (motion) {
+      Vector3 outVel, outPos;
+      motion->Update(dt, vel, pos, outVel, outPos); 
+      vel = outVel;
+      pos = outPos;
+      if (vel.Length() > 0.0) {
+          dir = vel.Normalized();
+      }
     }
-    charge -= ((speed * dt) + 10.0*0 + 0.1*9 + 0.01)*(dt/50.0)*(radius/50.0);
+  // Horizontal distance
+  double dx = pos[0] - oldPos[0];
+  double dy = pos[1] - oldPos[1];
+  double horizontalDist = std::sqrt(dx * dx + dy * dy);
+
+  // Update energy (50.0 was added as a constant value as the energy drains too slow with this formula)
+  charge -= 50.0 * ((horizontalDist + 0.01) * (dt / 50.0) * (radius / 50.0));
+  std::cout << "Robot " << name << " charge: " << charge << std::endl;
 }
