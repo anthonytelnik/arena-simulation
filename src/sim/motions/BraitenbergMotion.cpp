@@ -15,9 +15,7 @@ static std::string ToLower(std::string value) {
 BraitenbergMotion::BraitenbergMotion(
     double radius,
     double arenaWidth,
-    double arenaHeight,                                 
-    Vector3 pos,
-    Vector3 dir,
+    double arenaHeight,
     std::string behavior,
     std::string target,
     double maxSpeed,
@@ -31,8 +29,7 @@ BraitenbergMotion::BraitenbergMotion(
       maxSpeed(maxSpeed),
       leftSensor(sim, 'l'),
       rightSensor(sim, 'r'),
-      differentialDrive(radius, pos, dir, speed),
-      dir(dir) {
+      differentialDrive(radius, speed) {
     this->speed = speed;
     std::string normalized = ToLower(target);
     std::size_t dash = normalized.find('-');
@@ -43,7 +40,7 @@ BraitenbergMotion::BraitenbergMotion(
     }
 }
 
-double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos) const {
+double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) const {
     if (targetType == "light") {
         return sensor.GetReading<Light>(pos, dir, radius);
     }
@@ -56,19 +53,19 @@ double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos) const {
     return sensor.GetReading<Light>(pos, dir, radius);
 }
 
-void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos) {
+void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos, Vector3 dir) {
     if (behavior == "explore") {
-        leftVelocity = std::min(1.0 / GetReading(rightSensor, pos), maxSpeed);
-        rightVelocity = std::min(1.0 / GetReading(leftSensor, pos), maxSpeed);
+        leftVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
+        rightVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
     } else if (behavior == "love") {
-        leftVelocity = std::min(1.0 / GetReading(leftSensor, pos), maxSpeed);
-        rightVelocity = std::min(1.0 / GetReading(rightSensor, pos), maxSpeed);
+        leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
+        rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
     } else if (behavior == "fear") {
-        leftVelocity = std::min(GetReading(leftSensor, pos), maxSpeed);
-        rightVelocity = std::min(GetReading(rightSensor, pos), maxSpeed);
+        leftVelocity = std::min(GetReading(leftSensor, pos, dir), maxSpeed);
+        rightVelocity = std::min(GetReading(rightSensor, pos, dir), maxSpeed);
     } else if (behavior == "aggression" || behavior == "agression") {
-        leftVelocity = std::min(GetReading(rightSensor, pos), maxSpeed);
-        rightVelocity = std::min(GetReading(leftSensor, pos), maxSpeed);
+        leftVelocity = std::min(GetReading(rightSensor, pos, dir), maxSpeed);
+        rightVelocity = std::min(GetReading(leftSensor, pos, dir), maxSpeed);
     } else if (behavior != "default") {
         std::cout << "Invalid Braitenberg robot type." << std::endl;
     }
@@ -79,6 +76,8 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &out
     outVel = vel;
     outPos = pos;
 
+    Vector3 dir = vel.Length() > 0 ? vel.Normalized() : Vector3(-1, 0, 0);
+
     if (pos[0] > arenaWidth - radius || pos[1] > arenaHeight - radius ||
         pos[0] < radius || pos[1] < radius) {
         collisionMode = true;
@@ -87,10 +86,10 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &out
         rightVelocity *= -1.0;
         differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
         differentialDrive.Update(dt, vel, pos, outVel, outPos);
-        if (outVel.Length() > 0.0) {
-            dir = outVel.Normalized();
-            differentialDrive.SetDirection(dir);
-        }
+        // if (outVel.Length() > 0.0) {
+        //     dir = outVel.Normalized();
+        //     differentialDrive.SetDirection(dir);
+        // }
         return;
     }
 
@@ -106,13 +105,13 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &out
     }
 
     if (!collisionMode) {
-        UpdateWheelVelocities(pos);
+        UpdateWheelVelocities(pos, dir);
     }
 
     differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
     differentialDrive.Update(dt, vel, pos, outVel, outPos);
-    if (outVel.Length() > 0.0) {
-        dir = outVel.Normalized();
-        differentialDrive.SetDirection(dir);
-    }
+    // if (outVel.Length() > 0.0) {
+    //     // dir = outVel.Normalized();
+    //     // differentialDrive.SetDirection(dir);
+    // }
 }

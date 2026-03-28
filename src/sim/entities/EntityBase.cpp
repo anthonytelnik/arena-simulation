@@ -17,13 +17,9 @@ void EntityBase::Initialize() {
     // this->motion = motion;
 }
 
-void EntityBase::InitializeVel() {
-    this->vel = dir * GetSpeed();
-}
-
 EntityBase::EntityBase() {
     Initialize();
-    InitializeVel();
+    this->vel = dir * GetSpeed();
 }
 
 EntityBase::EntityBase(Vector3 pos, Vector3 dir, double radius, IMotion *motion){
@@ -32,12 +28,12 @@ EntityBase::EntityBase(Vector3 pos, Vector3 dir, double radius, IMotion *motion)
     this->dir = dir;
     this->radius = radius;
     this->motion = motion;
-    InitializeVel();
+    this->vel = dir * GetSpeed();
 }
 
 void EntityBase::SetMotion(IMotion* nextMotion) {
     motion = nextMotion;
-    InitializeVel();
+    this->vel = dir * GetSpeed();
 }
 
 void EntityBase::Update(double dt) {

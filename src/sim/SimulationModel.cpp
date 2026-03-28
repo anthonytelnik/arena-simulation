@@ -11,7 +11,6 @@
 #include "sim/entities/Energy.h"
 
 #include "sim/motions/IMotion.h"
-#include "sim/motions/FearMotion.h"
 #include "sim/motions/KeyboardMotion.h"
 #include "sim/motions/DefaultMotion.h"
 #include "sim/motions/DifferentialDriveMotion.h"
@@ -21,7 +20,6 @@
 #include "sim/motions/CompositeMotion.h"
 #include "sim/motions/InverseWeightedMotion.h"
 #include "sim/motions/BraitenbergMotion.h"
-#include "sim/motions/TestMotion.h"
 
 json SimulationModel::CreateScene(const json& data) {
   json returnVal = data;
@@ -66,8 +64,6 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
         radius,
         width,
         height,
-        pos,
-        dir,
         motionjson["behavior"],
         motionjson["target"],
         motionjson["maxSpeed"],
@@ -114,7 +110,7 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
   } else if (type == "default") {
     return new DefaultMotion();
   } else if (type == "differential_drive") {
-    return new DifferentialDriveMotion(radius, pos, dir, extractSpeed(motionjson));
+    return new DifferentialDriveMotion(radius, extractSpeed(motionjson));
   } else if (type == "keyboard") {
     return new KeyboardMotion(
       width,
@@ -132,16 +128,12 @@ IMotion* SimulationModel::CreateMotionAux(Vector3 pos, Vector3 dir, double radiu
       radius,
       width,
       height,
-      pos,
-      dir,
       type,
       "light",
       extractSpeed(motionjson),
       extractSpeed(motionjson),
       this
     );
-  } else if (type == "test") {
-    return new TestMotion(extractSpeed(motionjson));
   }
 
   return new DefaultMotion();

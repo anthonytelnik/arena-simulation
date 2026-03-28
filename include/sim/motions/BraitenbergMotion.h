@@ -33,9 +33,7 @@ class BraitenbergMotion : public IMotion {
         BraitenbergMotion(
             double radius,
             double arenaWidth,
-            double arenaHeight,              
-            Vector3 pos,
-            Vector3 dir,
+            double arenaHeight,
             std::string behavior,
             std::string target,
             double maxSpeed,
@@ -62,13 +60,13 @@ class BraitenbergMotion : public IMotion {
          * @param sensor sensor to get the reading from.
          * @param pos vec3 pos to get the reading from.
          */
-        double GetReading(Sensor &sensor, Vector3 pos) const;
+        double GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) const;
         /**
          * @brief Update wheel velocities.
          * 
          * @param pos vec3 pos of robot.
          */
-        void UpdateWheelVelocities(Vector3 pos);
+        void UpdateWheelVelocities(Vector3 pos, Vector3 dir);
 
         double radius;
         double arenaWidth;
@@ -79,7 +77,6 @@ class BraitenbergMotion : public IMotion {
         Sensor leftSensor;
         Sensor rightSensor;
         DifferentialDriveMotion differentialDrive;
-        Vector3 dir;
         double leftVelocity = 1.0;
         double rightVelocity = 1.0;
         bool collisionMode = false;

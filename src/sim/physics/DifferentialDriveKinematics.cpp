@@ -12,6 +12,10 @@ DifferentialDriveKinematics::DifferentialDriveKinematics(double radius, const Ve
     this->pose = Pose(position[0], position[1], rad2deg(std::atan2(direction[1], direction[0])));
 }
 
+void DifferentialDriveKinematics::SetPosition(const Vector3 position) {
+    this->pose = Pose(position[0], position[1], this->pose.theta);
+}
+
 void DifferentialDriveKinematics::SetDirection(const Vector3& direction) {
     this->pose = Pose(this->pose.x, this->pose.y, rad2deg(std::atan2(direction[1], direction[0])));
 }

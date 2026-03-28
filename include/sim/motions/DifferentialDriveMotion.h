@@ -9,7 +9,7 @@
 #include "sim/physics/DifferentialDriveKinematics.h"
 
 /**
- * @brief Differential drive motion wrapper.
+ * @brief Differential drive motion adapter.
  */
 class DifferentialDriveMotion : public IMotion {
     public:
@@ -20,8 +20,10 @@ class DifferentialDriveMotion : public IMotion {
          * @param pos vec3 pos of robot.
          * @param dir vec3 heading dir of robot.
          */
-        DifferentialDriveMotion(double radius, Vector3 pos, Vector3 dir, double speed)
-            : ddk(radius, pos, dir) {
+        DifferentialDriveMotion(double radius, double speed)
+            : ddk(radius, 
+                Vector3(300, 300, 0), 
+                Vector3(0, -1, 0)) {
                 this->speed = speed;
             }
 

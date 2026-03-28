@@ -90,7 +90,6 @@ class EntityBase : public IEntity {
 
  protected:
   void Initialize();
-  void InitializeVel();
 
   void SetMotion(IMotion* nextMotion);
 
