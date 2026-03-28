@@ -8,7 +8,7 @@
 #include "sim/motions/BraitenbergMotion.h"
 
 Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, double capacity, const json& motionjson, const SimulationModel *sim)
-                        : Robot(pos, dir, rad, arenaWidth, arenaHeight, capacity, motionjson) {
+                        : Robot(pos, dir, rad, arenaWidth, arenaHeight, capacity, motionjson, sim) {
         SetType<Braitenberg>("bv");
 
         this->pos = pos;
