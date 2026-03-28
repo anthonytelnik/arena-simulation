@@ -21,7 +21,7 @@ class Braitenberg: public Robot {
      * @brief Initialize a Braitenberg robot with a behavior.
      */
     Braitenberg(Vector3 pos, Vector3 dir, double rad,
-    double arenaWidth, double arenaHeight,
+    double arenaWidth, double arenaHeight, double capacity,
     const json& motion, const SimulationModel *sim);
 
    /**

@@ -7,13 +7,14 @@
 
 #include "sim/motions/BraitenbergMotion.h"
 
-Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, const json& motionjson, const SimulationModel *sim)
-                        : Robot(pos, dir, rad, arenaWidth, arenaHeight, motionjson) {
+Braitenberg::Braitenberg(Vector3 pos, Vector3 dir, double rad, double arenaWidth, double arenaHeight, double capacity, const json& motionjson, const SimulationModel *sim)
+                        : Robot(pos, dir, rad, arenaWidth, arenaHeight, capacity, motionjson) {
         SetType<Braitenberg>("bv");
 
         this->pos = pos;
         this->dir = dir;
         this->radius = rad;
+        this->capacity = capacity;
         SetMotion(new BraitenbergMotion(rad, arenaWidth, arenaHeight, pos, dir,
                                         motionjson["type"], motionjson["maxSpeed"], sim));
     }

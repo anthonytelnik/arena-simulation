@@ -18,7 +18,7 @@ class Robot : public EntityBase {
    * @brief Initialize a robot with a motion behavior.
    */
   Robot(Vector3 pos, Vector3 dir, double radius,
-        double arenaWidth, double arenaHeight, const json& motionjson);
+        double arenaWidth, double arenaHeight, double capacity, const json& motionjson);
 
   /**
    * @brief Update a robot over time.
@@ -33,7 +33,7 @@ class Robot : public EntityBase {
   bool collisionMode;
   double collisionTime;
   std::string motionType;
-  float charge;
+  double capacity;
 };
 
 #endif

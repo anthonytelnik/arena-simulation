@@ -12,7 +12,7 @@
 #include <iostream>
 
 Robot::Robot(Vector3 pos, Vector3 dir, double radius,
-  double arenaWidth, double arenaHeight, const json& motionjson) {
+  double arenaWidth, double arenaHeight, double capacity, const json& motionjson) {
 
   // Set the type and the type name of the entity. (Do this with all entities)
   SetType<Robot>("Robot");
@@ -28,6 +28,7 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius,
   this->radius = radius;
   vel = dir * speed;
   this->dir = dir;
+  this->capacity = capacity;
 
   // Arena information is need for wall collisions.
   this->arenaWidth = arenaWidth;
@@ -36,9 +37,6 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius,
   // Entity is originally, not colliding with a wall
   collisionMode = false;
   collisionTime = 0.0;
-
-  // Robot starts will full energy
-  charge = 100.0;
 
   if (motionType == "bounce") {
     SetMotion(new BounceMotion(radius, arenaWidth, arenaHeight, dir, speed));
@@ -62,6 +60,6 @@ void Robot::Update(double dt) {
   double horizontalDist = std::sqrt(dx * dx + dy * dy);
 
   // Update energy (50.0 was added as a constant value as the energy drains too slow with this formula)
-  charge -= 50.0 * ((horizontalDist + 0.01) * (dt / 50.0) * (radius / 50.0));
-  std::cout << "Robot " << name << " charge: " << charge << std::endl;
+  capacity -= 50.0 * ((horizontalDist + 0.01) * (dt / 50.0) * (radius / 50.0));
+  std::cout << "Robot " << name << " capacity: " << capacity << std::endl;
 }

@@ -55,7 +55,7 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     } else {
       return new Robot(Vector3(pos[0], pos[1], pos[2]),
         Vector3(dir[0], dir[1], dir[2]).Normalized(),
-        data["radius"], width, height,
+        data["radius"], width, height, data["capacity"],
         data["motion"]
       );
     }
@@ -67,7 +67,7 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     
     return new Braitenberg(Vector3(pos[0], pos[1], pos[2]),
                           Vector3(dir[0], dir[1], dir[2]).Normalized(),
-                          data["radius"], width, height, data["motion"], this);
+                          data["radius"], width, height, data["capacity"], data["motion"], this);
   }
   
   else if (data["type"] == "light") {
