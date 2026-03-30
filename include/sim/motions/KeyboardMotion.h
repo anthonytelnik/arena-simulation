@@ -31,7 +31,6 @@ class KeyboardMotion : public IMotion {
             double arenaWidth,
             double arenaHeight,
             double radius,
-            Vector3 dir,
             double speed,
             const std::string &forwards,
             const std::string &right,
@@ -39,9 +38,10 @@ class KeyboardMotion : public IMotion {
             const std::string &left,
             const std::unordered_map<std::string, bool>* input
         ): arenaWidth(arenaWidth), arenaHeight(arenaHeight), radius(radius),
-        dir(dir), speed(speed),
         forwards(forwards), right(right), backwards(backwards), left(left),
-        input(input) {}
+        input(input) {
+            this->speed = speed;
+        }
 
         /**
          * @brief Updates an entity's motion based on this strategy.
@@ -58,8 +58,6 @@ class KeyboardMotion : public IMotion {
         double arenaWidth;
         double arenaHeight;
         double radius;
-        Vector3 dir;
-        double speed;
         std::string forwards;
         std::string right;
         std::string backwards;

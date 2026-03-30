@@ -2,24 +2,25 @@
 #define COMPOSITE_H_
 
 /**
- * @file Composite.h
+ * @file CompositeMotion.h
  */
 
 #include "sim/motions/IMotion.h"
 #include <vector>
+#include <iostream>
 
 /**
  * @brief Represents a motion strategy that includes many different motions, 
  * and calls the next motion's update each time its own update is called.
  */
-class Composite: public IMotion {
+class CompositeMotion: public IMotion {
     public:
         /**
          * @brief Constructs a Composite motion strategy.
          * 
          * @param motions All motions involved in this composition.
          */
-        Composite(std::vector<IMotion*> motions): motions(motions) {};
+        CompositeMotion(const std::vector<IMotion*> motions): motions(motions) {};
 
         /**
          * @brief Updates an entity's motion based on a composite strategy. Each call
@@ -33,7 +34,7 @@ class Composite: public IMotion {
          */
         void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos);
     protected:
-        std::vector<IMotion*> motions;
+        const std::vector<IMotion*> motions;
         int currentIndex = 0;
 };
 

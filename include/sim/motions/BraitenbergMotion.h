@@ -24,21 +24,20 @@ class BraitenbergMotion : public IMotion {
          * 
          * @param radius radius of robot.
          * @param arenaWidth width of the arena.
-         * @param anenaHeight height of the arena.
-         * @param pos position of the robot.
-         * @param dir vec3 heading direction fo the robot.
-         * @param motionType which braitenberg behavior to follow.
+         * @param arenaHeight height of the arena.
+         * @param behavior which braitenberg behavior to follow.
+         * @param target which typename to follow.
          * @param maxSpeed maximum speed for motion.
          * @param sim const pointer to sim so we can find the sensors.
          */
         BraitenbergMotion(
             double radius,
             double arenaWidth,
-            double arenaHeight,              
-            Vector3 pos,
-            Vector3 dir,
-            std::string motionType,
+            double arenaHeight,
+            std::string behavior,
+            std::string target,
             double maxSpeed,
+            double speed,
             const SimulationModel *sim
         );
 
@@ -60,14 +59,16 @@ class BraitenbergMotion : public IMotion {
          * 
          * @param sensor sensor to get the reading from.
          * @param pos vec3 pos to get the reading from.
+         * @param dir vec3 dir to get the reading from.
          */
-        double GetReading(Sensor &sensor, Vector3 pos) const;
+        double GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) const;
+        
         /**
          * @brief Update wheel velocities.
          * 
          * @param pos vec3 pos of robot.
          */
-        void UpdateWheelVelocities(Vector3 pos);
+        void UpdateWheelVelocities(Vector3 pos, Vector3 dir);
 
         double radius;
         double arenaWidth;
@@ -78,7 +79,6 @@ class BraitenbergMotion : public IMotion {
         Sensor leftSensor;
         Sensor rightSensor;
         DifferentialDriveMotion differentialDrive;
-        Vector3 dir;
         double leftVelocity = 1.0;
         double rightVelocity = 1.0;
         bool collisionMode = false;

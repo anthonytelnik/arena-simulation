@@ -11,6 +11,8 @@
 #include "sim/Vector3.h"
 #include "sim/motions/IMotion.h"
 
+#include <iostream>
+
 /**
  * @brief EntityBase is a base class that has basic functionality that is shared across entities.  
  */
@@ -20,6 +22,11 @@ class EntityBase : public IEntity {
    * @brief Default constructor.
    */
   EntityBase();
+
+  /**
+   * @brief Constructor for most moving entities.
+   */
+  EntityBase(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
 
   /**
    * Enables polymorphic destructors.
@@ -39,13 +46,14 @@ class EntityBase : public IEntity {
   /**
    * @brief Gets the entity's position.
    */
-  virtual const double* GetPosition() const { return pos.GetArray(); }
+  virtual const double* GetPosition() const { 
+    return pos.GetArray(); 
+  }
 
   /** 
    * @brief Gets the entity's position as a Vector3.
    */
   const Vector3 GetPositionVec() const { return pos; }
-
 
   /**
    * @brief Gets the entity's direction as a unit vector with 3 components.
@@ -53,15 +61,14 @@ class EntityBase : public IEntity {
   virtual const double* GetDirection() const { return dir.GetArray(); }
  
   /** 
-   * @brief Gets the entity's position as a Vector3.
+   * @brief Gets the entity's direction as a Vector3.
    */
   const Vector3 GetDirectionVec() const { return dir; }
-
 
   /**
    * @brief Gets the entitiy's current speed.
    */
-  virtual double GetSpeed() const { return speed; }
+  virtual double GetSpeed() const { return motion->GetSpeed(); }
 
   /**
    * @brief Gets the entitiy's radius.
@@ -72,7 +79,7 @@ class EntityBase : public IEntity {
    * @brief Updates the entity based on a timestep.
    * @param dt A delta timestep from the last update.
    */
-  virtual void Update(double dt) {}
+  virtual void Update(double dt);
   
   /**
    * @brief Returns information about the specific C++ type of entity.
@@ -81,28 +88,43 @@ class EntityBase : public IEntity {
   const std::type_info& GetType() const { return *type; }
 
  protected:
+  void Initialize();
+
   void SetMotion(IMotion* nextMotion);
+
+  template <typename T>
+  void SetType(const std::string& typeName, T* currentObject) {
+    static const std::type_info& type = typeid(T);
+    this->type = &type;
+    this->typeName = typeName;
+    this->currentObject = this;
+    this->name = typeName + " " + std::to_string(id);
+  }
 
   template <typename T>
   void SetType(const std::string& typeName) {
     static const std::type_info& type = typeid(T);
     this->type = &type;
     this->typeName = typeName;
+    this->currentObject = currentObject;
     this->name = typeName + " " + std::to_string(id);
   }
 
   virtual const std::string& GetTypeName() const { return typeName; }
 
+  IEntity* GetInstance() { return currentObject; }
+
  private:
   int id;
   const std::type_info* type;
   std::string typeName;
+  IEntity* currentObject;
 
  protected:
   std::string name;
   Vector3 pos;
   Vector3 dir;
-  double speed;
+  Vector3 vel;
   double radius;
   IMotion* motion;
 };

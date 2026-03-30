@@ -69,6 +69,11 @@ function draw() {
 			entities[i].p[1] = height - entities[i].p[1];
 			entities[i].d[1] *= -1.0
 		}
+		let num = data["n"];
+		if (num < updateNum) {
+			//console.log(updateNum, num);
+			//return;
+		}
 		drawAll(entities);
 		updating = false;
 	});
@@ -81,6 +86,7 @@ function drawAll(entities) {
   
   fill(color.r, color.g, color.b, color.a)
   for (let i = 0; i < entities.length; i++) {
+	console.log(entities[i]);
 	 translate(entities[i].p[0], entities[i].p[1])
 	 let a = atan2(entities[i].d[1], entities[i].d[0]);
 	 rotate(a);
@@ -96,6 +102,17 @@ function mouseMoved() {
 
 function mouseClicked() {
 	api.sendCommand("mouseClicked", {x: mouseX, y: mouseY});
+	/*$.ajax({
+		type: "POST",
+		url: "/post/"+id,
+		//data: JSON.stringify({command: "mouseClicked", output: output}),
+		data: JSON.stringify({command: "mouseMoved", mouseX: mouseX, mouseY: mouseY, output: output}),
+		success: function(res) { console.log(res); },
+		//error: function(res) { console.log(res); },
+		dataType: "json"
+	  });*/
+
+//	api.sendPostCommand("image", {position: [1, 2, 3]}).then(function(data) {console.log(data);});
 }
 
 function keyPressed() {

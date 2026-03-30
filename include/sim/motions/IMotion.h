@@ -6,6 +6,7 @@
  */
 
 #include "sim/Vector3.h"
+#include <string>
 
 /**
  * @brief An interface for the motion strategy patterns.
@@ -22,6 +23,19 @@ class IMotion {
          * @param outPos The entity's position after this update
          */
         virtual void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) = 0;
+
+        /**
+         * @brief Enables polymorphic destructors
+         */
+        virtual ~IMotion() {};
+
+        /**
+         * @brief Gets the motion's speed, defined by the json.
+         * @return This motion's speed
+         */
+        double GetSpeed() const { return speed; }
+    protected:
+        double speed;
 };
 
 #endif

@@ -1,74 +1,43 @@
-/**
- * @file Robot.cpp
- *
- * @copyright 2026 3081 Staff, All rights reserved.
- */
-
-#define _USE_MATH_DEFINES
 #include "sim/entities/Robot.h"
 
 #include <cmath>
 
-Robot::Robot(Vector3 pos, Vector3 dir, double radius,
-  double arenaWidth, double arenaHeight, const json& motion) {
+#include "sim/SimulationModel.h"
+#include "sim/entities/Energy.h"
 
-  // Set the type and the type name of the entity. (Do this with all entities)
+Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
+             double capacity, const SimulationModel *sim)
+    : EntityBase(pos, dir, radius, motion), charge(capacity), capacity(capacity), sim(sim) {
   SetType<Robot>("Robot");
-
-  // Initialize motion variables
-  if (motion.contains("speed")) {
-    this->speed = motion["speed"];
-  }
-  this->motion = motion["type"];
-
-  // Initialize entity variables
-  this->pos = pos;
-  this->radius = radius;
-  vel = dir * speed;
-  this->dir = dir;
-
-  // Arena information is need for wall collisions.
-  this->arenaWidth = arenaWidth;
-  this->arenaHeight = arenaHeight;
-
-  // Entity is originally, not colliding with a wall
-  collisionMode = false;
-  collisionTime = 0.0;
 }
 
 void Robot::Update(double dt) {
-  // Simple motion
-  if (motion == "simple") {
-    collisionTime += dt;
+  Vector3 oldPos = pos;
 
-    // Euler Integration: Integrate position based on the velocity.
-    pos = pos + vel * dt;
+  if (charge > 0.0) {
+    EntityBase::Update(dt);
 
-    // Check to see if the robot collides with the wall
-    if (pos[0] > arenaWidth - radius || pos[1] > arenaHeight - radius ||
-        pos[0] < radius || pos[1] < radius) {
-      // Register a collision and the time since a collision
-      collisionMode = true;
-      collisionTime = 0.0;
-      
-      // Reverse direction and go backwards one time step (euler integration).
-      vel = vel * -1.0;
-      pos = pos + vel * dt;
+    double dx = pos[0] - oldPos[0];
+    double dy = pos[1] - oldPos[1];
+    double horizontalDist = std::sqrt(dx * dx + dy * dy);
+
+    charge -= 50.0 * ((horizontalDist + 0.01) * (dt / 50.0) * (radius / 50.0));
+  } else {
+    vel = Vector3(0, 0, 0);
+  }
+
+  if (sim != nullptr) {
+    for (IEntity* entity : sim->GetEntities()) {
+      Energy* energy = entity->AsType<Energy>();
+      if (energy != nullptr) {
+        charge += energy->GetRechargeAtPosition(pos, dt);
+      }
     }
+  }
 
-    // If it has been two seconds after a collision, rotate 45 degrees.
-    if (collisionMode && collisionTime > 2.0) {
-      collisionMode = false;
-      double angle = M_PI / 4.0;
-      double vx = vel[0] * std::cos(angle) - vel[1] * std::sin(angle);
-      double vy = vel[0] * std::sin(angle) + vel[1] * std::cos(angle);
-      vel[0] = vx;
-      vel[1] = vy;
-      vel = vel.Normalized() * speed;
-    }
-
-    // Calculate normalized direction and speed based on the velocity
-    dir = vel.Normalized();
-    speed = vel.Length();
+  if (charge > capacity) {
+    charge = capacity;
+  } else if (charge < 0.0) {
+    charge = 0.0;
   }
 }

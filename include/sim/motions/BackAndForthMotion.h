@@ -20,7 +20,9 @@ class BackAndForthMotion : public IMotion {
          * @param speed the speed to move between the two points.
          */
         BackAndForthMotion(Vector3 p1, Vector3 p2, double speed)
-            : p1(p1), p2(p2), speed(speed) {}
+            : p1(p1), p2(p2) {
+                this->speed = speed;
+            }
 
         /**
          * @brief Updates an entity's motion based on this strategy.
@@ -36,7 +38,6 @@ class BackAndForthMotion : public IMotion {
     private:
         Vector3 p1;
         Vector3 p2;
-        double speed;
         bool toP2 = true;
 };
 

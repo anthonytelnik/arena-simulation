@@ -22,6 +22,12 @@ public:
      */
     void SetDirection(const Vector3& direction);
 
+
+    /**
+     * @brief Change position of the heading.
+     */
+    void SetPosition(const Vector3 position);
+
     /**
      * @brief Update the pose of an entity foodd on its current position and how
      * many seconds have elapsed since the last update.

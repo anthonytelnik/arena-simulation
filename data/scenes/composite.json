@@ -1,0 +1,32 @@
+{
+    "map" : "/assets/maps/dunes.png",
+    "width" : 800,
+    "height" : 600,
+    "entities" : [
+        {
+            "type": "bv",
+            "image": "/assets/sprites/energy.png",
+            "motion": {"type": "composite",
+                "children" : [
+                    {"type": "braitenberg_behavior", "behavior": "fear", "target": "water", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "aggression", "target": "energy", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "explore", "target": "light", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "love", "target": "robot", "speed" : 100.0, "maxSpeed" : 50.0},
+                    {"type": "braitenberg_behavior", "behavior": "fear", "target": "predator", "speed" : 100.0, "maxSpeed" : 50.0}
+                ]
+            },
+            "position" : [100.0, 400.0, 0], 
+            "direction" : [1.0, 0.0, 0],
+            "radius" : 30.0
+        },
+        {
+            "type" : "light", 
+            "image" : "/assets/sprites/light.png",
+            "motion": {"type": "default"},
+            "position" : [400.0, 300.0, 0], 
+            "direction" : [1.0, 0.0, 0], 
+            "speed": 0.0, 
+            "radius" : 50.0
+        }
+    ]
+}

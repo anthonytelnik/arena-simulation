@@ -26,8 +26,7 @@ void KeyboardMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel
 
     int dy = linInput;
     int dx = horizontalInput;
-    dir[0] = dx;
-    dir[1] = dy;
+    Vector3 dir = Vector3(dx, dy, 0);
     if (dy != 0 || dx != 0)
         dir = dir.Normalized();
 

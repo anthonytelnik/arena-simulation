@@ -13,14 +13,16 @@
 class AroundMotion : public IMotion {
     public:
         /**
-         * @brief Constructor for the aroudn motion.
+         * @brief Constructor for the around motion.
          * 
          * @param center The point to rotate around.
          * @param radius The radius of the circle to follow about the center.
          * @param speed The speed at which to travel the circle.
          */
         AroundMotion(Vector3 center, double radius, double speed)
-            : center(center), radius(radius), speed(speed) {}
+            : center(center), radius(radius) {
+                this->speed = speed;
+            }
 
         /**
          * @brief Updates an entity's motion based on this strategy.
@@ -36,7 +38,6 @@ class AroundMotion : public IMotion {
     private:
         Vector3 center;
         double radius;
-        double speed;
         double angle = 0.0;
 };
 

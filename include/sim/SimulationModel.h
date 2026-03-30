@@ -9,17 +9,19 @@
 
 #include "core/ISimulationModel.h"
 
+#include "sim/motions/IMotion.h"
+
 class SimulationModel : public ISimulationModel {
  public:
   /**
    * @brief Simulation model constructor.
    */
-  SimulationModel();
+  SimulationModel() {};
 
   /**
    * @brief Virtual destructor is needed for dynamic memory management in inherited classes.
    */
-  virtual ~SimulationModel();
+  virtual ~SimulationModel() {};
 
   /**
    * @brief Creates a scene for a simulation (e.g. sets boundaries and initial entities).
@@ -35,10 +37,17 @@ class SimulationModel : public ISimulationModel {
   virtual void Update(double dt);
 
   /**
+   * @brief Helper function to recursively create IMotions from a json.
+   * @param motionjson Data structure for a potentially nested motion.
+   */
+  virtual IMotion* CreateMotion(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const;
+
+  /**
    * @brief Creates an entity based on json data structure.
    * @param data Data structure for an entity.
    */
   virtual IEntity* CreateEntity(const json& data) const;
+
 
   /**
    * @brief Adds an entity to the simulation model.
