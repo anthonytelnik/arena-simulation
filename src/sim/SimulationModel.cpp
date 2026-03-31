@@ -76,15 +76,14 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
       return new BackAndForthMotion(p1, p2, extractSpeed(motionjson));
     }
   } else if (type == "braitenberg_behavior") {
-    if (motionjson.contains("behavior") && motionjson.contains("target") &&
-        motionjson.contains("maxSpeed")) {
+    if (motionjson.contains("behavior") && motionjson.contains("target")) {
       return new BraitenbergMotion(
           radius,
           width,
           height,
           motionjson["behavior"],
           motionjson["target"],
-          motionjson["maxSpeed"],
+          motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>() : extractSpeed(motionjson),
           extractSpeed(motionjson),
           this);
     }

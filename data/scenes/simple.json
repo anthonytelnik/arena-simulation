@@ -4,14 +4,22 @@
     "height" : 800,
     "entities" : [
         {
-            "type" : "robot", 
-            "image" : "/assets/robot_pack/robot_green.png",
-            "motion": {"type": "simple", "speed": 100.0},
-            "position" : [200.0, 500.0, 0], 
-            "direction" : [0.0, -1.0, 0], 
-            "speed": 100.0, 
+            "type" : "bv", 
+            "image" : "/assets/robot_pack/robot_3Dyellow.png",
+            "motion": {"type": "braitenberg_behavior", "behavior": "aggression", "target": "light", "speed" : 100.0},
+            "position" : [500.0, 350.0, 0], 
+            "direction" : [-1.0, 0.0, 0],
             "radius" : 30.0,
             "capacity": 50.0
+        },
+        {
+            "type" : "light", 
+            "image" : "/assets/sprites/light.png",
+            "motion": {"type": "default"},
+            "position" : [400.0, 300.0, 0], 
+            "direction" : [1.0, 0.0, 0], 
+            "speed": 0.0, 
+            "radius" : 50.0
         }
     ]
 }

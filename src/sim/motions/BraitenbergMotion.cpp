@@ -110,8 +110,4 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &out
 
     differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
     differentialDrive.Update(dt, vel, pos, outVel, outPos);
-    // if (outVel.Length() > 0.0) {
-    //     // dir = outVel.Normalized();
-    //     // differentialDrive.SetDirection(dir);
-    // }
 }
