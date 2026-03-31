@@ -65,7 +65,9 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
     if (motionjson.contains("center") && motionjson.contains("radius")) {
       json centerJson = motionjson["center"];
       Vector3 center = Vector3(centerJson[0], centerJson[1], centerJson[2]);
-      return new AroundMotion(center, motionjson["radius"], extractSpeed(motionjson));
+      Vector3 diff = center - pos;
+      double angle = diff.GetDirectionRadians();
+      return new AroundMotion(center, motionjson["radius"], angle, extractSpeed(motionjson));
     }
   } else if (type == "back_and_forth") {
     if (motionjson.contains("points")) {
