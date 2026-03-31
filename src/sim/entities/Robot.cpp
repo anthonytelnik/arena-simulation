@@ -12,20 +12,6 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
 }
 
 void Robot::Update(double dt) {
-  Vector3 oldPos = pos;
-
-  if (charge > 0.0) {
-    EntityBase::Update(dt);
-
-    double dx = pos[0] - oldPos[0];
-    double dy = pos[1] - oldPos[1];
-    double horizontalDist = std::sqrt(dx * dx + dy * dy);
-
-    charge -= 50.0 * ((horizontalDist + 0.01) * (dt / 50.0) * (radius / 50.0));
-  } else {
-    vel = Vector3(0, 0, 0);
-  }
-
   if (sim != nullptr) {
     for (IEntity* entity : sim->GetEntities()) {
       Energy* energy = entity->AsType<Energy>();
@@ -37,7 +23,21 @@ void Robot::Update(double dt) {
 
   if (charge > capacity) {
     charge = capacity;
-  } else if (charge < 0.0) {
+  }
+
+  if (charge > 0.0) {
+    Vector3 oldPos = pos;
+    EntityBase::Update(dt);
+
+    double dx = pos[0] - oldPos[0];
+    double dy = pos[1] - oldPos[1];
+    double horizontalDist = std::sqrt(dx * dx + dy * dy);
+    charge -= ((horizontalDist * 50.0) + 0.01) * (dt / 50.0) * (radius / 50.0);
+    if (charge < 0.0) {
+      charge = 0.0;
+    }
+  }
+  else {
     charge = 0.0;
   }
 }
