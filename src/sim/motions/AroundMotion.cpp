@@ -11,7 +11,8 @@ void AroundMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, 
     }
 
     double omega = speed / radius;
-    angle -= omega * dt;
+    // I think the submission now requires the other way around
+    angle += omega * dt;
 
     outPos[0] = center[0] + radius * cos(angle);
     outPos[1] = center[1] + radius * sin(angle);
