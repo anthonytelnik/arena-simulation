@@ -30,6 +30,7 @@ class Robot : public EntityBase {
 
   double GetCharge() const { return charge; }
   double GetCapacity() const { return capacity; }
+  void SetCharge(double value) { charge = value; }
 
  protected:
   double charge;

@@ -33,6 +33,8 @@ class CompositeMotion: public IMotion {
          * @param outPos The entity's position after this update
          */
         void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos);
+
+        std::vector<IMotion*> GetMotions() { return motions; }
     protected:
         const std::vector<IMotion*> motions;
         int currentIndex = 0;

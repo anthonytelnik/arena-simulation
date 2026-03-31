@@ -178,3 +178,7 @@ void SimulationModel::HandleEvent(const std::string& event, const json& data) {
     input_map[data["key"]] = true;
   }
 }
+
+void SimulationModel::RemoveEntity(IEntity* entity) {
+  entities.erase(std::find(entities.begin(), entities.end(), entity));
+}

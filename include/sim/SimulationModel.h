@@ -55,6 +55,12 @@ class SimulationModel : public ISimulationModel {
    */
   virtual void AddEntity(IEntity* entity);
 
+    /**
+   * @brief Removes an entity from the simulation model.
+   * @param entity An entity object.
+   */
+  virtual void RemoveEntity(IEntity* entity);
+
   /**
    * @brief Handles input events (e.g. keyboard or mouse input).  Events can also be generic external input.
    * @param event The event name.
