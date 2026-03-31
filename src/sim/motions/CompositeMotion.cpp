@@ -4,7 +4,6 @@
 #include <iostream>
 
 void CompositeMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) {
-
     Vector3 tempOutVel = vel;
     Vector3 tempOutPos = pos;
 
@@ -13,7 +12,7 @@ void CompositeMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVe
         vel = tempOutVel;
         pos = tempOutPos;
     }
-    
+
     outVel = tempOutVel;
     outPos = tempOutPos;
 }

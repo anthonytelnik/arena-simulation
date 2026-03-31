@@ -89,13 +89,13 @@ class Sensor {
 
             // Return sensor reading
             if (!closestEntity) {
-                return 0.0001;
+                return 0.0000000001;
             }
 
             // This is the formula from the spec, I think it would work better
             // if a sensor pointed more directly at the entity reads a higher
             // value, but that's okay
-            double reading = std::max(1800.0 / std::pow(1.08, closestDistance), 0.0001);
+            double reading = std::max(1800.0 / std::pow(1.08, closestDistance), 0.0000000001);
 
             // TODO test if this works with both energy and light or just light
             if (static_cast<IEntity*>(closestEntity)->IsType<Light>()) {
