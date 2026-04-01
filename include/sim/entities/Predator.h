@@ -49,7 +49,7 @@ class Predator : public Robot {
    * @brief Take the remaining energy from a target Robot entity.
    * @param prey A pointer to a Robot entity.
    */
-  void StealEnergy(Robot* prey);
+  void StealEnergy(Robot* prey, double dt);
 
   /**
    * @brief Reveal the predator's actual type by setting its type to Predator.

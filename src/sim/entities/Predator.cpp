@@ -43,27 +43,31 @@ void Predator::Update(double dt) {
         // If they intersect, steal the other robot's energy
         // If the Predator is aggressive, destroy the other Robot.
         if (dist < radius + robot->GetRadius()) {
-          StealEnergy(robot);
-          if (isAggressive_) {
-            robot->SetDestroyed(true);
-          }
+          StealEnergy(robot, dt);
+          // if (isAggressive_) {
+          //   robot->SetDestroyed(true);
+          // }
         }
       }
     }
   }
 }
 
-void Predator::StealEnergy(Robot* prey) {
+void Predator::StealEnergy(Robot* prey, double dt) {
   double preyCharge = prey->GetCharge();
-  if (preyCharge < 0.001) {
+  if (preyCharge < 0.0) {
     return;
   }
-  std::cout << "Energy stolen by Predator " << GetId() << std::endl;
-  std::cout << "Old Energy: " << charge << ", ";
-  charge = std::min(charge + preyCharge, capacity);
-  std::cout << "Current Energy: " << charge << std::endl << std::endl;
+
+  double chargeChange = std::min(dt * 100.0 / 5.0, preyCharge);
+  charge += chargeChange;
+  prey->SetCharge(preyCharge - chargeChange);
+  std::cout << "Energy drained by Predator " << GetId() << ": " << chargeChange << std::endl;
+  // std::cout << "Old Energy: " << charge << ", ";
+  // charge = std::min(charge + preyCharge, capacity);
+  // std::cout << "Current Energy: " << charge << std::endl << std::endl;
   
-  prey->SetCharge(0.0);
+  // prey->SetCharge(5.0);
 }
 
 bool Predator::HasAggressionMotion(IMotion* motion) const {
