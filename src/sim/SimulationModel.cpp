@@ -15,12 +15,14 @@
 #include "sim/motions/BackAndForthMotion.h"
 #include "sim/motions/BounceMotion.h"
 #include "sim/motions/BraitenbergMotion.h"
+#include "sim/motions/ChargeLevelMotion.h"
 #include "sim/motions/CompositeMotion.h"
 #include "sim/motions/DefaultMotion.h"
 #include "sim/motions/DifferentialDriveMotion.h"
 #include "sim/motions/IMotion.h"
 #include "sim/motions/InverseWeightedMotion.h"
 #include "sim/motions/KeyboardMotion.h"
+#include "sim/motions/PercentMotion.h"
 
 json SimulationModel::CreateScene(const json& data) {
   json returnVal = data;
@@ -109,7 +111,8 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
     }
   } else if (type == "bounce" || type == "simple") {
     return new BounceMotion(radius, width, height, extractSpeed(motionjson));
-  } else if (type == "composite" || type == "inverse-weighted") {
+  } else if (type == "composite" || type == "inverse-weighted" ||
+             type == "percent" || type == "charge-level") {
     std::vector<IMotion*> motions;
     if (motionjson.contains("children")) {
       for (const json& child : motionjson["children"]) {
@@ -121,6 +124,22 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
       return new CompositeMotion(motions);
     } else if (type == "inverse-weighted") {
       return new InverseWeightedMotion(motions);
+    } else if (type == "percent") {
+      std::vector<double> percentages;
+      if (motionjson.contains("percentages")) {
+        for (const json& percentage : motionjson["percentages"]) {
+          percentages.push_back(percentage);
+        }
+      }
+      return new PercentMotion(motions, percentages);
+    } else if (type == "charge-level") {
+      std::vector<double> thresholds;
+      if (motionjson.contains("thresholds")) {
+        for (const json& threshold : motionjson["thresholds"]) {
+          thresholds.push_back(threshold);
+        }
+      }
+      return new ChargeLevelMotion(motions, thresholds, this);
     }
   } else if (type == "default") {
     return new DefaultMotion();

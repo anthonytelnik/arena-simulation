@@ -1,0 +1,36 @@
+#ifndef CHARGE_LEVEL_MOTION_H_
+#define CHARGE_LEVEL_MOTION_H_
+
+/**
+ * @file ChargeLevelMotion.h
+ */
+
+#include <vector>
+
+#include "sim/SimulationModel.h"
+#include "sim/motions/WeightedMotion.h"
+
+/**
+ * @brief Weighted motion based on the robot's charge level.
+ */
+class ChargeLevelMotion : public WeightedMotion {
+ public:
+  ChargeLevelMotion(
+    const std::vector<IMotion*>& motions,
+    const std::vector<double>& thresholds,
+    const SimulationModel* sim
+  );
+
+  ~ChargeLevelMotion() override = default;
+
+ protected:
+  std::vector<double> GetWeights(Vector3 pos) const override;
+
+ private:
+  double GetChargeRatio(Vector3 pos) const;
+
+  std::vector<double> thresholds;
+  const SimulationModel* sim;
+};
+
+#endif
