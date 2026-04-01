@@ -1,17 +1,23 @@
 #include "sim/entities/Predator.h"
 
 void Predator::Update(double dt) {
-  if (sim != nullptr) {
+    // Use Robot's Recharge method
+    Recharge(dt);
 
+    if (charge > 0.0) {
+        Vector3 oldPos = pos;
+        EntityBase::Update(dt);
+
+        // Use Robot's Drain method
+        Drain(dt, oldPos);
+    } else {
+        charge = 0.0;
+    }
+
+  if (sim != nullptr) {
     // Check all entities in the simulation.
     // Check if Predator can Recharge from an Energy entity.
     for (IEntity* entity : sim->GetEntities()) {
-      Energy* energy = entity->AsType<Energy>();
-      if (energy != nullptr) {
-        charge += energy->GetRechargeAtPosition(pos, dt);
-        continue;
-      }
-
       // Predators can interact with other Robots
       Robot* robot = dynamic_cast<Robot*>(entity);
       if (robot != nullptr && robot == this) {
@@ -37,26 +43,6 @@ void Predator::Update(double dt) {
         }
       }
     }
-  }
-
-  if (charge > capacity) {
-    charge = capacity;
-  }
-
-  if (charge > 0.0) {
-  Vector3 oldPos = pos;
-  EntityBase::Update(dt);
-
-  double dx = pos[0] - oldPos[0];
-  double dy = pos[1] - oldPos[1];
-  double horizontalDist = std::sqrt(dx * dx + dy * dy);
-  charge -= ((horizontalDist * 50.0) + 0.01) * (dt / 50.0) * (radius / 50.0);
-  if (charge < 0.0) {
-    charge = 0.0;
-  }
-  }
-  else {
-    charge = 0.0;
   }
 }
 

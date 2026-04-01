@@ -35,6 +35,10 @@ class Robot : public EntityBase {
   
   void SetCharge(double value) { charge = value; }
 
+  void Drain(double dt, const Vector3& oldPos);
+
+  void Recharge(double dt);
+
   /**
    * @brief Returns if a Robot entity has been destroyed by a Predator entity.
    */
