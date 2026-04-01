@@ -27,9 +27,7 @@ void Robot::Update(double dt) {
     }
   }
 
-  if (charge > capacity) {
-    charge = capacity;
-  } else if (charge < 0.0) {
+  if (charge < 0.0) {
     charge = 0.0;
   }
 
