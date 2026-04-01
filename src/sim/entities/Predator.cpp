@@ -1,5 +1,12 @@
 #include "sim/entities/Predator.h"
 
+Predator::Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion, 
+                   double capacity, const SimulationModel* sim)
+    : Robot(pos, dir, radius, motion, capacity, sim) {  
+    isAggressive_ = HasAggressionMotion(motion); 
+    SetType<Predator>("predator");
+  }
+
 void Predator::Update(double dt) {
     // Use Robot's Recharge method
     Recharge(dt);

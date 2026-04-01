@@ -25,10 +25,8 @@ class Predator : public Robot {
    * @param motion Motion behavior of the predator.
    * @param sim Reference to the simulation model for accessing other entities.
    */
-  Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion, double capacity,
-          const SimulationModel* sim)
-    : Robot(pos, dir, radius, motion, capacity, sim) { 
-    isAggressive_ = HasAggressionMotion(motion); }
+  Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion, 
+           double capacity, const SimulationModel* sim);
   ~Predator() = default;
 
   /**
