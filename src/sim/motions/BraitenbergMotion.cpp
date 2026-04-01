@@ -47,6 +47,9 @@ double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) c
     if (targetType == "energy") {
         return sensor.GetReading<Energy>(pos, dir, radius);
     }
+    if (targetType == "water") {
+        return sensor.GetReading<Water>(pos, dir, radius);
+    }
     if (targetType == "robot") {
         return sensor.GetReading<Robot>(pos, dir, radius);
     }

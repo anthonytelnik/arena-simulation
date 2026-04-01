@@ -4,6 +4,7 @@
 
 #include "sim/SimulationModel.h"
 #include "sim/entities/Energy.h"
+#include "sim/entities/Water.h"
 
 Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
              double capacity, const SimulationModel *sim)
@@ -18,11 +19,18 @@ void Robot::Update(double dt) {
       if (energy != nullptr) {
         charge += energy->GetRechargeAtPosition(pos, dt);
       }
+
+      Water* water = entity->AsType<Water>();
+      if (water != nullptr) {
+        charge -= water->GetDrainAtPosition(pos, charge, dt);
+      }
     }
   }
 
   if (charge > capacity) {
     charge = capacity;
+  } else if (charge < 0.0) {
+    charge = 0.0;
   }
 
   if (charge > 0.0) {

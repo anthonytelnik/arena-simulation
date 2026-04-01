@@ -8,6 +8,7 @@
 #include "sim/entities/Energy.h"
 #include "sim/entities/Light.h"
 #include "sim/entities/Robot.h"
+#include "sim/entities/Water.h"
 
 #include "sim/motions/AroundMotion.h"
 #include "sim/motions/BackAndForthMotion.h"
@@ -165,6 +166,8 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     return new Light(pos, dir, radius, motion);
   } else if (type == "energy") {
     return new Energy(pos, dir, radius, motion);
+  } else if (type == "water") {
+    return new Water(pos, dir, radius, motion);
   }
 
   return nullptr;

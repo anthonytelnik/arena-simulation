@@ -12,6 +12,7 @@
 #include "sim/entities/Light.h"
 #include "sim/entities/Robot.h"
 #include "sim/entities/Sensor.h"
+#include "sim/entities/Water.h"
 #include "sim/motions/DifferentialDriveMotion.h"
 
 /**
