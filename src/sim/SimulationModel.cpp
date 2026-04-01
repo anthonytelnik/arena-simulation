@@ -8,6 +8,7 @@
 #include "sim/entities/Energy.h"
 #include "sim/entities/Light.h"
 #include "sim/entities/Robot.h"
+#include "sim/entities/Predator.h"
 
 #include "sim/motions/AroundMotion.h"
 #include "sim/motions/BackAndForthMotion.h"
@@ -42,6 +43,20 @@ json SimulationModel::CreateScene(const json& data) {
 void SimulationModel::Update(double dt) {
   for (int i = 0; i < GetEntities().size(); i++) {
     IEntity* entity = GetEntities()[i];
+    
+    // If the entity is a robot and has been destroyed, remove it.
+    const std::type_info& entityType = entity->GetType();
+    if (entityType == typeid(Robot) || entityType == typeid(Braitenberg) || entityType == typeid(Predator)) {
+      Robot* robot = dynamic_cast<Robot*>(GetEntities()[i]);
+      if (robot != nullptr) {
+        if (robot->IsDestroyed()) {
+          entities.erase(entities.begin() + i);
+          delete entity;
+          i--;
+          continue;
+        }
+      }
+    }
     entity->Update(dt);
   }
 }
@@ -164,6 +179,28 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     return new Light(pos, dir, radius, motion);
   } else if (type == "energy") {
     return new Energy(pos, dir, radius, motion);
+  } else if (type == "predator") {
+    Predator* pred = new Predator(pos, dir, radius, motion, data.value("capacity", 100.00), this);
+    if (data.contains("disguise")) {
+      std::string disguiseType = data["disguise"]["type"];
+      if (disguiseType == "light") {
+        pred->Disguise<Light>();
+        std::cout << "Disguised as Light" << std::endl;
+      }
+      else if (disguiseType == "bv")  {
+        pred->Disguise<Braitenberg>();
+        std::cout << "Disguised as BV" << std::endl;
+      }
+      else if (disguiseType == "robot") {
+        pred->Disguise<Robot>();
+        std::cout << "Disguised as Robot" << std::endl;
+      }
+      else if (disguiseType == "energy") {
+        pred->Disguise<Energy>();
+        std::cout << "Disguised as Energy" << std::endl;
+      }
+    }
+    return pred;
   }
 
   return nullptr;

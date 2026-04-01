@@ -6,6 +6,8 @@
 #include "sim/SimulationModel.h"
 #include "sim/motions/BraitenbergMotion.h"
 #include "sim/motions/CompositeMotion.h"
+#include "sim/motions/InverseWeightedMotion.h"
+// #include "sim/motions/SwitchWeightedMotion.h"
 #include "sim/motions/IMotion.h"
 
 /**
@@ -23,9 +25,10 @@ class Predator : public Robot {
    * @param motion Motion behavior of the predator.
    * @param sim Reference to the simulation model for accessing other entities.
    */
-  Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
-           SimulationModel* sim)
-      : Robot(pos, dir, radius, motion), sim(sim) {}
+  Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion, double capacity,
+          const SimulationModel* sim)
+    : Robot(pos, dir, radius, motion, capacity, sim) { 
+    isAggressive_ = HasAggressionMotion(motion); }
   ~Predator() = default;
 
   /**
@@ -38,8 +41,16 @@ class Predator : public Robot {
     SetType<T>(typeid(T).name());
   }
 
-  void Attack();
+  /**
+   * @brief Update a robot over time and handle interactions with other Robots.
+   * @param dt A time delta since the last call to Update.
+   */
+  void Update(double dt) override;
 
+  /**
+   * @brief Take the remaining energy from a target Robot entity.
+   * @param prey A pointer to a Robot entity.
+   */
   void StealEnergy(Robot* prey);
 
   /**
@@ -47,10 +58,13 @@ class Predator : public Robot {
    */
   void RevealPredator() { SetType<Predator>("predator"); }
 
+  /**
+   * @brief Return if the predator has an aggression motion.
+   */
   bool HasAggressionMotion(IMotion* motion) const;
 
  private:
-  SimulationModel* sim;
+  bool isAggressive_;
 };
 
 #endif

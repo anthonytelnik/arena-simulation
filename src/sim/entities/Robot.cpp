@@ -4,6 +4,7 @@
 
 #include "sim/SimulationModel.h"
 #include "sim/entities/Energy.h"
+#include "sim/entities/Predator.h"
 
 Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
              double capacity, const SimulationModel *sim)
@@ -29,7 +30,9 @@ void Robot::Update(double dt) {
   if (sim != nullptr) {
     for (IEntity* entity : sim->GetEntities()) {
       Energy* energy = entity->AsType<Energy>();
-      if (energy != nullptr) {
+      
+      // Only add energy if it's not a Predator disguised as an Energy.
+      if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
         charge += energy->GetRechargeAtPosition(pos, dt);
       }
     }
