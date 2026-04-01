@@ -38,9 +38,9 @@ class Sensor {
          * @brief Gets the sensor reading of a specific entity type T. 
          * Returns a double greater than 0.
          * 
-         * @param hostPosition The position vector of the Braitenberg vehicle.
-         * @param hostDirection The direction vector of the Braitenberg vehicle.
-         * @param hostRadius The radius of the Braitenberg vehicle.
+         * @param hostPosition The position vector of the BraitenbergVehicle vehicle.
+         * @param hostDirection The direction vector of the BraitenbergVehicle vehicle.
+         * @param hostRadius The radius of the BraitenbergVehicle vehicle.
          * @return A double greater than 0
          */
         template<typename T>

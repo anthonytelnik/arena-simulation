@@ -1,9 +1,11 @@
 #include "sim/entities/Robot.h"
 
 #include <cmath>
+#include <iostream>
 
 #include "sim/SimulationModel.h"
 #include "sim/entities/Energy.h"
+#include "sim/entities/Predator.h"
 #include "sim/entities/Water.h"
 
 Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
@@ -13,11 +15,25 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
 }
 
 void Robot::Update(double dt) {
+  Recharge(dt);
+
+  if (charge > 0.0) {
+      Vector3 oldPos = pos;
+      EntityBase::Update(dt);
+      Drain(dt, oldPos);
+  } else {
+      charge = 0.0;
+  }
+}
+
+void Robot::Drain(double dt, const Vector3& oldPos) {
   if (sim != nullptr) {
     for (IEntity* entity : sim->GetEntities()) {
       Energy* energy = entity->AsType<Energy>();
-      if (energy != nullptr) {
-        charge += energy->GetRechargeAtPosition(pos, dt);
+
+      // Only recharge from true energy sources
+      if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
+          charge += energy->GetRechargeAtPosition(pos, dt);
       }
 
       Water* water = entity->AsType<Water>();
@@ -32,18 +48,27 @@ void Robot::Update(double dt) {
   }
 
   if (charge > 0.0) {
-    Vector3 oldPos = pos;
-    EntityBase::Update(dt);
-
     double dx = pos[0] - oldPos[0];
     double dy = pos[1] - oldPos[1];
     double horizontalDist = std::sqrt(dx * dx + dy * dy);
+
     charge -= ((horizontalDist * 50.0) + 0.01) * (dt / 50.0) * (radius / 50.0);
+
     if (charge < 0.0) {
-      charge = 0.0;
+        charge = 0.0;
     }
   }
-  else {
-    charge = 0.0;
+}
+
+void Robot::Recharge(double dt) {
+  if (sim == nullptr) return;
+
+  for (IEntity* entity : sim->GetEntities()) {
+      Energy* energy = entity->AsType<Energy>();
+
+      // Only recharge from true energy sources
+      if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
+          charge += energy->GetRechargeAtPosition(pos, dt);
+      }
   }
 }
