@@ -143,7 +143,7 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
         height,
         type,
         motionjson.contains("target") ? motionjson["target"] : "light",
-        extractSpeed(motionjson),
+        motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>() : extractSpeed(motionjson),
         extractSpeed(motionjson),
         this);
   }
