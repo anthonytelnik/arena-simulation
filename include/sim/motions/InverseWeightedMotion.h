@@ -5,17 +5,35 @@
  * @file InverseWeightedMotion.h
  */
 
+#include <string>
 #include <vector>
 
-#include "sim/motions/CompositeMotion.h"
+#include "sim/SimulationModel.h"
+#include "sim/motions/WeightedMotion.h"
 
 /**
- * @brief TODO it's in progress
+ * @brief Weighted motion that uses inverse distance to nearby entity types.
  */
-class InverseWeightedMotion: public CompositeMotion {
-    public:
-        InverseWeightedMotion(std::vector<IMotion*> motions): CompositeMotion(motions) {}
-        ~InverseWeightedMotion() = default;
+class InverseWeightedMotion : public WeightedMotion {
+ public:
+  InverseWeightedMotion(
+    const std::vector<IMotion*>& motions,
+    const std::vector<std::string>& entityTypes,
+    double searchRadius,
+    const SimulationModel* sim
+  );
+
+  ~InverseWeightedMotion() override = default;
+
+ protected:
+  std::vector<double> GetWeights(Vector3 pos) const override;
+
+ private:
+  double GetClosestDistance(Vector3 pos, const std::string& entityType) const;
+
+  std::vector<std::string> entityTypes;
+  double searchRadius;
+  const SimulationModel* sim;
 };
 
 #endif

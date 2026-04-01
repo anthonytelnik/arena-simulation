@@ -123,7 +123,17 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
     if (type == "composite") {
       return new CompositeMotion(motions);
     } else if (type == "inverse-weighted") {
-      return new InverseWeightedMotion(motions);
+      std::vector<std::string> entityTypes;
+      if (motionjson.contains("entity-type")) {
+        for (const json& entityType : motionjson["entity-type"]) {
+          entityTypes.push_back(entityType);
+        }
+      }
+      return new InverseWeightedMotion(
+          motions,
+          entityTypes,
+          motionjson.value("search-radius", 0.0),
+          this);
     } else if (type == "percent") {
       std::vector<double> percentages;
       if (motionjson.contains("percentages")) {
