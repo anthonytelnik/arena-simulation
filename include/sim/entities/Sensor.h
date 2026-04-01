@@ -58,13 +58,13 @@ class Sensor {
             Vector3 dPos = Vector3(dX, dY, 0);
             Vector3 pos = hostPosition + dPos;
 
-            // Find the closest T entity
+            // Find the closest correctly-typed entity
             double closestDistance = -1;
             IEntity *closestEntity = nullptr;
             for (IEntity *entity : simulationModel->GetEntities()) {
                 if (entity->IsType<T>() ||
                     (typeid(T) == typeid(Light) && entity->IsType<Energy>()) ||
-                    (typeid(T) == typeid(Robot) && entity->GetName() == "bv") ) {
+                    (typeid(T) == typeid(Robot) && (entity->GetName() == "bv" || entity->GetName() == "braitenberg")) ) {
 
                     const double *entityPos = entity->GetPosition();
                     Vector3 entityPosVec = Vector3(entityPos[0], entityPos[1], entityPos[2]);
@@ -73,7 +73,7 @@ class Sensor {
                     // If we are specifically looking for energy
                     if (typeid(T) == typeid(Energy)) {
                         Energy *energy = entity->AsType<Energy>();
-                        if (energy && distance < energy->GetRadius() * 5) {
+                        if (energy && distance > energy->GetRadius() * 5) {
                             continue;
                         }
                     }
