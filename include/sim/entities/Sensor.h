@@ -11,6 +11,7 @@
 #include "sim/SimulationModel.h"
 #include "sim/Vector3.h"
 #include "sim/entities/Light.h"
+#include "sim/entities/Energy.h"
 
 #include <cmath>
 
@@ -66,11 +67,12 @@ class Sensor {
                     double distance = (tEntity->GetPositionVec() - pos).Length();
 
                     // Check that it's not disguised
-                    // if (typeid(T) == typeid(Energy)) {
-                    //     if (distance < tEntity->getRadius() * 5) {
-                    //         continue;
-                    //     }
-                    // } else if (typeid(T) == typeid(Predator)) {
+                    if (typeid(T) == typeid(Energy)) {
+                        if (distance < tEntity->GetRadius() * 5) {
+                            continue;
+                        }
+                    } 
+                    // else if (typeid(T) == typeid(Predator)) {
                     //     // TODO this will change depending on how we implement motion
                     //     // if (tEntity->GetMotion()->GetType() != "aggressive") {
                     //     //     continue;
@@ -97,7 +99,7 @@ class Sensor {
 
             // TODO test if this works with both energy and light or just light
             if (static_cast<IEntity*>(closestEntity)->IsType<Light>()) {
-                // reading *= closestEntity->GetIntensity();
+                reading *= static_cast<IEntity*>(closestEntity)->AsType<Light>()->GetIntensity();
             }
 
             return reading;
