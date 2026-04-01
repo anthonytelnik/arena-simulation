@@ -10,7 +10,7 @@
 #include "sim/motions/CompositeMotion.h"
 
 /**
- * @brief TODO what is this??
+ * @brief TODO it's in progress
  */
 class InverseWeightedMotion: public CompositeMotion {
     public:
