@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "sim/Vector3.h"
-#include "sim/entities/Braitenberg.h"
+#include "sim/entities/BraitenbergVehicle.h"
 #include "sim/entities/Energy.h"
 #include "sim/entities/Light.h"
 #include "sim/entities/Robot.h"
@@ -46,7 +46,7 @@ void SimulationModel::Update(double dt) {
     
     // If the entity is a robot and has been destroyed, remove it.
     const std::type_info& entityType = entity->GetType();
-    if (entityType == typeid(Robot) || entityType == typeid(Braitenberg) || entityType == typeid(Predator)) {
+    if (entityType == typeid(Robot) || entityType == typeid(BraitenbergVehicle) || entityType == typeid(Predator)) {
       Robot* robot = dynamic_cast<Robot*>(GetEntities()[i]);
       if (robot != nullptr) {
         if (robot->IsDestroyed()) {
@@ -174,7 +174,7 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   if (type == "robot") {
     return new Robot(pos, dir, radius, motion, data.value("capacity", 100.0), this);
   } else if (type == "bv") {
-    return new Braitenberg(pos, dir, radius, motion, this, data.value("capacity", 100.0));
+    return new BraitenbergVehicle(pos, dir, radius, motion, this, data.value("capacity", 100.0));
   } else if (type == "light") {
     return new Light(pos, dir, radius, motion);
   } else if (type == "energy") {
@@ -188,7 +188,7 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
         std::cout << "Disguised as Light" << std::endl;
       }
       else if (disguiseType == "bv")  {
-        pred->Disguise<Braitenberg>();
+        pred->Disguise<BraitenbergVehicle>();
         std::cout << "Disguised as BV" << std::endl;
       }
       else if (disguiseType == "robot") {

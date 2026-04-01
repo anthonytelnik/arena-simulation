@@ -67,7 +67,7 @@ void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos, Vector3 dir) {
         leftVelocity = std::min(GetReading(rightSensor, pos, dir), maxSpeed);
         rightVelocity = std::min(GetReading(leftSensor, pos, dir), maxSpeed);
     } else if (behavior != "default") {
-        std::cout << "Invalid Braitenberg robot type." << std::endl;
+        std::cout << "Invalid BraitenbergVehicle robot type." << std::endl;
     }
 }
 
