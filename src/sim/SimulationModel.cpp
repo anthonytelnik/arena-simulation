@@ -9,6 +9,7 @@
 #include "sim/entities/Light.h"
 #include "sim/entities/Robot.h"
 #include "sim/entities/Predator.h"
+#include "sim/entities/Water.h"
 
 #include "sim/motions/AroundMotion.h"
 #include "sim/motions/BackAndForthMotion.h"
@@ -80,7 +81,9 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
     if (motionjson.contains("center") && motionjson.contains("radius")) {
       json centerJson = motionjson["center"];
       Vector3 center = Vector3(centerJson[0], centerJson[1], centerJson[2]);
-      return new AroundMotion(center, motionjson["radius"], extractSpeed(motionjson));
+      Vector3 diff = pos - center;
+      double angle = diff.GetDirectionRadians();
+      return new AroundMotion(center, motionjson["radius"], angle, extractSpeed(motionjson));
     }
   } else if (type == "back_and_forth") {
     if (motionjson.contains("points")) {
@@ -91,15 +94,14 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
       return new BackAndForthMotion(p1, p2, extractSpeed(motionjson));
     }
   } else if (type == "braitenberg_behavior") {
-    if (motionjson.contains("behavior") && motionjson.contains("target") &&
-        motionjson.contains("maxSpeed")) {
+    if (motionjson.contains("behavior")) {
       return new BraitenbergMotion(
           radius,
           width,
           height,
           motionjson["behavior"],
-          motionjson["target"],
-          motionjson["maxSpeed"],
+          motionjson.contains("target") ? motionjson["target"] : "light",
+          motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>() : extractSpeed(motionjson),
           extractSpeed(motionjson),
           this);
     }
@@ -140,7 +142,7 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
         width,
         height,
         type,
-        "light",
+        motionjson.contains("target") ? motionjson["target"] : "light",
         extractSpeed(motionjson),
         extractSpeed(motionjson),
         this);
@@ -201,6 +203,10 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
       }
     }
     return pred;
+
+  } else if (type == "water") {
+    return new Water(pos, dir, radius, motion);
+
   }
 
   return nullptr;

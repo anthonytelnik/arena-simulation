@@ -19,8 +19,8 @@ class AroundMotion : public IMotion {
          * @param radius The radius of the circle to follow about the center.
          * @param speed The speed at which to travel the circle.
          */
-        AroundMotion(Vector3 center, double radius, double speed)
-            : center(center), radius(radius) {
+        AroundMotion(Vector3 center, double radius, double angle, double speed)
+            : center(center), angle(angle), radius(radius) {
                 this->speed = speed;
             }
 
@@ -38,7 +38,7 @@ class AroundMotion : public IMotion {
     private:
         Vector3 center;
         double radius;
-        double angle = 0.0;
+        double angle;
 };
 
 #endif
