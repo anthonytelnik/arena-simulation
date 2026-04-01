@@ -15,4 +15,4 @@ then
     PORT=8081
 fi
 
-gdb --args ./build/bin/web-app $PORT apps/web-app/web $SCENE
+gdb -tui --args ./build/bin/web-app $PORT apps/web-app/web $SCENE
