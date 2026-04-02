@@ -68,6 +68,8 @@ void SimulationModel::Update(double dt) {
 double extractSpeed(const json& motionjson) {
   if (motionjson.contains("speed")) {
     return motionjson["speed"];
+  } else if (motionjson.contains("maxSpeed")) {
+    return motionjson["maxSpeed"];
   }
   std::cout << "Speed is a required parameter missing from motionjson" << std::endl;
   return 0.0;

@@ -73,7 +73,7 @@ class Sensor {
                     // If we are specifically looking for energy
                     if (typeid(T) == typeid(Energy)) {
                         Energy *energy = entity->AsType<Energy>();
-                        if (energy && distance > energy->GetRadius() * 5) {
+                        if (energy && distance >= energy->GetRadius() * 5) {
                             continue;
                         }
                     }
@@ -86,15 +86,16 @@ class Sensor {
                 }
             }
 
+            double base = 0.01;
             // Return sensor reading
             if (!closestEntity) {
-                return 0.0001;
+                return base;
             }
 
             // This is the formula from the spec, I think it would work better
             // if a sensor pointed more directly at the entity reads a higher
             // value, but that's okay
-            double reading = std::max(1800.0 / std::pow(1.08, closestDistance), 0.0001);
+            double reading = std::max(1800.0 / std::pow(1.08, closestDistance), base);
 
             Light *light = closestEntity->AsType<Light>();
             Energy *energy = closestEntity->AsType<Energy>();
