@@ -19,7 +19,8 @@ RUN apt-get update && apt-get install -y \
     git \
     cmake \
     wget \
-    zip
+    zip \
+    libcurl4-openssl-dev
 
 ARG USER_ID
 ARG GROUP_ID
