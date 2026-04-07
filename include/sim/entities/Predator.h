@@ -33,6 +33,11 @@ class Predator : public Robot {
    * @brief Disguise the predator as another entity type with the given
    * arguments.
    * @param T The type of entity to disguise as.
+   * 
+   * @note Upon the first call to Disguise, this function captures the
+   * template's environment T through an anonymous function, which is assigned to 
+   * redisguise_. redisguise_ then acts like Disguise<T>, but without the need
+   * to pass in a type.
    */
   template <typename T>
   void Disguise() {
