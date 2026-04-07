@@ -5,7 +5,7 @@
 #include "sim/entities/Water.h"
 
 Water::Water(Vector3 pos, Vector3 dir, double radius, IMotion *motion)
-    : Light(pos, dir, radius, motion) {
+    : EntityBase(pos, dir, radius, motion) {
   SetType<Water>("water");
 }
 
