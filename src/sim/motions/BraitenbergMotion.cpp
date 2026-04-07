@@ -32,12 +32,7 @@ BraitenbergMotion::BraitenbergMotion(
       differentialDrive(radius, speed) {
     this->speed = speed;
     std::string normalized = ToLower(target);
-    std::size_t dash = normalized.find('-');
-    if (dash == std::string::npos) {
-        targetType = normalized;
-    } else {
-        targetType = normalized.substr(dash + 1);
-    }
+    targetType = normalized;
 }
 
 double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) const {

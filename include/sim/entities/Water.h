@@ -5,12 +5,12 @@
 #ifndef WATER_H_
 #define WATER_H_
 
-#include "Light.h"
+#include "EntityBase.h"
 
 /**
  * @brief Defines a water entity in the arena.
  */
-class Water : public Light {
+class Water : public EntityBase {
  public:
   /**
    * @brief Initialize the water.
