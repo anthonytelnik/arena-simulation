@@ -27,36 +27,14 @@ void Robot::Update(double dt) {
 }
 
 void Robot::Drain(double dt, const Vector3& oldPos) {
-  if (sim != nullptr) {
-    for (IEntity* entity : sim->GetEntities()) {
-      Energy* energy = entity->AsType<Energy>();
+  double dx = pos[0] - oldPos[0];
+  double dy = pos[1] - oldPos[1];
+  double horizontalDist = std::sqrt(dx * dx + dy * dy);
 
-      // Only recharge from true energy sources
-      if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
-          charge += energy->GetRechargeAtPosition(pos, dt);
-      }
-
-      Water* water = entity->AsType<Water>();
-      if (water != nullptr) {
-        charge -= water->GetDrainAtPosition(pos, charge, dt);
-      }
-    }
-  }
+  charge -= ((horizontalDist * 50.0) + 0.01) * (dt / 50.0) * (radius / 50.0);
 
   if (charge < 0.0) {
-    charge = 0.0;
-  }
-
-  if (charge > 0.0) {
-    double dx = pos[0] - oldPos[0];
-    double dy = pos[1] - oldPos[1];
-    double horizontalDist = std::sqrt(dx * dx + dy * dy);
-
-    charge -= ((horizontalDist * 50.0) + 0.01) * (dt / 50.0) * (radius / 50.0);
-
-    if (charge < 0.0) {
-        charge = 0.0;
-    }
+      charge = 0.0;
   }
 }
 
@@ -64,11 +42,16 @@ void Robot::Recharge(double dt) {
   if (sim == nullptr) return;
 
   for (IEntity* entity : sim->GetEntities()) {
+      Water* water = entity->AsType<Water>();
       Energy* energy = entity->AsType<Energy>();
 
       // Only recharge from true energy sources
       if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
           charge += energy->GetRechargeAtPosition(pos, dt);
+      }
+      // Check water drain
+      if (water != nullptr) {
+        charge -= water->GetDrainAtPosition(pos, charge, dt);
       }
   }
 }
