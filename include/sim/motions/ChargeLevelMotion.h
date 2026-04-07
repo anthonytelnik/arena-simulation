@@ -15,6 +15,12 @@
  */
 class ChargeLevelMotion : public WeightedMotion {
  public:
+  /**
+   * @brief Initialize a charge level motion.
+   * @param motions A list of motions to weight.
+   * @param thresholds A list of thresholds for each motion.
+   * @param sim A reference to the simulation model.
+   */
   ChargeLevelMotion(
     const std::vector<IMotion*>& motions,
     const std::vector<double>& thresholds,

@@ -35,3 +35,6 @@ submission:
 clean:
 	rm -rf build
 	rm -rf project.zip
+
+docs:
+	cd apps/web-app/web/docs && doxygen Doxyfile
