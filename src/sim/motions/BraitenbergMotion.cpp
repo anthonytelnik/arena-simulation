@@ -23,7 +23,7 @@ BraitenbergMotion::BraitenbergMotion(
     const SimulationModel *sim
 )
     : radius(radius),
-      behavior(behavior),
+      behavior(ToLower(behavior)),
       arenaWidth(arenaWidth),
       arenaHeight(arenaHeight),
       maxSpeed(maxSpeed),
@@ -34,7 +34,7 @@ BraitenbergMotion::BraitenbergMotion(
     std::string normalized = ToLower(target);
     std::size_t dash = normalized.find('-');
     if (dash == std::string::npos) {
-        targetType = "light";
+        targetType = normalized;
     } else {
         targetType = normalized.substr(dash + 1);
     }
@@ -58,8 +58,8 @@ double BraitenbergMotion::GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) c
 
 void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos, Vector3 dir) {
     if (behavior == "explore") {
-        leftVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
-        rightVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
+        leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
+        rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
     } else if (behavior == "love") {
         leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
         rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
@@ -89,10 +89,6 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &out
         rightVelocity *= -1.0;
         differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
         differentialDrive.Update(dt, vel, pos, outVel, outPos);
-        // if (outVel.Length() > 0.0) {
-        //     dir = outVel.Normalized();
-        //     differentialDrive.SetDirection(dir);
-        // }
         return;
     }
 

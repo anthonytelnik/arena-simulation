@@ -15,12 +15,14 @@
 #include "sim/motions/BackAndForthMotion.h"
 #include "sim/motions/BounceMotion.h"
 #include "sim/motions/BraitenbergMotion.h"
+#include "sim/motions/ChargeLevelMotion.h"
 #include "sim/motions/CompositeMotion.h"
 #include "sim/motions/DefaultMotion.h"
 #include "sim/motions/DifferentialDriveMotion.h"
 #include "sim/motions/IMotion.h"
 #include "sim/motions/InverseWeightedMotion.h"
 #include "sim/motions/KeyboardMotion.h"
+#include "sim/motions/PercentMotion.h"
 
 json SimulationModel::CreateScene(const json& data) {
   json returnVal = data;
@@ -68,6 +70,8 @@ void SimulationModel::Update(double dt) {
 double extractSpeed(const json& motionjson) {
   if (motionjson.contains("speed")) {
     return motionjson["speed"];
+  } else if (motionjson.contains("maxSpeed")) {
+    return motionjson["maxSpeed"];
   }
   std::cout << "Speed is a required parameter missing from motionjson" << std::endl;
   return 0.0;
@@ -107,7 +111,8 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
     }
   } else if (type == "bounce" || type == "simple") {
     return new BounceMotion(radius, width, height, extractSpeed(motionjson));
-  } else if (type == "composite" || type == "inverse-weighted") {
+  } else if (type == "composite" || type == "inverse-weighted" ||
+             type == "percent" || type == "charge-level") {
     std::vector<IMotion*> motions;
     if (motionjson.contains("children")) {
       for (const json& child : motionjson["children"]) {
@@ -118,7 +123,33 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
     if (type == "composite") {
       return new CompositeMotion(motions);
     } else if (type == "inverse-weighted") {
-      return new InverseWeightedMotion(motions);
+      std::vector<std::string> entityTypes;
+      if (motionjson.contains("entity-type")) {
+        for (const json& entityType : motionjson["entity-type"]) {
+          entityTypes.push_back(entityType);
+        }
+      }
+      return new InverseWeightedMotion(
+          motions,
+          entityTypes,
+          motionjson.value("search-radius", 0.0),
+          this);
+    } else if (type == "percent") {
+      std::vector<double> percentages;
+      if (motionjson.contains("percentages")) {
+        for (const json& percentage : motionjson["percentages"]) {
+          percentages.push_back(percentage);
+        }
+      }
+      return new PercentMotion(motions, percentages);
+    } else if (type == "charge-level") {
+      std::vector<double> thresholds;
+      if (motionjson.contains("thresholds")) {
+        for (const json& threshold : motionjson["thresholds"]) {
+          thresholds.push_back(threshold);
+        }
+      }
+      return new ChargeLevelMotion(motions, thresholds, this);
     }
   } else if (type == "default") {
     return new DefaultMotion();
@@ -143,7 +174,7 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
         height,
         type,
         motionjson.contains("target") ? motionjson["target"] : "light",
-        extractSpeed(motionjson),
+        motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>() : extractSpeed(motionjson),
         extractSpeed(motionjson),
         this);
   }

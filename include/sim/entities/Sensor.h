@@ -11,6 +11,7 @@
 #include "sim/SimulationModel.h"
 #include "sim/Vector3.h"
 #include "sim/entities/Light.h"
+#include "sim/entities/Robot.h"
 #include "sim/entities/Energy.h"
 
 #include <cmath>
@@ -57,49 +58,51 @@ class Sensor {
             Vector3 dPos = Vector3(dX, dY, 0);
             Vector3 pos = hostPosition + dPos;
 
-            // Find the closest T entity
+            // Find the closest correctly-typed entity
             double closestDistance = -1;
-            T *closestEntity = nullptr;
+            IEntity *closestEntity = nullptr;
             for (IEntity *entity : simulationModel->GetEntities()) {
-                // Only look at the T entities
-                if (entity->IsType<T>()) {
-                    T *tEntity = entity->AsType<T>();
-                    double distance = (tEntity->GetPositionVec() - pos).Length();
+                if (entity->IsType<T>() ||
+                    (typeid(T) == typeid(Light) && entity->IsType<Energy>()) ||
+                    (typeid(T) == typeid(Robot) && (entity->GetName() == "bv" || entity->GetName() == "braitenberg")) ) {
 
-                    // Check that it's not disguised
+                    const double *entityPos = entity->GetPosition();
+                    Vector3 entityPosVec = Vector3(entityPos[0], entityPos[1], entityPos[2]);
+                    double distance = (entityPosVec - pos).Length();
+
+                    // If we are specifically looking for energy
                     if (typeid(T) == typeid(Energy)) {
-                        if (distance < tEntity->GetRadius() * 5) {
+                        Energy *energy = entity->AsType<Energy>();
+                        if (energy && distance >= energy->GetRadius() * 5) {
                             continue;
                         }
-                    } 
-                    // else if (typeid(T) == typeid(Predator)) {
-                    //     // TODO this will change depending on how we implement motion
-                    //     // if (tEntity->GetMotion()->GetType() != "aggressive") {
-                    //     //     continue;
-                    //     // }
-                    // }
-
+                    }
+                   
                     // Check if this entity is closest
                     if (closestDistance == -1 || distance < closestDistance) {
                         closestDistance = distance;
-                        closestEntity = tEntity;
+                        closestEntity = entity;
                     }
                 }
             }
 
+            double base = 0.01;
             // Return sensor reading
             if (!closestEntity) {
-                return 0.0001;
+                return base;
             }
 
             // This is the formula from the spec, I think it would work better
             // if a sensor pointed more directly at the entity reads a higher
             // value, but that's okay
-            double reading = std::max(1800.0 / std::pow(1.08, closestDistance), 0.0001);
+            double reading = std::max(1800.0 / std::pow(1.08, closestDistance), base);
 
-            // TODO test if this works with both energy and light or just light
-            if (static_cast<IEntity*>(closestEntity)->IsType<Light>()) {
-                reading *= static_cast<IEntity*>(closestEntity)->AsType<Light>()->GetIntensity();
+            Light *light = closestEntity->AsType<Light>();
+            Energy *energy = closestEntity->AsType<Energy>();
+            if (light) {
+                reading *= light->GetIntensity();
+            } else if (energy) {
+                reading *= energy->GetIntensity();
             }
 
             return reading;
