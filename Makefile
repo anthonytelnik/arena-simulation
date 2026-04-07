@@ -1,14 +1,17 @@
 ROOTDIR = $(shell git rev-parse --show-toplevel)
 BUILDDIR = $(ROOTDIR)/build
-LIBFILE = $(BUILDDIR)/lib/libsim.so
+LIBFILES = $(BUILDDIR)/lib/libsim.a $(BUILDDIR)/lib/libgis.a
 
 all: lib app test
 
-app: $(BUILDDIR) lib
-	cd apps/web-app; make
+app: $(BUILDDIR) $(LIBFILES)
+	cd apps; make
 
-lib: $(BUILDDIR)
+$(BUILDDIR)/lib/libsim.a: $(BUILDDIR)
 	cd src; make
+
+$(BUILDDIR)/lib/libgis.a: $(BUILDDIR)
+	cd gis; make
 
 lib/CppWebServer:
 	cd lib && git clone https://github.com/dtorban/CppWebServer.git
