@@ -13,6 +13,11 @@
  * @brief Weighted motion that uses percentages for each sub motion.
  */
 class PercentMotion : public WeightedMotion {
+/**
+ * @brief Initialize a percent motion.
+ * @param motions A list of motions to weight.
+ * @param percentages A list of percentages for each motion.
+ */
  public:
   PercentMotion(const std::vector<IMotion*>& motions,
                 const std::vector<double>& percentages);
