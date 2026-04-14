@@ -15,7 +15,7 @@ class Water : public EntityBase {
   /**
    * @brief Initialize the water.
    */
-  Water(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
+  Water(Vector3 pos, Vector3 dir, double radius, IMotion* motion);
 
   /**
    * @brief Get the amount of charge to drain at a given position and time .
@@ -24,7 +24,8 @@ class Water : public EntityBase {
    * @param dt The time delta.
    * @return The amount of charge the robot should lose.
    */
-  double GetDrainAtPosition(const Vector3& robotPos, double currentCharge, double dt) const;
+  double GetDrainAtPosition(const Vector3& robotPos, double currentCharge,
+                            double dt) const;
 };
 
 #endif

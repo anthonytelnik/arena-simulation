@@ -1,6 +1,6 @@
 /**
  * @file Light.cpp
- * 
+ *
  * @author Anthony Telnik
  */
 
@@ -13,12 +13,10 @@
 #include "sim/motions/BackAndForthMotion.h"
 #include "sim/motions/DefaultMotion.h"
 
-Light::Light(Vector3 pos, Vector3 dir, double radius, IMotion *motion)
+Light::Light(Vector3 pos, Vector3 dir, double radius, IMotion* motion)
     : EntityBase(pos, dir, radius, motion) {
-    // Sets type and type name of entity
-    SetType<Light>("light");
+  // Sets type and type name of entity
+  SetType<Light>("light");
 }
 
-double Light::GetIntensity() const {
-    return (100.0 / radius);
-}
+double Light::GetIntensity() const { return (100.0 / radius); }

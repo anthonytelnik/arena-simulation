@@ -1,7 +1,8 @@
 
 #include "sim/motions/BounceMotion.h"
 
-void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) {
+void BounceMotion::Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel,
+                          Vector3& outPos) {
   outVel = vel;
 
   /** @if The entity collides with the right wall. */

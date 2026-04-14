@@ -6,7 +6,7 @@
 
 #include "sim/entities/Energy.h"
 
-Energy::Energy(Vector3 pos, Vector3 dir, double radius, IMotion *motion)
+Energy::Energy(Vector3 pos, Vector3 dir, double radius, IMotion* motion)
     : Light(pos, dir, radius, motion) {
   SetType<Energy>("energy");
 }

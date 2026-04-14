@@ -10,20 +10,20 @@
 #include <cmath>
 
 /**
-  * @brief The Vector3 class represents a 3D Vector as a mathematical object.
-  */
+ * @brief The Vector3 class represents a 3D Vector as a mathematical object.
+ */
 class Vector3 {
  public:
   /**
-    * @brief Default constructor initializes vector to (0,0,0)
-    */
+   * @brief Default constructor initializes vector to (0,0,0)
+   */
   Vector3();
 
   /**
    * @brief Constructor initializes vector to (x,y,z)
    */
   Vector3(double x, double y, double z);
-  
+
   /**
    * @brief Access operator to modify vector components
    */
@@ -63,7 +63,8 @@ class Vector3 {
   Vector3 operator-(const Vector3 v) const;
 
   /**
-   * @brief Represents an abstract simulation model that contains entities in a scene.
+   * @brief Represents an abstract simulation model that contains entities in a
+   * scene.
    */
   double Length() const;
 
@@ -77,7 +78,7 @@ class Vector3 {
    * @brief Calculates the dot product between two vectors
    */
   static double Dot(Vector3 vec1, Vector3 vec2);
-  
+
   /**
    * @brief Returns the vector as a double array.
    * @return A double array.

@@ -17,13 +17,14 @@ class Energy : public Light {
   /**
    * @brief Initialize the energy with motion behavior.
    */
-  Energy(Vector3 pos, Vector3 dir, double radius, IMotion *motion);
+  Energy(Vector3 pos, Vector3 dir, double radius, IMotion* motion);
 
   /**
    * @brief Get the recharge amount at a given position and time delta.
    * @param robotPos The position of the robot to check for recharge.
    * @param dt A time delta since the last call to Update.
-   * @return The amount of recharge the robot would receive at the given position and time delta.
+   * @return The amount of recharge the robot would receive at the given
+   * position and time delta.
    */
   double GetRechargeAtPosition(const Vector3& robotPos, double dt) const;
 };
