@@ -152,3 +152,12 @@ We can try to assist you here, but installing on local machines is technically n
     ```
 
 
+
+## Python Bindings
+
+* After the library is built you can execute methods in your simulation using python:
+
+    ```bash
+    cd python
+    python3 example.py
+    ```
