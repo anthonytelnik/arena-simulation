@@ -7,10 +7,9 @@
 #include "sim/entities/BraitenbergVehicle.h"
 #include "sim/entities/Energy.h"
 #include "sim/entities/Light.h"
-#include "sim/entities/Robot.h"
 #include "sim/entities/Predator.h"
+#include "sim/entities/Robot.h"
 #include "sim/entities/Water.h"
-
 #include "sim/motions/AroundMotion.h"
 #include "sim/motions/BackAndForthMotion.h"
 #include "sim/motions/BounceMotion.h"
@@ -46,10 +45,12 @@ json SimulationModel::CreateScene(const json& data) {
 void SimulationModel::Update(double dt) {
   for (int i = 0; i < GetEntities().size(); i++) {
     IEntity* entity = GetEntities()[i];
-    
+
     // If the entity is a robot and has been destroyed, remove it.
     const std::type_info& entityType = entity->GetType();
-    if (entityType == typeid(Robot) || entityType == typeid(BraitenbergVehicle) || entityType == typeid(Predator)) {
+    if (entityType == typeid(Robot) ||
+        entityType == typeid(BraitenbergVehicle) ||
+        entityType == typeid(Predator)) {
       Robot* robot = dynamic_cast<Robot*>(GetEntities()[i]);
       if (robot != nullptr) {
         if (robot->IsDestroyed()) {
@@ -73,13 +74,15 @@ double extractSpeed(const json& motionjson) {
   } else if (motionjson.contains("maxSpeed")) {
     return motionjson["maxSpeed"];
   }
-  std::cout << "Speed is a required parameter missing from motionjson" << std::endl;
+  std::cout << "Speed is a required parameter missing from motionjson"
+            << std::endl;
   return 0.0;
 }
 
 IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
                                        const json& motionjson) const {
-  std::string type = motionjson.contains("type") ? motionjson["type"] : "default";
+  std::string type =
+      motionjson.contains("type") ? motionjson["type"] : "default";
 
   if (type == "around") {
     if (motionjson.contains("center") && motionjson.contains("radius")) {
@@ -87,7 +90,8 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
       Vector3 center = Vector3(centerJson[0], centerJson[1], centerJson[2]);
       Vector3 diff = pos - center;
       double angle = diff.GetDirectionRadians();
-      return new AroundMotion(center, motionjson["radius"], angle, extractSpeed(motionjson));
+      return new AroundMotion(center, motionjson["radius"], angle,
+                              extractSpeed(motionjson));
     }
   } else if (type == "back_and_forth") {
     if (motionjson.contains("points")) {
@@ -100,14 +104,11 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
   } else if (type == "braitenberg_behavior") {
     if (motionjson.contains("behavior")) {
       return new BraitenbergMotion(
-          radius,
-          width,
-          height,
-          motionjson["behavior"],
+          radius, width, height, motionjson["behavior"],
           motionjson.contains("target") ? motionjson["target"] : "light",
-          motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>() : extractSpeed(motionjson),
-          extractSpeed(motionjson),
-          this);
+          motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>()
+                                          : extractSpeed(motionjson),
+          extractSpeed(motionjson), this);
     }
   } else if (type == "bounce" || type == "simple") {
     return new BounceMotion(radius, width, height, extractSpeed(motionjson));
@@ -130,10 +131,7 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
         }
       }
       return new InverseWeightedMotion(
-          motions,
-          entityTypes,
-          motionjson.value("search-radius", 0.0),
-          this);
+          motions, entityTypes, motionjson.value("search-radius", 0.0), this);
     } else if (type == "percent") {
       std::vector<double> percentages;
       if (motionjson.contains("percentages")) {
@@ -156,37 +154,26 @@ IMotion* SimulationModel::CreateMotion(Vector3 pos, Vector3 dir, double radius,
   } else if (type == "differential_drive") {
     return new DifferentialDriveMotion(radius, extractSpeed(motionjson));
   } else if (type == "keyboard") {
-    return new KeyboardMotion(
-        width,
-        height,
-        radius,
-        extractSpeed(motionjson),
-        motionjson["keys"][0],
-        motionjson["keys"][1],
-        motionjson["keys"][2],
-        motionjson["keys"][3],
-        &this->input_map);
+    return new KeyboardMotion(width, height, radius, extractSpeed(motionjson),
+                              motionjson["keys"][0], motionjson["keys"][1],
+                              motionjson["keys"][2], motionjson["keys"][3],
+                              &this->input_map);
   } else if (type == "love" || type == "aggression" || type == "agression" ||
              type == "fear" || type == "explore") {
     return new BraitenbergMotion(
-        radius,
-        width,
-        height,
-        type,
+        radius, width, height, type,
         motionjson.contains("target") ? motionjson["target"] : "light",
-        motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>() : extractSpeed(motionjson),
-        extractSpeed(motionjson),
-        this);
+        motionjson.contains("maxSpeed") ? motionjson["maxSpeed"].get<double>()
+                                        : extractSpeed(motionjson),
+        extractSpeed(motionjson), this);
   }
 
   return new DefaultMotion();
 }
 
 IEntity* SimulationModel::CreateEntity(const json& data) const {
-  if (!data.contains("position") ||
-      !data.contains("direction") ||
-      !data.contains("radius") ||
-      !data.contains("type")) {
+  if (!data.contains("position") || !data.contains("direction") ||
+      !data.contains("radius") || !data.contains("type")) {
     return nullptr;
   }
 
@@ -197,7 +184,7 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   Vector3 pos = Vector3(posjson[0], posjson[1], posjson[2]);
   Vector3 dir = Vector3(dirjson[0], dirjson[1], dirjson[2]).Normalized();
 
-  IMotion *motion = nullptr;
+  IMotion* motion = nullptr;
   if (!data.contains("motion")) {
     motion = new DefaultMotion();
   } else {
@@ -205,30 +192,30 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   }
 
   if (type == "robot") {
-    return new Robot(pos, dir, radius, motion, data.value("capacity", 100.0), this);
+    return new Robot(pos, dir, radius, motion, data.value("capacity", 100.0),
+                     this);
   } else if (type == "bv") {
-    return new BraitenbergVehicle(pos, dir, radius, motion, this, data.value("capacity", 100.0));
+    return new BraitenbergVehicle(pos, dir, radius, motion, this,
+                                  data.value("capacity", 100.0));
   } else if (type == "light") {
     return new Light(pos, dir, radius, motion);
   } else if (type == "energy") {
     return new Energy(pos, dir, radius, motion);
   } else if (type == "predator") {
-    Predator* pred = new Predator(pos, dir, radius, motion, data.value("capacity", 100.00), this);
+    Predator* pred = new Predator(pos, dir, radius, motion,
+                                  data.value("capacity", 100.00), this);
     if (data.contains("disguise")) {
       std::string disguiseType = data["disguise"]["type"];
       if (disguiseType == "light") {
         pred->Disguise<Light>();
         std::cout << "Disguised as Light" << std::endl;
-      }
-      else if (disguiseType == "bv")  {
+      } else if (disguiseType == "bv") {
         pred->Disguise<BraitenbergVehicle>();
         std::cout << "Disguised as BV" << std::endl;
-      }
-      else if (disguiseType == "robot") {
+      } else if (disguiseType == "robot") {
         pred->Disguise<Robot>();
         std::cout << "Disguised as Robot" << std::endl;
-      }
-      else if (disguiseType == "energy") {
+      } else if (disguiseType == "energy") {
         pred->Disguise<Energy>();
         std::cout << "Disguised as Energy" << std::endl;
       }
@@ -237,7 +224,6 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
 
   } else if (type == "water") {
     return new Water(pos, dir, radius, motion);
-
   }
 
   return nullptr;

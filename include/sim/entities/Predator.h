@@ -25,7 +25,7 @@ class Predator : public Robot {
    * @param motion Motion behavior of the predator.
    * @param sim Reference to the simulation model for accessing other entities.
    */
-  Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion, 
+  Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
            double capacity, const SimulationModel* sim);
   ~Predator() = default;
 
@@ -33,11 +33,11 @@ class Predator : public Robot {
    * @brief Disguise the predator as another entity type with the given
    * arguments.
    * @param T The type of entity to disguise as.
-   * 
+   *
    * @note Upon the first call to Disguise, this function captures the
-   * template's environment T through an anonymous function, which is assigned to 
-   * redisguise_. redisguise_ then acts like Disguise<T>, but without the need
-   * to pass in a type.
+   * template's environment T through an anonymous function, which is assigned
+   * to redisguise_. redisguise_ then acts like Disguise<T>, but without the
+   * need to pass in a type.
    */
   template <typename T>
   void Disguise() {
@@ -48,7 +48,7 @@ class Predator : public Robot {
       SetDisguised(true);
     };
   }
-  
+
   void SetDisguised(bool val) { disguised_ = val; }
 
   /**
@@ -66,7 +66,7 @@ class Predator : public Robot {
   /**
    * @brief Reveal the predator's actual type by setting its type to Predator.
    */
-  void RevealPredator() { 
+  void RevealPredator() {
     SetType<Predator>("predator");
     SetDisguised(false);
   }
