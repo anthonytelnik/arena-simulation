@@ -36,17 +36,13 @@ void Predator::Update(double dt) {
           continue;
         }
         // If a Robot gets close to an aggressive Predator, it reveals itself.
-        if (isAggressive_ && GetTypeName() != "predator") {
-          RevealPredator();
-          std::cout << "Predator revealed!" << std::endl;
-        }
         // If they intersect, steal the other robot's energy
         // If the Predator is aggressive, destroy the other Robot.
         if (dist < radius + robot->GetRadius()) {
           StealEnergy(robot, dt);
-          // if (isAggressive_) {
-          //   robot->SetDestroyed(true);
-          // }
+          if (isAggressive_ && GetTypeName() != "predator") {
+            RevealPredator();
+          }
         }
       }
     }
@@ -60,6 +56,9 @@ void Predator::StealEnergy(Robot* prey, double dt) {
   }
 
   double chargeChange = std::min(dt * 100.0 / 5.0, preyCharge);
+  if (chargeChange == preyCharge) {
+    redisguise_;
+  }
   charge += chargeChange;
   prey->SetCharge(preyCharge - chargeChange);
   std::cout << "Energy drained by Predator " << GetId() << ": " << chargeChange << std::endl;

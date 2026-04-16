@@ -33,11 +33,23 @@ class Predator : public Robot {
    * @brief Disguise the predator as another entity type with the given
    * arguments.
    * @param T The type of entity to disguise as.
+   * 
+   * @note Upon the first call to Disguise, this function captures the
+   * template's environment T through an anonymous function, which is assigned to 
+   * redisguise_. redisguise_ then acts like Disguise<T>, but without the need
+   * to pass in a type.
    */
   template <typename T>
   void Disguise() {
     SetType<T>(typeid(T).name());
+    SetDisguised(true);
+    redisguise_ = [this] {
+      SetType<T>(typeid(T).name());
+      SetDisguised(true);
+    };
   }
+  
+  void SetDisguised(bool val) { disguised_ = val; }
 
   /**
    * @brief Update a robot over time and handle interactions with other Robots.
@@ -54,7 +66,10 @@ class Predator : public Robot {
   /**
    * @brief Reveal the predator's actual type by setting its type to Predator.
    */
-  void RevealPredator() { SetType<Predator>("predator"); }
+  void RevealPredator() { 
+    SetType<Predator>("predator");
+    SetDisguised(false);
+  }
 
   /**
    * @brief Return if the predator has an aggression motion.
@@ -63,6 +78,8 @@ class Predator : public Robot {
 
  private:
   bool isAggressive_;
+  bool disguised_;
+  std::function<void()> redisguise_;
 };
 
 #endif

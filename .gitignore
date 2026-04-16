@@ -1,3 +1,6 @@
+# Python
+__pycache__
+
 # Submission
 *.zip
 
@@ -46,3 +49,6 @@ compile_commands.json
 
 # MacOS system files
 .DS_Store
+
+# Doc files
+apps/web-app/web/docs

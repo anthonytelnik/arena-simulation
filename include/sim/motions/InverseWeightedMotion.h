@@ -16,6 +16,13 @@
  */
 class InverseWeightedMotion : public WeightedMotion {
  public:
+  /**
+   * @brief Initialize an inverse weighted motion.
+   * @param motions A list of motions to weight.
+   * @param entityTypes A list of entity types to check distance to for weighting.
+   * @param searchRadius The radius around the robot to check for entities.
+   * @param sim A reference to the simulation model.
+   */
   InverseWeightedMotion(
     const std::vector<IMotion*>& motions,
     const std::vector<std::string>& entityTypes,
