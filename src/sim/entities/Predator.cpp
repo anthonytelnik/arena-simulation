@@ -9,14 +9,14 @@ Predator::Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
 
 void Predator::Update(double dt) {
     // Use Robot's Recharge method
-    Recharge(dt);
+    EnergyInteractions(dt);
 
     if (charge > 0.0) {
         Vector3 oldPos = pos;
         EntityBase::Update(dt);
 
         // Use Robot's Drain method
-        Drain(dt, oldPos);
+        MovementDrain(dt, oldPos);
     } else {
         charge = 0.0;
     }

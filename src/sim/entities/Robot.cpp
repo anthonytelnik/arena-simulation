@@ -15,18 +15,18 @@ Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
 }
 
 void Robot::Update(double dt) {
-  Recharge(dt);
+  EnergyInteractions(dt);
 
   if (charge > 0.0) {
       Vector3 oldPos = pos;
       EntityBase::Update(dt);
-      Drain(dt, oldPos);
+      MovementDrain(dt, oldPos);
   } else {
       charge = 0.0;
   }
 }
 
-void Robot::Drain(double dt, const Vector3& oldPos) {
+void Robot::MovementDrain(double dt, const Vector3& oldPos) {
   double dx = pos[0] - oldPos[0];
   double dy = pos[1] - oldPos[1];
   double horizontalDist = std::sqrt(dx * dx + dy * dy);
@@ -38,8 +38,9 @@ void Robot::Drain(double dt, const Vector3& oldPos) {
   }
 }
 
-void Robot::Recharge(double dt) {
+void Robot::EnergyInteractions(double dt) {
   if (sim == nullptr) return;
+  double energyChange = 0.0;
 
   for (IEntity* entity : sim->GetEntities()) {
       Water* water = entity->AsType<Water>();
@@ -47,11 +48,15 @@ void Robot::Recharge(double dt) {
 
       // Only recharge from true energy sources
       if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
-          charge += energy->GetRechargeAtPosition(pos, dt);
+        energyChange += energy->GetRechargeAtPosition(pos, dt);
       }
       // Check water drain
       if (water != nullptr) {
-        charge -= water->GetDrainAtPosition(pos, charge, dt);
+        energyChange -= water->GetDrainAtPosition(pos, capacity, dt);
       }
   }
+  charge += energyChange;
+
+  if (charge < 0.0) charge = 0.0;
+  if (charge > capacity) charge = capacity;
 }
