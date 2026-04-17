@@ -15,17 +15,20 @@ using json = nlohmann::json;
 #include "IEntity.h"
 
 /**
- * @brief Represents an abstract simulation model that contains entities in a scene.
+ * @brief Represents an abstract simulation model that contains entities in a
+ * scene.
  */
 class ISimulationModel {
  public:
   /**
-   * @brief Virtual destructor is needed for dynamic memory management in inherited classes.
+   * @brief Virtual destructor is needed for dynamic memory management in
+   * inherited classes.
    */
   virtual ~ISimulationModel() {}
 
   /**
-   * @brief Creates a scene for a simulation (e.g. sets boundaries and initial entities).
+   * @brief Creates a scene for a simulation (e.g. sets boundaries and initial
+   * entities).
    * @param data Data structure that stores scene data using json library.
    * @return Modifications to the scene based on the simulation.
    */
@@ -50,12 +53,13 @@ class ISimulationModel {
   virtual void AddEntity(IEntity* entity) = 0;
 
   /**
-   * @brief Handles input events (e.g. keyboard or mouse input).  Events can also be generic external input.
+   * @brief Handles input events (e.g. keyboard or mouse input).  Events can
+   * also be generic external input.
    * @param event The event name.
    * @param data Additional event data.
    */
   virtual void HandleEvent(const std::string& event, const json& data) = 0;
-  
+
   /**
    * @brief Gets all the entities in the simulation.
    * @return A vector of entities.

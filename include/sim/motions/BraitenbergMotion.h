@@ -19,73 +19,67 @@
  * @brief Motion strategy for braitenberg vehicles.
  */
 class BraitenbergMotion : public IMotion {
-    public:
-        /**
-         * @brief Constructor for the braitenberg motion.
-         * 
-         * @param radius radius of robot.
-         * @param arenaWidth width of the arena.
-         * @param arenaHeight height of the arena.
-         * @param behavior which braitenberg behavior to follow.
-         * @param target which typename to follow.
-         * @param maxSpeed maximum speed for motion.
-         * @param sim const pointer to sim so we can find the sensors.
-         */
-        BraitenbergMotion(
-            double radius,
-            double arenaWidth,
-            double arenaHeight,
-            std::string behavior,
-            std::string target,
-            double maxSpeed,
-            double speed,
-            const SimulationModel *sim
-        );
+ public:
+  /**
+   * @brief Constructor for the braitenberg motion.
+   *
+   * @param radius radius of robot.
+   * @param arenaWidth width of the arena.
+   * @param arenaHeight height of the arena.
+   * @param behavior which braitenberg behavior to follow.
+   * @param target which typename to follow.
+   * @param maxSpeed maximum speed for motion.
+   * @param sim const pointer to sim so we can find the sensors.
+   */
+  BraitenbergMotion(double radius, double arenaWidth, double arenaHeight,
+                    std::string behavior, std::string target, double maxSpeed,
+                    double speed, const SimulationModel* sim);
 
-        /**
-         * @brief Updates an entity's motion based on a composite strategy. Each call
-         * to this update function uses the next motion strategy in motions.
-         * 
-         * @param dt The time since the last update
-         * @param vel The entity's current velocity
-         * @param pos The entity's current position
-         * @param outVel The entity's velocity after this update
-         * @param outPos The entity's position after this update
-         */
-        void Update(double dt, Vector3 vel, Vector3 pos, Vector3 &outVel, Vector3 &outPos) override;
+  /**
+   * @brief Updates an entity's motion based on a composite strategy. Each call
+   * to this update function uses the next motion strategy in motions.
+   *
+   * @param dt The time since the last update
+   * @param vel The entity's current velocity
+   * @param pos The entity's current position
+   * @param outVel The entity's velocity after this update
+   * @param outPos The entity's position after this update
+   */
+  void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel,
+              Vector3& outPos) override;
 
-        std::string GetBehavior() { return behavior; }
+  std::string GetBehavior() { return behavior; }
 
-    private:
-        /**
-         * @brief gets a reading from sensor.
-         * 
-         * @param sensor sensor to get the reading from.
-         * @param pos vec3 pos to get the reading from.
-         * @param dir vec3 dir to get the reading from.
-         */
-        double GetReading(Sensor &sensor, Vector3 pos, Vector3 dir) const;
-        
-        /**
-         * @brief Update wheel velocities.
-         * 
-         * @param pos vec3 pos of robot.
-         */
-        void UpdateWheelVelocities(Vector3 pos, Vector3 dir);
+ private:
+  /**
+   * @brief gets a reading from sensor.
+   *
+   * @param sensor sensor to get the reading from.
+   * @param pos vec3 pos to get the reading from.
+   * @param dir vec3 dir to get the reading from.
+   */
+  double GetReading(Sensor& sensor, Vector3 pos, Vector3 dir) const;
 
-        double radius;
-        double arenaWidth;
-        double arenaHeight;
-        std::string behavior;
-        std::string targetType;
-        double maxSpeed;
-        Sensor leftSensor;
-        Sensor rightSensor;
-        DifferentialDriveMotion differentialDrive;
-        double leftVelocity = 1.0;
-        double rightVelocity = 1.0;
-        bool collisionMode = false;
-        double collisionTime = 0.0;
+  /**
+   * @brief Update wheel velocities.
+   *
+   * @param pos vec3 pos of robot.
+   */
+  void UpdateWheelVelocities(Vector3 pos, Vector3 dir);
+
+  double radius;
+  double arenaWidth;
+  double arenaHeight;
+  std::string behavior;
+  std::string targetType;
+  double maxSpeed;
+  Sensor leftSensor;
+  Sensor rightSensor;
+  DifferentialDriveMotion differentialDrive;
+  double leftVelocity = 1.0;
+  double rightVelocity = 1.0;
+  bool collisionMode = false;
+  double collisionTime = 0.0;
 };
 
 #endif

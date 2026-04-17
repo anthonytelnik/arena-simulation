@@ -6,7 +6,8 @@
 #include "sim/motions/IMotion.h"
 
 /**
- * @brief The BounceMotion class is a motion strategy for entities with the "bounce" motion type.
+ * @brief The BounceMotion class is a motion strategy for entities with the
+ * "bounce" motion type.
  */
 class BounceMotion : public IMotion {
  public:
@@ -18,10 +19,9 @@ class BounceMotion : public IMotion {
    * @param arenaHeight The height of the arena measured in pixels.
    * @param speed The speed of the entity.
    */
-  BounceMotion(double radius, double arenaWidth, double arenaHeight, double speed)
-      : radius(radius),
-        arenaWidth(arenaWidth),
-        arenaHeight(arenaHeight) {
+  BounceMotion(double radius, double arenaWidth, double arenaHeight,
+               double speed)
+      : radius(radius), arenaWidth(arenaWidth), arenaHeight(arenaHeight) {
     this->speed = speed;
   }
 
@@ -36,7 +36,8 @@ class BounceMotion : public IMotion {
    * @param outVel The entity's velocity after this update
    * @param outPos The entity's position after this update
    */
-  void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel, Vector3& outPos) override;
+  void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel,
+              Vector3& outPos) override;
 
  private:
   double radius;

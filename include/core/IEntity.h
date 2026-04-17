@@ -15,7 +15,8 @@
 using json = nlohmann::json;
 
 /**
- * @brief The IEntity interface represents an abstract entity used within a simulation.  
+ * @brief The IEntity interface represents an abstract entity used within a
+ * simulation.
  */
 class IEntity {
  public:
@@ -59,7 +60,7 @@ class IEntity {
    * @param dt A delta timestep from the last update.
    */
   virtual void Update(double dt) = 0;
-  
+
   /**
    * @brief Returns information about the specific C++ type of entity.
    * This is used to efficiently check types rather than dynamic casting.
@@ -68,7 +69,8 @@ class IEntity {
 
   /**
    * @brief Returns whether or not the entity is of type T.
-   * @return True if the entity is of type T (defined by polymorphic method GetType()), false otherwise.
+   * @return True if the entity is of type T (defined by polymorphic method
+   * GetType()), false otherwise.
    */
   template <typename T>
   bool IsType() const {
@@ -78,7 +80,8 @@ class IEntity {
 
   /**
    * @brief Uses a static cast to change the entity type if is of that type.
-   * @return nullptr if the entity is not type T and the entity as type T if it is.
+   * @return nullptr if the entity is not type T and the entity as type T if it
+   * is.
    */
   template <typename T>
   T* AsType() {
@@ -92,8 +95,9 @@ class IEntity {
 
  protected:
   /**
-   * @brief Polymorphic method that returns the underlying instance of an object.
-   * This is useful if we are using composition (e.g. decorator, proxy, or adapter pattern) and we want to cast to an underlying different type.
+   * @brief Polymorphic method that returns the underlying instance of an
+   * object. This is useful if we are using composition (e.g. decorator, proxy,
+   * or adapter pattern) and we want to cast to an underlying different type.
    * @param type Specific informaiton about the type that we are requesting.
    * @return The instance of the type we would like to use.
    */

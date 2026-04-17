@@ -21,11 +21,9 @@ class ChargeLevelMotion : public WeightedMotion {
    * @param thresholds A list of thresholds for each motion.
    * @param sim A reference to the simulation model.
    */
-  ChargeLevelMotion(
-    const std::vector<IMotion*>& motions,
-    const std::vector<double>& thresholds,
-    const SimulationModel* sim
-  );
+  ChargeLevelMotion(const std::vector<IMotion*>& motions,
+                    const std::vector<double>& thresholds,
+                    const SimulationModel* sim);
 
   ~ChargeLevelMotion() override = default;
 

@@ -26,8 +26,8 @@ class Robot : public EntityBase {
    * @param capacity Maximum charge capacity of the robot.
    * @param sim Reference to the simulation model for accessing other entities.
    */
-  Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
-        double capacity = 100.0, const SimulationModel *sim = nullptr);
+  Robot(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
+        double capacity = 100.0, const SimulationModel* sim = nullptr);
 
   /**
    * @brief Update a robot over time.
