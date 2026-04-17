@@ -20,11 +20,11 @@ class Water : public EntityBase {
   /**
    * @brief Get the amount of charge to drain at a given position and time .
    * @param robotPos The position of the robot.
-   * @param currentCharge The robot's current charge.
+   * @param capacity The robot's capacity.
    * @param dt The time delta.
    * @return The amount of charge the robot should lose.
    */
-  double GetDrainAtPosition(const Vector3& robotPos, double currentCharge,
+  double GetDrainAtPosition(const Vector3& robotPos, double capacity,
                             double dt) const;
 };
 
