@@ -8,7 +8,6 @@
 #define SIMULATION_MODEL_H_
 
 #include "core/ISimulationModel.h"
-
 #include "sim/motions/IMotion.h"
 
 class SimulationModel : public ISimulationModel {
@@ -19,12 +18,14 @@ class SimulationModel : public ISimulationModel {
   SimulationModel() {};
 
   /**
-   * @brief Virtual destructor is needed for dynamic memory management in inherited classes.
+   * @brief Virtual destructor is needed for dynamic memory management in
+   * inherited classes.
    */
   virtual ~SimulationModel() {};
 
   /**
-   * @brief Creates a scene for a simulation (e.g. sets boundaries and initial entities).
+   * @brief Creates a scene for a simulation (e.g. sets boundaries and initial
+   * entities).
    * @param data Data structure that stores scene data using json library.
    * @return Modifications to the scene based on the simulation.
    */
@@ -41,7 +42,8 @@ class SimulationModel : public ISimulationModel {
    * @brief Helper function to recursively create IMotions from a json.
    * @param motionjson Data structure for a potentially nested motion.
    */
-  virtual IMotion* CreateMotion(Vector3 pos, Vector3 dir, double radius, const json& motionjson) const;
+  virtual IMotion* CreateMotion(Vector3 pos, Vector3 dir, double radius,
+                                const json& motionjson) const;
 
   /**
    * @brief Creates an entity based on json data structure.
@@ -49,26 +51,26 @@ class SimulationModel : public ISimulationModel {
    */
   virtual IEntity* CreateEntity(const json& data) const;
 
-
   /**
    * @brief Adds an entity to the simulation model.
    * @param entity An entity object.
    */
   virtual void AddEntity(IEntity* entity);
 
-    /**
+  /**
    * @brief Removes an entity from the simulation model.
    * @param entity An entity object.
    */
   virtual void RemoveEntity(IEntity* entity);
 
   /**
-   * @brief Handles input events (e.g. keyboard or mouse input).  Events can also be generic external input.
+   * @brief Handles input events (e.g. keyboard or mouse input).  Events can
+   * also be generic external input.
    * @param event The event name.
    * @param data Additional event data.
    */
   virtual void HandleEvent(const std::string& event, const json& data);
-  
+
   /**
    * @brief Gets all the entities in the simulation.
    * @return A vector of entities.

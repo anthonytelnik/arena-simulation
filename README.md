@@ -409,3 +409,4 @@ For both sections below, use a value with `"/assets/sprites/<selected_image>"` i
 | ![A bright blue light orb](apps/web-app/web/assets/sprites/blue_light.png) | ![A battery with yellow accents](apps/web-app/web/assets/sprites/energy.png) | ![A bright yellow light orb](apps/web-app/web/assets/sprites/light.png) |
 | **water.png** |  |
 | ![A sprite of blue water](apps/web-app/web/assets/sprites/water.jpg) |
+

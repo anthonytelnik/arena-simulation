@@ -4,11 +4,10 @@
 
 #include "sim/entities/Robot.h"
 
-ChargeLevelMotion::ChargeLevelMotion(
-  const std::vector<IMotion*>& motions,
-  const std::vector<double>& thresholds,
-  const SimulationModel* sim
-) : WeightedMotion(motions), thresholds(thresholds), sim(sim) {}
+ChargeLevelMotion::ChargeLevelMotion(const std::vector<IMotion*>& motions,
+                                     const std::vector<double>& thresholds,
+                                     const SimulationModel* sim)
+    : WeightedMotion(motions), thresholds(thresholds), sim(sim) {}
 
 double ChargeLevelMotion::GetChargeRatio(Vector3 pos) const {
   if (sim == nullptr) {
@@ -21,7 +20,8 @@ double ChargeLevelMotion::GetChargeRatio(Vector3 pos) const {
       continue;
     }
 
-    Vector3 robotPos(robot->GetPosition()[0], robot->GetPosition()[1], robot->GetPosition()[2]);
+    Vector3 robotPos(robot->GetPosition()[0], robot->GetPosition()[1],
+                     robot->GetPosition()[2]);
     if ((robotPos - pos).Length() > 1e-6) {
       continue;
     }

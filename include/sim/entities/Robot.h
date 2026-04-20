@@ -26,8 +26,8 @@ class Robot : public EntityBase {
    * @param capacity Maximum charge capacity of the robot.
    * @param sim Reference to the simulation model for accessing other entities.
    */
-  Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
-        double capacity = 100.0, const SimulationModel *sim = nullptr);
+  Robot(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
+        double capacity = 100.0, const SimulationModel* sim = nullptr);
 
   /**
    * @brief Update a robot over time.
@@ -52,20 +52,20 @@ class Robot : public EntityBase {
    * @param value The new charge level.
    */
   void SetCharge(double value) { charge = value; }
-
+  
   /**
    * @brief Drain the robot's charge by a certain amount.
    * @param dt A time delta since the last call to Update.
    * @param oldPos The robot's position before the current update.
    */
-  void Drain(double dt, const Vector3& oldPos);
+  void MovementDrain(double dt, const Vector3& oldPos);
 
   /**
    * @brief Recharge the robot's charge by a certain amount.
    * @param dt A time delta since the last call to Update.
-   * @param oldPos The robot's position before the current update.
+   * @param oldPos The robot's position before the current update.1
    */
-  void Recharge(double dt);
+  void EnergyInteractions(double dt);
 
   /**
    * @brief Returns if a Robot entity has been destroyed by a Predator entity.

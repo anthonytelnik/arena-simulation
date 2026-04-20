@@ -2,10 +2,9 @@
 
 #include <numeric>
 
-PercentMotion::PercentMotion(
-  const std::vector<IMotion*>& motions,
-  const std::vector<double>& percentages
-) : WeightedMotion(motions), percentages(percentages) {}
+PercentMotion::PercentMotion(const std::vector<IMotion*>& motions,
+                             const std::vector<double>& percentages)
+    : WeightedMotion(motions), percentages(percentages) {}
 
 std::vector<double> PercentMotion::GetWeights(Vector3 pos) const {
   (void)pos;

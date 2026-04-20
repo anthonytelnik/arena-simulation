@@ -1,25 +1,24 @@
 #include "sim/entities/Predator.h"
 
-Predator::Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion, 
+Predator::Predator(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
                    double capacity, const SimulationModel* sim)
-    : Robot(pos, dir, radius, motion, capacity, sim) {  
-    isAggressive_ = HasAggressionMotion(motion); 
-    SetType<Predator>("predator");
-  }
+    : Robot(pos, dir, radius, motion, capacity, sim) {
+  isAggressive_ = HasAggressionMotion(motion);
+  SetType<Predator>("predator");
+}
 
 void Predator::Update(double dt) {
-    // Use Robot's Recharge method
-    Recharge(dt);
+  // Use Robot's Recharge method
+  EnergyInteractions(dt);
 
-    if (charge > 0.0) {
-        Vector3 oldPos = pos;
-        EntityBase::Update(dt);
-
-        // Use Robot's Drain method
-        Drain(dt, oldPos);
-    } else {
-        charge = 0.0;
-    }
+  if (charge > 0.0) {
+    Vector3 oldPos = pos;
+    EntityBase::Update(dt);
+    // Use Robot's Drain method
+    MovementDrain(dt, oldPos);
+  } else {
+    charge = 0.0;
+  }
 
   if (sim != nullptr) {
     // Check all entities in the simulation.
@@ -61,18 +60,19 @@ void Predator::StealEnergy(Robot* prey, double dt) {
   }
   charge += chargeChange;
   prey->SetCharge(preyCharge - chargeChange);
-  std::cout << "Energy drained by Predator " << GetId() << ": " << chargeChange << std::endl;
+  std::cout << "Energy drained by Predator " << GetId() << ": " << chargeChange
+            << std::endl;
   // std::cout << "Old Energy: " << charge << ", ";
   // charge = std::min(charge + preyCharge, capacity);
   // std::cout << "Current Energy: " << charge << std::endl << std::endl;
-  
+
   // prey->SetCharge(5.0);
 }
 
 bool Predator::HasAggressionMotion(IMotion* motion) const {
   const std::type_info& motionType = typeid(*motion);
 
-  // If the motion is a BraitenbergMotion, simply check if it has 
+  // If the motion is a BraitenbergMotion, simply check if it has
   // the aggression behavior.
   if (motionType == typeid(BraitenbergMotion)) {
     BraitenbergMotion* bm = static_cast<BraitenbergMotion*>(motion);

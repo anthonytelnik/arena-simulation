@@ -22,8 +22,7 @@ static std::string GetEntityTypeName(const IEntity* entity) {
 
 InverseWeightedMotion::InverseWeightedMotion(
     const std::vector<IMotion*>& motions,
-    const std::vector<std::string>& entityTypes,
-    double searchRadius,
+    const std::vector<std::string>& entityTypes, double searchRadius,
     const SimulationModel* sim)
     : WeightedMotion(motions),
       entityTypes(entityTypes),
