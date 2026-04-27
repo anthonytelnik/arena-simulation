@@ -13,6 +13,361 @@ Aside from energy management, there is another threat to the robots: predators. 
 ![A screenshot of The Arena program while running](resources/arena_screenshot.png)
 The Arena was developed by Adit Kadepurkar, Eric Kugel, Anthony Telnik, and Bailey Loso, building off the base code written by the CSCI 3081W staff.
 
+## Developer Documentation
+
+### Getting started
+### Pre-requisites
+  * [Git](https://git-scm.com/)
+
+### Docker Pre-requisites
+  * Windows 10 Home
+    * Install [wsl2 and Ubuntu](https://www.youtube.com/watch?v=ilKQHAFeQR0&list=RDCMUCzLbHrU7U3cUDNQWWAqjceA&start_radio=1&t=7)
+  * Install [Docker Desktop](https://hub.docker.com/?overlay=onboarding) from [Docker Hub](https://hub.docker.com/)
+  * Linux
+    * Use [docker group instead of sudo](https://www.digitalocean.com/community/tutorials/how-to-install-and-use-docker-on-ubuntu-18-04)
+
+### Getting Started with Docker
+
+1. Build docker image
+
+    ```bash
+    bin/build-env.sh
+    ```
+
+2. Run docker image
+
+    ```bash
+    #Usage bin/run-env.sh <port - optional(default 8081)>
+    bin/run-env.sh
+    ```
+    
+3. Build project web server (inside docker image) NOTE: You won't be able to `cd` here yet because the project directory does not exist. If you were able to launch the above commands you should now be inside the docker image. You can exit it with CTRL+D now.
+
+    ```bash
+    # Inside docker image
+    make
+    ```
+    
+4. Run web server (inside docker image)
+
+    ```bash
+    make run
+    ```
+    
+5. Open up Firefox and browse to http://127.0.0.1:8081/
+
+### High level architecture overview
+
+The arena uses the strategy pattern for motion behavior and entity creation is handled centrally in the simulation model. This design allows our entities to make use of different motions at runtime without any developer overhead. This also makes it easy to extend the system with new entities and motions.
+
+### Core Class Hierarchy
+
+#### Entity Hierarchy(isn't exhaustive in class descriptions)
+```mermaid
+classDiagram
+    class IEntity {
+        <<interface>>
+        +GetId() int
+        +GetPosition() double*
+        +GetSpeed() double
+        +GetType() T
+        +Update(dt) void
+    }
+    
+    class EntityBase {
+        -pos: Vector3
+        -dir: Vector3
+        -vel: Vector3
+        -radius: double
+        -motion: IMotion*
+        +Update(dt) void
+        #SetMotion(IMotion*) void
+        #SetType(typeName, T) void
+    }
+    
+    class Robot {
+        #charge: double
+        #capacity: double
+        #sim: SimulationModel*
+        +GetCharge() double
+        +GetCapacity() double
+        +SetCharge(double) void
+        +Update(dt) void
+    }
+    
+    class BraitenbergVehicle {
+    }
+    
+    class Predator {
+        -isAggressive_: bool
+        -disguised_: bool
+        +SetDisguised(bool) void
+        +RevealPredator() void
+        +Update(dt) void
+    }
+    
+    class Light {
+        +GetIntensity() double
+    }
+    
+    class Energy {
+        +GetRechargeAtPosition(pos, dt) double
+    }
+    
+    class Water {
+        +GetDrainAtPosition(pos, cap, dt) double
+    }
+    
+    IEntity <|-- EntityBase
+    EntityBase <|-- Robot
+    Robot <|-- BraitenbergVehicle
+    Robot <|-- Predator
+    EntityBase <|-- Light
+    EntityBase <|-- Energy
+    EntityBase <|-- Water
+```
+
+[IEntity](include/core/IEntity.h) is the main interface that all simulation entities must implement so they have the core behaviors like:
+- Position and direction tracking
+- Speed getter
+- Update function
+
+[EntityBase](include/sim/entities/EntityBase.h) is a base implementation for entities that all other entities inherit from. This is just to simplfy the shared base code that can exist.
+
+If you want to create a new Entity, you should inherit from EntityBase or directly implement IEntity. Refer to [Robot.h](include/sim/entities/Robot.h) or [EntityBase.h](include/sim/entities/EntityBase.h) for examples.
+
+### Entity-Motion Relationship Diagram
+
+This diagram shows how entities use motions and how they interact during simulation(as an aside, there are occasionally periods after pointers because I could not figure out how escape characters in mermaid work for this case):
+
+```mermaid
+classDiagram
+    class SimulationModel {
+        -entities: vector~IEntity*~
+        -width: int
+        -height: int
+        -unordered_map~std::string, bool~ input_map
+        +CreateEntity(data) IEntity*.
+        +CreateMotion(data) IMotion*.
+        +CreateScene(json) json
+        +Update(dt) void
+        +GetEntities() vector~IEntity*~
+        +AddEntity(entity) void
+    }
+    
+    class EntityBase {
+        #motion: IMotion*
+        #SetMotion(IMotion*) void
+        +Update(dt) void
+    }
+    
+    class IMotion {
+        +Update(dt, vel, pos, outVel, outPos) void
+        +GetSpeed() double
+    }
+    
+    class Sensor {
+        +GetReading(hostpos, hostdir, hostradius) double
+    }
+    
+    class BraitenbergMotion {
+        -leftSensor: Sensor
+        -rightSensor: Sensor
+    }
+    
+    SimulationModel "1" *-- "many" EntityBase : manages
+    EntityBase "1" *-- "1" IMotion : uses
+    BraitenbergMotion "1" *-- "2" Sensor : has
+    Sensor "many" --> "1" BraitenbergMotion : detects
+```
+
+If you want to make a new motion you should refer to [Imotion.h](include/sim/motions/IMotion.h) and implement the interface. For more complex motions you can take a look at how the various Composite motions are implemented.
+
+SimulationModel also has an ISimulationModel.h analogous to IEntity.h which can be used if much larger scale edits to the simulation want to be made(as in completely novel handling of various aspects of the simulation).
+
+### Simulation Update Sequence
+
+This sequence diagram shows how the simulation updates entities and their motions:
+
+```mermaid
+sequenceDiagram
+    participant SM as SimulationModel
+    participant Entity as EntityBase
+    participant Motion as IMotion
+    participant Sensor as Sensor
+    
+    SM->>SM: Update(dt)
+    loop For each entity
+        SM->>Entity: Update(dt)
+        Entity->>Motion: Update(dt, vel, pos, outVel, outPos)
+        alt Entity is Robot/BraitenbergVehicle(ie: motion is more complex)
+            Motion->>Sensor: Read() for each sensor
+            Sensor->>Sensor: Calculate distance to targets
+            Motion->>Motion: Calculate wheel velocities
+            Motion->>Motion: Update outVel, outPos
+        else Entity is simple motion
+            Motion->>Motion: Calculate outVel, outPos
+        else Entity is composite motion
+            Motion->>Motion: Weighting motion + Motion array to pick motion
+            Motion->>Motion: Query motion for outVel, outPos
+        end
+        Motion-->>Entity: Updated velocity and position
+        Entity->>Entity: Update internal pos/dir
+    end
+```
+
+### Composite Motion Structure
+
+This diagram shows how composite and weighted motions combine child motions:
+
+```mermaid
+classDiagram
+    class CompositeMotion {
+        #motions: vector~IMotion*~
+        #currentIndex: int
+        +Update(dt, vel, pos, outVel, outPos) void
+        +GetMotions() vector~IMotion*~
+    }
+
+    class WeightedMotion {
+        +Update(dt, vel, pos, outVel, outPos) void
+        #GetWeights(pos) vector~double~
+    }
+    
+    class PercentMotion {
+        -percentages: double[]
+        #GetWeights(pos) vector~double~ 
+    }
+    
+    class ChargeLevelMotion {
+        -thresholds: double[]
+        #GetWeights(pos) vector~double~ 
+    }
+    
+    class InverseWeightedMotion {
+        -entityTypes: string[]
+        -searchRadius: double
+        #GetWeights(pos) vector~double~ 
+    }
+    
+    class IMotion {
+        <<interface>>
+    }
+    
+    CompositeMotion "1" *-- "many" IMotion : contains
+    WeightedMotion --|> CompositeMotion
+    PercentMotion --|> WeightedMotion
+    ChargeLevelMotion --|> WeightedMotion
+    InverseWeightedMotion --|> WeightedMotion
+```
+The composite motion strategies act as a regular motion would using the(aptly named) composite pattern.
+
+## How Motion Relates to Entities
+
+When an entity is created, it receives an `IMotion*` in its constructor. During each simulation update(as described in [Simulation Update Sequence](#simulation-update-sequence)):
+
+1. `SimulationModel::Update(dt)` calls `Update(dt)` on each entity
+2. `EntityBase::Update(dt)` delegates the logic to `motion->Update(...)`
+3. The motion strategy calculates new velocity and position
+4. `EntityBase` updates its position and direction vectors
+
+This decoupling allows any motion to be paired with any entity. For example, a Light entity can use BounceMotion, AroundMotion, or even a composite motion with weighted behaviors.
+
+```cpp
+// Example: Entity-Motion Relationship
+EntityBase entity(pos, dir, radius, new BounceMotion(100.0));
+// Later during simulation:
+entity.Update(dt);  // → motion->Update(dt, ...)
+```
+
+### Creating a New Entity
+
+Adding a new entity to the arena is very simple:
+
+You can start by creating some entity that inherits from EntityBase
+
+example:
+```cpp
+#ifndef YOUR_ENTITY_H_
+#define YOUR_ENTITY_H_
+
+#include "sim/entities/EntityBase.h"
+
+class YourEntity : public EntityBase {
+ public:
+  YourEntity(Vector3 pos, Vector3 dir, double radius, IMotion* motion);
+  
+  virtual ~YourEntity() {}
+
+  void Update(double dt) override;
+};
+
+#endif
+```
+
+
+Then just modify `SimulationModel::CreateEntity()` in [SimulationModel.cpp](src/sim/SimulationModel.cpp):
+example:
+```cpp
+if (type == "yourentity") {
+  motion = CreateMotion(pos, dir, radius, data["motion"]);
+  entity = new YourEntity(pos, dir, radius, motion);
+}
+```
+
+If you have done this correctly you should very easily be able to modify the json files and see your new entity come to life in the simulation visual. It should be able to use any motion that implements the IMotion interface.
+
+### Creating a New Motion
+
+To add a new motion strategy you should first create your motion class that implements the IMotion interface.
+
+example:
+```cpp
+#ifndef YOUR_MOTION_H_
+#define YOUR_MOTION_H_
+
+#include "sim/motions/IMotion.h"
+
+class YourMotion : public IMotion {
+ public:
+  YourMotion();
+  
+  virtual ~YourMotion() {}
+  
+  void Update(double dt, Vector3 vel, Vector3 pos, Vector3& outVel,
+              Vector3& outPos) override;
+};
+
+#endif
+```
+
+Once you've done that it is the same as we did for the entity, just modify `SimulationModel::CreateMotion()` in [SimulationModel.cpp](src/sim/SimulationModel.cpp):
+
+```cpp
+if (motion_type == "yourmotion") {
+  return new YourMotion();
+}
+```
+
+### Understanding Composite Motions
+
+Composite motions allow multiple motion strategies to influence an entity's movement simultaneously. This is a composite design pattern where the motions still are interfaced as if they were a single motion.
+
+There is a default compositemotion that has all the motions applied in order and with equal weight.
+
+example of the json:
+```json
+"motion": {
+  "type": "composite",
+  "children": [
+    {"type": "bounce", "speed": 100.0},
+    {"type": "around", "center": [400, 300, 0], "radius": 50, "speed": 75.0}
+  ]
+}
+```
+
+WeightedMotion is an abstract class that inherits from CompositeMotion and allows for more complex weightage patterns. The three that have been implemented so far are ChargeLevelMotion, PercentMotion, and InverseWeightedMotion. All of these provide different ways to weigh how much each action in a composite are actually used.
+
 ## User Documentation
 
 ### Docker Prerequisites
