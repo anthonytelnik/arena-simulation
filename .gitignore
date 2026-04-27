@@ -52,3 +52,6 @@ compile_commands.json
 
 # Doc files
 apps/web-app/web/docs
+
+# Scripts
+test

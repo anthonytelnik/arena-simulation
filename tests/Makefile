@@ -15,8 +15,9 @@ SOURCES = $(wildcard *.cpp)  $(wildcard */*.cpp) $(wildcard */*/*.cpp)
 OBJFILES = $(notdir $(SOURCES:.cpp=.o))
 OBJECTS = $(addprefix $(OBJDIR)/, $(OBJFILES))
 
+# $^ selects all prerequisites. $@ selects the target. Thanks Adit
 $(BINDIR)/tests: $(OBJECTS) $(LIBFILE)
-	g++ $(CXXFLAGS) -Wl,-rpath,$(BUILDDIR)/lib $(LIBDIRS) $< $(LIBS) -o $@
+	g++ $(CXXFLAGS) -Wl,-rpath,$(BUILDDIR)/lib $(LIBDIRS) $^ $(LIBS) -o $@
 
 $(OBJDIR)/%.o: %.cpp
 	mkdir -p $(OBJDIR)/tests

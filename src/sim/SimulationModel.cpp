@@ -240,5 +240,10 @@ void SimulationModel::HandleEvent(const std::string& event, const json& data) {
 }
 
 void SimulationModel::RemoveEntity(IEntity* entity) {
-  entities.erase(std::find(entities.begin(), entities.end(), entity));
+  // Only remove if possible
+  std::vector<IEntity*>::iterator location =
+      std::find(entities.begin(), entities.end(), entity);
+  if (location != entities.end()) {
+    entities.erase(std::find(entities.begin(), entities.end(), entity));
+  }
 }

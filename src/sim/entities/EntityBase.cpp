@@ -25,7 +25,7 @@ EntityBase::EntityBase(Vector3 pos, Vector3 dir, double radius,
                        IMotion* motion) {
   Initialize();
   this->pos = pos;
-  this->dir = dir;
+  this->dir = dir.Length() != 0 ? dir.Normalized() : Vector3(1, 0, 0);
   this->radius = radius;
   this->motion = motion;
   this->vel = dir * GetSpeed();
