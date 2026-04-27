@@ -44,7 +44,7 @@ debug:
 	$(ROOTDIR)/bin/debug.sh
 
 submission:
-	zip -r project.zip include src tests
+	zip -r project.zip include src tests Makefile
 
 clean:
 	rm -rf build
