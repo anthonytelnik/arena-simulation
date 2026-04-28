@@ -33,7 +33,7 @@ TEST_F(UpdateTest, CallsEntity) {
 
   model->AddEntity(entity1);
   model->Update(0.1);
-  EXPECT_TRUE(entity1->wasUpdated);
+  EXPECT_TRUE(entity1->wasUpdated) << "The entity must be updated";
 }
 
 TEST_F(UpdateTest, RemovesDestroyedRobot) {
@@ -45,7 +45,8 @@ TEST_F(UpdateTest, RemovesDestroyedRobot) {
   r->SetDestroyed(true);
   model->AddEntity(r);
   model->Update(0.1);
-  EXPECT_EQ(model->GetEntities().size(), 0);
+  EXPECT_EQ(model->GetEntities().size(), 0)
+      << "No entities should remain after the robot is destroyed";
 }
 
 TEST_F(UpdateTest, KeepsAliveRobot) {
@@ -57,5 +58,5 @@ TEST_F(UpdateTest, KeepsAliveRobot) {
   r->SetDestroyed(false);
   model->AddEntity(r);
   model->Update(0.1);
-  EXPECT_EQ(model->GetEntities().size(), 1);
+  EXPECT_EQ(model->GetEntities().size(), 1) << "The robot should remain alive";
 }
