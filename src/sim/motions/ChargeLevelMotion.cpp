@@ -6,7 +6,7 @@
 
 ChargeLevelMotion::ChargeLevelMotion(const std::vector<IMotion*>& motions,
                                      const std::vector<double>& thresholds,
-                                     const SimulationModel* sim)
+                                     const ISimulationModel* sim)
     : WeightedMotion(motions), thresholds(thresholds), sim(sim) {}
 
 double ChargeLevelMotion::GetChargeRatio(Vector3 pos) const {

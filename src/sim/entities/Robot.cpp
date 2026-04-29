@@ -8,9 +8,12 @@
 #include "sim/entities/Predator.h"
 #include "sim/entities/Water.h"
 
-Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion *motion,
-             double capacity, const SimulationModel *sim)
-    : EntityBase(pos, dir, radius, motion), charge(capacity), capacity(capacity), sim(sim) {
+Robot::Robot(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
+             double capacity, const ISimulationModel* sim)
+    : EntityBase(pos, dir, radius, motion),
+      charge(capacity),
+      capacity(capacity),
+      sim(sim) {
   SetType<Robot>("Robot");
 }
 
@@ -18,11 +21,11 @@ void Robot::Update(double dt) {
   EnergyInteractions(dt);
 
   if (charge > 0.0) {
-      Vector3 oldPos = pos;
-      EntityBase::Update(dt);
-      MovementDrain(dt, oldPos);
+    Vector3 oldPos = pos;
+    EntityBase::Update(dt);
+    MovementDrain(dt, oldPos);
   } else {
-      charge = 0.0;
+    charge = 0.0;
   }
 }
 
@@ -34,7 +37,7 @@ void Robot::MovementDrain(double dt, const Vector3& oldPos) {
   charge -= ((horizontalDist * 50.0) + 0.01) * (dt / 50.0) * (radius / 50.0);
 
   if (charge < 0.0) {
-      charge = 0.0;
+    charge = 0.0;
   }
 }
 
@@ -43,17 +46,17 @@ void Robot::EnergyInteractions(double dt) {
   double energyChange = 0.0;
 
   for (IEntity* entity : sim->GetEntities()) {
-      Water* water = entity->AsType<Water>();
-      Energy* energy = entity->AsType<Energy>();
+    Water* water = entity->AsType<Water>();
+    Energy* energy = entity->AsType<Energy>();
 
-      // Only recharge from true energy sources
-      if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
-        energyChange += energy->GetRechargeAtPosition(pos, dt);
-      }
-      // Check water drain
-      if (water != nullptr) {
-        energyChange -= water->GetDrainAtPosition(pos, capacity, dt);
-      }
+    // Only recharge from true energy sources
+    if (energy != nullptr && typeid(*entity) != typeid(Predator)) {
+      energyChange += energy->GetRechargeAtPosition(pos, dt);
+    }
+    // Check water drain
+    if (water != nullptr) {
+      energyChange -= water->GetDrainAtPosition(pos, capacity, dt);
+    }
   }
   charge += energyChange;
 

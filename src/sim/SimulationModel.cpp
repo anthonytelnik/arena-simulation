@@ -226,7 +226,9 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
     return new Water(pos, dir, radius, motion);
   }
 
+  delete motion;
   return nullptr;
+
 }
 
 void SimulationModel::AddEntity(IEntity* entity) { entities.push_back(entity); }

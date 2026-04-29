@@ -32,6 +32,7 @@ EntityBase::EntityBase(Vector3 pos, Vector3 dir, double radius,
 }
 
 void EntityBase::SetMotion(IMotion* nextMotion) {
+  delete motion;
   motion = nextMotion;
   this->vel = dir * GetSpeed();
 }

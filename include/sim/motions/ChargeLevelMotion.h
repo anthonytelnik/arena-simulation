@@ -23,7 +23,7 @@ class ChargeLevelMotion : public WeightedMotion {
    */
   ChargeLevelMotion(const std::vector<IMotion*>& motions,
                     const std::vector<double>& thresholds,
-                    const SimulationModel* sim);
+                    const ISimulationModel* sim);
 
   ~ChargeLevelMotion() override = default;
 
@@ -34,7 +34,7 @@ class ChargeLevelMotion : public WeightedMotion {
   double GetChargeRatio(Vector3 pos) const;
 
   std::vector<double> thresholds;
-  const SimulationModel* sim;
+  const ISimulationModel* sim;
 };
 
 #endif
