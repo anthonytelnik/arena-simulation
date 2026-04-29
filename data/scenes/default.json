@@ -67,14 +67,14 @@
             "capacity": 75.0
         },
         {
-            "type" : "energy", 
-            "image" : "/assets/sprites/energy.png",
+            "type" : "robot", 
+            "image" : "/assets/sprites/blue_light.png",
             "motion": {"type": "around", "center": [900.0, 250.0, 0], "radius" : 100.0, "speed" : 100.0},
             "position" : [300.0, 350.0, 0], 
             "direction" : [1.0, 0.0, 0], 
             "speed": 0.0, 
             "radius" : 35.0
-        },
+        },  
         {
             "type" : "water",
             "image" : "/assets/sprites/water.jpg",
