@@ -47,19 +47,30 @@ double BraitenbergMotion::GetReading(Sensor& sensor, Vector3 pos,
 }
 
 void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos, Vector3 dir) {
+  double leftReading = GetReading(leftSensor, pos, dir);
+  double rightReading = GetReading(rightSensor, pos, dir);
+
   if (behavior == "explore") {
-    leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
-    rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
+    leftVelocity = std::min(1.0 / rightReading, maxSpeed);
+    rightVelocity = std::min(1.0 / leftReading, maxSpeed);
+
   } else if (behavior == "love") {
-    leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
-    rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
+    leftVelocity = std::min(1.0 / leftReading, maxSpeed);
+    rightVelocity = std::min(1.0 / rightReading, maxSpeed);
+
   } else if (behavior == "fear") {
-    leftVelocity = std::min(GetReading(leftSensor, pos, dir), maxSpeed);
-    rightVelocity = std::min(GetReading(rightSensor, pos, dir), maxSpeed);
+    leftVelocity = std::min(leftReading, maxSpeed);
+    rightVelocity = std::min(rightReading, maxSpeed);
+
   } else if (behavior == "aggression" || behavior == "agression") {
-    leftVelocity = std::min(GetReading(rightSensor, pos, dir), maxSpeed);
-    rightVelocity = std::min(GetReading(leftSensor, pos, dir), maxSpeed);
-  } else if (behavior != "default") {
+    leftVelocity = std::min(rightReading, maxSpeed);
+    rightVelocity = std::min(leftReading, maxSpeed);
+
+  } else if (behavior == "default") {
+    leftVelocity = 0.0;
+    rightVelocity = 0.0;
+
+  } else {
     std::cout << "Invalid BraitenbergVehicle robot type." << std::endl;
   }
 }
