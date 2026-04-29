@@ -52,6 +52,8 @@ clean:
 
 docs:
 	cd apps/web-app/web/docs && doxygen Doxyfile
+	npx github-readme-to-html -o README.html
+	cp dist/README.html apps/web-app/web/docs/README.html
 
 clobber:
 	rm -rf lib/CppWebServer
