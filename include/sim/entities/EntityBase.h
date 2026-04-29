@@ -86,6 +86,8 @@ class EntityBase : public IEntity {
    */
   const std::type_info& GetType() const { return *type; }
 
+  IMotion* GetMotion() const { return motion; }
+
  protected:
   void Initialize();
 

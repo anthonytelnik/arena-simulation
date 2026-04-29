@@ -76,6 +76,8 @@ class Predator : public Robot {
    */
   bool HasAggressionMotion(IMotion* motion) const;
 
+  bool IsDisguised() { return disguised_; }
+
  private:
   bool isAggressive_;
   bool disguised_;
