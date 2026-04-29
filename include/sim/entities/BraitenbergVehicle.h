@@ -20,7 +20,7 @@ class BraitenbergVehicle : public Robot {
    * @brief Initialize a BraitenbergVehicle robot with a behavior.
    */
   BraitenbergVehicle(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
-                     const SimulationModel* sim, double capacity = 100.0);
+                     const ISimulationModel* sim, double capacity = 100.0);
 };
 
 #endif

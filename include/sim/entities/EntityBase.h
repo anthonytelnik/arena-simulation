@@ -32,7 +32,7 @@ class EntityBase : public IEntity {
   /**
    * Enables polymorphic destructors.
    */
-  virtual ~EntityBase() {}
+  virtual ~EntityBase() { delete motion; }
 
   /**
    * @brief Gets the name.

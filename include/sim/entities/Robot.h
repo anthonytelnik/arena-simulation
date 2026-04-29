@@ -8,6 +8,7 @@
 #define ROBOT_H_
 
 #include "sim/entities/EntityBase.h"
+#include "core/ISimulationModel.h"
 
 class SimulationModel;
 class Predator;
@@ -27,7 +28,7 @@ class Robot : public EntityBase {
    * @param sim Reference to the simulation model for accessing other entities.
    */
   Robot(Vector3 pos, Vector3 dir, double radius, IMotion* motion,
-        double capacity = 100.0, const SimulationModel* sim = nullptr);
+        double capacity = 100.0, const ISimulationModel* sim = nullptr);
 
   /**
    * @brief Update a robot over time.
@@ -81,7 +82,7 @@ class Robot : public EntityBase {
  protected:
   double charge;
   double capacity;
-  const SimulationModel* sim;
+  const ISimulationModel* sim;
   bool destroyed_ = false;
 };
 

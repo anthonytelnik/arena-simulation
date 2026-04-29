@@ -23,6 +23,12 @@ class CompositeMotion : public IMotion {
    */
   CompositeMotion(const std::vector<IMotion*> motions) : motions(motions) {};
 
+  ~CompositeMotion() {
+    for (IMotion* motion: motions) {
+      delete motion;
+    }
+  };
+
   /**
    * @brief Updates an entity's motion based on a composite strategy. Each call
    * to this update function uses the next motion strategy in motions.
