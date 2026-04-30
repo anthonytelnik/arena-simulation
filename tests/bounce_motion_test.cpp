@@ -21,12 +21,6 @@ TEST(BounceMotionTest, ManualCreation) {
       << "Initial position should be 16, 21";
   EXPECT_DOUBLE_EQ(outPos.GetArray()[1], 21);
 
-  //   motion->Update(0.5, vel, pos, outVel, outPos);
-  //   pos = outPos;
-  //   vel = outVel;
-  //   EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 16) << "Halfway between p1 and
-  //   p2"; EXPECT_DOUBLE_EQ(outPos.GetArray()[1], 21);
-
   motion->Update(0.5, vel, pos, outVel, outPos);
   pos = outPos;
   vel = outVel;
@@ -39,18 +33,18 @@ TEST(BounceMotionTest, ManualCreation) {
   motion->Update(0.25, vel, pos, outVel, outPos);
   pos = outPos;
   vel = outVel;
-  EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 16) << "Halfway between p1 and p2";
+  EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 16) << "Halfway between corners";
   EXPECT_DOUBLE_EQ(outPos.GetArray()[1], 21);
 
   motion->Update(0.50, vel, pos, outVel, outPos);
   pos = outPos;
   vel = outVel;
-  EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 1) << "Back to p1 again";
+  EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 1) << "Back to ll corner again";
   EXPECT_DOUBLE_EQ(outPos.GetArray()[1], 1);
 
   motion->Update(0.50, vel, pos, outVel, outPos);
   pos = outPos;
   vel = outVel;
-  EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 16) << "Halfway between p1 and p2";
+  EXPECT_DOUBLE_EQ(outPos.GetArray()[0], 16) << "Halfway between corners";
   EXPECT_DOUBLE_EQ(outPos.GetArray()[1], 21);
 }
