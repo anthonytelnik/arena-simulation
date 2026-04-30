@@ -1,17 +1,13 @@
-#include "gtest/gtest.h"
 #include "sim/entities/Robot.h"
+
+#include "gtest/gtest.h"
 #include "sim/motions/DefaultMotion.h"
 
 class RobotTest : public ::testing::Test {
  public:
   void SetUp() {
-    robot = new Robot(
-        Vector3(0, 0, 0),
-        Vector3(1, 0, 0),
-        50.0,
-        new DefaultMotion(),
-        80.0
-    );
+    robot = new Robot(Vector3(0, 0, 0), Vector3(1, 0, 0), 50.0,
+                      new DefaultMotion(), 80.0);
   }
 
   void TearDown() { delete robot; }

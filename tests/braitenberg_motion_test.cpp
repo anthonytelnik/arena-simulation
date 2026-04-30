@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include <iostream>
+#include <vector>
 
 #include "sim/SimulationModel.h"
 #include "sim/entities/BraitenbergVehicle.h"
@@ -113,13 +114,17 @@ TEST_F(BraitenbergMotionTest, StaticLight) {
   EXPECT_EQ(agression->GetPosition()[1], 350);
   EXPECT_EQ(agression->GetPosition()[2], 0);
 
-  for (int i = 0; i < 100; i++) {
-    model->Update(0.1);
+  for (int i = 0; i < 60 * 10; i++) {
+    // 60 fps for 10 seconds
+    model->Update(1 / 60);
   }
 
-  // EXPECT_NE(love->GetPosition()[0], 100)
-  //     << "Love should move from initial position";
-  // EXPECT_NE(love->GetPosition()[1], 400);
+  EXPECT_EQ(model->GetEntities(),
+            std::vector<IEntity*>({love, explore, fear, agression, light}));
+
+  EXPECT_NE(love->GetPosition()[0], 100)
+      << "Love should move from initial position";
+  EXPECT_NE(love->GetPosition()[1], 400);
 
   // EXPECT_NE(explore->GetPosition()[0], 100)
   //     << "Explore should move from initial position";

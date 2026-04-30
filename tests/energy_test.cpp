@@ -1,16 +1,13 @@
-#include "gtest/gtest.h"
 #include "sim/entities/Energy.h"
+
+#include "gtest/gtest.h"
 #include "sim/motions/DefaultMotion.h"
 
 class EnergyTest : public ::testing::Test {
  public:
   void SetUp() {
-    energy = new Energy(
-      Vector3(0, 0, 0),
-      Vector3(1, 0, 0),
-      5.0,
-      new DefaultMotion()
-    );
+    energy = new Energy(Vector3(0, 0, 0), Vector3(1, 0, 0), 5.0,
+                        new DefaultMotion());
   }
 
   void TearDown() { delete energy; }

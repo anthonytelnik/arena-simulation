@@ -1,21 +1,17 @@
-#include "gtest/gtest.h"
 #include "sim/entities/Water.h"
+
+#include "gtest/gtest.h"
 #include "sim/entities/EntityBase.h"
 #include "sim/motions/DefaultMotion.h"
 
-class WaterTest: public ::testing::Test {
-  public:
-    void SetUp() {
-      water = new Water(
-        Vector3(0, 0, 0),
-        Vector3(0, 0, 0),
-        1.0,
-        new DefaultMotion()
-      );
-    }
-    void TearDown() {
-      delete water;
-    }
+class WaterTest : public ::testing::Test {
+ public:
+  void SetUp() {
+    water =
+        new Water(Vector3(0, 0, 0), Vector3(0, 0, 0), 1.0, new DefaultMotion());
+  }
+  void TearDown() { delete water; }
+
  protected:
   Water* water;
 };

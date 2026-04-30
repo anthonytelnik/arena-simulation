@@ -1,21 +1,17 @@
-#include "gtest/gtest.h"
 #include "sim/entities/Light.h"
+
+#include "gtest/gtest.h"
 #include "sim/entities/EntityBase.h"
 #include "sim/motions/DefaultMotion.h"
 
-class LightTest: public ::testing::Test {
-  public:
-    void SetUp() {
-      light = new Light(
-        Vector3(0, 0, 0),
-        Vector3(1, 0, 0),
-        1.0,
-        new DefaultMotion()
-      );
-    }
-    void TearDown() {
-      delete light;
-    }
+class LightTest : public ::testing::Test {
+ public:
+  void SetUp() {
+    light =
+        new Light(Vector3(0, 0, 0), Vector3(1, 0, 0), 1.0, new DefaultMotion());
+  }
+  void TearDown() { delete light; }
+
  protected:
   Light* light;
 };

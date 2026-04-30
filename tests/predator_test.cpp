@@ -1,28 +1,17 @@
+#include "sim/entities/Predator.h"
+
 #include "gtest/gtest.h"
 #include "sim/entities/Energy.h"
-#include "sim/entities/Predator.h"
 #include "sim/entities/Robot.h"
 #include "sim/motions/DefaultMotion.h"
 
 class PredatorTest : public ::testing::Test {
  public:
   void SetUp() {
-    predator = new Predator(
-      Vector3(0, 0, 0),
-      Vector3(1, 0, 0),
-      10.0,
-      new DefaultMotion(),
-      50.0,
-      nullptr
-    );
-    prey = new Robot(
-      Vector3(0, 0, 0),
-      Vector3(1, 0, 0),
-      10.0,
-      new DefaultMotion(),
-      30.0,
-      nullptr
-    );
+    predator = new Predator(Vector3(0, 0, 0), Vector3(1, 0, 0), 10.0,
+                            new DefaultMotion(), 50.0, nullptr);
+    prey = new Robot(Vector3(0, 0, 0), Vector3(1, 0, 0), 10.0,
+                     new DefaultMotion(), 30.0, nullptr);
   }
 
   void TearDown() {

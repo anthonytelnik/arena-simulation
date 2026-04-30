@@ -204,10 +204,11 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
   } else if (type == "predator") {
     Predator* pred = new Predator(pos, dir, radius, motion,
                                   data.value("capacity", 100.00), this);
-    
+
     if (data.contains("disguise")) {
       std::string disguiseType = data["disguise"]["type"];
-      std::transform(disguiseType.begin(), disguiseType.end(), disguiseType.begin(), ::tolower);
+      std::transform(disguiseType.begin(), disguiseType.end(),
+                     disguiseType.begin(), ::tolower);
       if (disguiseType == "light") {
         pred->Disguise<Light>();
         std::cout << "Disguised as Light" << std::endl;
@@ -230,7 +231,6 @@ IEntity* SimulationModel::CreateEntity(const json& data) const {
 
   delete motion;
   return nullptr;
-
 }
 
 void SimulationModel::AddEntity(IEntity* entity) { entities.push_back(entity); }

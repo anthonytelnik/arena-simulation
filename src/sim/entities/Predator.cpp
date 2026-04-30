@@ -60,8 +60,9 @@ void Predator::StealEnergy(Robot* prey, double dt) {
   }
   charge += chargeChange;
   prey->SetCharge(preyCharge - chargeChange);
-  std::cout << "Energy drained by Predator " << GetId() << ": " << chargeChange
-            << std::endl;
+  // std::cout << "Energy drained by Predator " << GetId() << ": " <<
+  // chargeChange
+  //           << std::endl;
   // std::cout << "Old Energy: " << charge << ", ";
   // charge = std::min(charge + preyCharge, capacity);
   // std::cout << "Current Energy: " << charge << std::endl << std::endl;
