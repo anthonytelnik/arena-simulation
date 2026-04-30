@@ -80,6 +80,7 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos,
     rightVelocity *= -1.0;
     differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
     differentialDrive.Update(dt, vel, pos, outVel, outPos);
+    std::cout << "AHHHHHHH" << std::endl;
     return;
   }
 

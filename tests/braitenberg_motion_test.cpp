@@ -23,6 +23,12 @@ class BraitenbergMotionTest : public ::testing::Test {
 
   void SetUp() {
     model = new SimulationModel();
+    model->CreateScene(json::parse(R"({
+      "map" : "/assets/maps/dunes.png",
+      "width" : 800,
+      "height" : 600,
+      "entities" : []
+    })"));
     json loveJson = json::parse(R"({
       "type" : "bv", 
       "image" : "/assets/robot_pack/robot_3Dred.png",
@@ -122,9 +128,9 @@ TEST_F(BraitenbergMotionTest, StaticLight) {
   EXPECT_EQ(model->GetEntities(),
             std::vector<IEntity*>({love, explore, fear, agression, light}));
 
-  // EXPECT_NE(love->GetPosition()[0], 100)
-  //     << "Love should move from initial position";
-  // EXPECT_NE(love->GetPosition()[1], 400);
+  EXPECT_NE(love->GetPosition()[0], 100)
+      << "Love should move from initial position";
+  EXPECT_NE(love->GetPosition()[1], 400);
 
   // EXPECT_NE(explore->GetPosition()[0], 100)
   //     << "Explore should move from initial position";
