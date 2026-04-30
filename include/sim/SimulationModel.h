@@ -72,6 +72,15 @@ class SimulationModel : public ISimulationModel {
   virtual void HandleEvent(const std::string& event, const json& data);
 
   /**
+   * @brief Gets the current input map, which is a mapping of keyboard keys to
+   * whether or not they are currently pressed.  This is used for robot input.
+   * @return The current input map.
+   */
+  const std::unordered_map<std::string, bool>& GetInputMap() const {
+    return input_map;
+  }
+
+  /**
    * @brief Gets all the entities in the simulation.
    * @return A vector of entities.
    */
