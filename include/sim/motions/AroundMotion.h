@@ -17,6 +17,7 @@ class AroundMotion : public IMotion {
    *
    * @param center The point to rotate around.
    * @param radius The radius of the circle to follow about the center.
+   * @param angle The initial angle.
    * @param speed The speed at which to travel the circle.
    */
   AroundMotion(Vector3 center, double radius, double angle, double speed)

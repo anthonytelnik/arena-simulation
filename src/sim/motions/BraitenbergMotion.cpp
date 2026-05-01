@@ -48,8 +48,8 @@ double BraitenbergMotion::GetReading(Sensor& sensor, Vector3 pos,
 
 void BraitenbergMotion::UpdateWheelVelocities(Vector3 pos, Vector3 dir) {
   if (behavior == "explore") {
-    leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
-    rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
+    rightVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
+    leftVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
   } else if (behavior == "love") {
     leftVelocity = std::min(1.0 / GetReading(leftSensor, pos, dir), maxSpeed);
     rightVelocity = std::min(1.0 / GetReading(rightSensor, pos, dir), maxSpeed);
@@ -80,6 +80,7 @@ void BraitenbergMotion::Update(double dt, Vector3 vel, Vector3 pos,
     rightVelocity *= -1.0;
     differentialDrive.SetWheelVelocities(leftVelocity, rightVelocity);
     differentialDrive.Update(dt, vel, pos, outVel, outPos);
+    std::cout << "AHHHHHHH" << std::endl;
     return;
   }
 
